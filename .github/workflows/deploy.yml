@@ -22,7 +22,8 @@ jobs:
         run: |
           mkdir -p _site/media
           cp -r 3/. _site/
-          cp 1/media/* 2/media/* _site/media/
+          cp [0-9]*/media/* _site/media/
+          for f in DSC*.jpg; do [ -e "$f" ] && cp "$f" "_site/media/portrait-${f#DSC}"; done
           echo "filmedbynova.ca" > _site/CNAME
           touch _site/.nojekyll
           ls -R _site
