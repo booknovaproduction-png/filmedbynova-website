@@ -127,7 +127,21 @@
   .btn.primary { background: var(--amber); color: #0A0A0A; border-color: var(--amber); font-weight: 500; }
   .btn.primary:hover { background: #E8C96A; border-color: #E8C96A; }
   .hint { margin-top: 26px; }
-  @media (pointer: coarse) { .hint { display: none; } }
+  @media (pointer: coarse), (hover: none) { .hint { display: none; } }
+  /* Bigger tap areas on touch screens, without changing the look */
+  @media (pointer: coarse), (hover: none) {
+    .nav nav a { padding-block: 14px; margin-block: -14px; }
+    .pbook { padding-top: 12px; margin-top: -9px; padding-bottom: 6px; }
+  }
+  /* Very narrow phones (e.g. folded Galaxy Fold) */
+  @media (max-width: 340px) {
+    .nav .wrap { gap: 10px; }
+    .nav nav { gap: 10px; }
+    .nav nav a { font-size: 9.5px; letter-spacing: .04em; }
+    .timeline { gap: 10px; }
+    .tl-tc { font-size: 11px; }
+  }
+  @media (max-width: 300px) { .nav nav a[href="#work"] { display: none; } }
   @media (max-width: 760px) { .hero .pitch { grid-template-columns: 1fr; } .cta-row { justify-content: flex-start; } .hud .hide-xs { display: none; } }
 
   /* ---------- Marquee ---------- */
@@ -289,9 +303,11 @@
   .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
   .contact-grid a { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, background .2s; }
   .contact-grid a:hover { border-color: var(--amber); background: var(--surface); }
-  .contact-grid strong { font-weight: 600; font-size: 19px; overflow-wrap: anywhere; }
+  .contact-grid strong { font-weight: 600; font-size: 19px; overflow-wrap: normal; word-break: normal; }
+  @media (max-width: 1100px) and (min-width: 761px) { .contact-grid { grid-template-columns: 1fr 1fr; } .contact-grid a:first-child { grid-column: 1 / -1; } }
   @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 420px) { .contact-grid strong { font-size: 16px; overflow-wrap: normal; } }
+  @media (max-width: 420px) { .contact-grid strong { font-size: 16px; } }
+  @media (max-width: 300px) { .contact-grid strong { font-size: 14px; } .contact-grid a { padding: 18px 16px; } }
   footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 26px 30px; border-top: 1px solid var(--line); }
 
   /* ---------- Edit timeline (scroll = playhead) ---------- */
