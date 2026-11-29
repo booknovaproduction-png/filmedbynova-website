@@ -132,7 +132,7 @@
 
   /* ---------- Marquee ---------- */
   .marquee { margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); overflow: hidden; border-block: 1px solid var(--line); padding-block: 18px; background: var(--surface); }
-  .marquee .track { display: flex; width: max-content; will-change: transform; }
+  .marquee .track { display: flex; width: max-content; height: auto; gap: 0; will-change: transform; }
   .marquee span { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 56px); line-height: 1; padding-right: .6em; white-space: nowrap; }
   .marquee span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--muted); }
   .marquee span.a { color: var(--amber); -webkit-text-stroke: 0; }
