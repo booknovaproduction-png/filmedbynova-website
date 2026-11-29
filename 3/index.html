@@ -1,0 +1,857 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Filmed by Nova</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='24 28.5 64.3 64'><rect x='24' y='28.5' width='64.3' height='64' fill='%230A0A0A'/><circle cx='56.16' cy='60.48' r='29' fill='none' stroke='%23C9A84C' stroke-width='2'/><path fill='%23C9A84C' d='M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z'/></svg>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filmedbynova.ca/">
+<meta property="og:title" content="Filmed by Nova · Films, Stills, Stories">
+<meta property="og:description" content="Video, photo and content production in Mississauga and the GTA. Find the light. Tell the story.">
+<meta property="og:image" content="https://filmedbynova.ca/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="description" content="Filmed by Nova — video, photo and content production in Mississauga and the GTA. Find the light. Tell the story.">
+<style>
+  /* Deliberately single-theme: black and gold, matching Filmed by Nova print materials. */
+  :root {
+    color-scheme: dark;
+    --ground: #0A0A0A;
+    --surface: #121211;
+    --raise: #1a1a18;
+    --line: #262623;
+    --text: #F4F2EC;
+    --muted: #A3A19A;
+    --faint: #6E6C66;
+    --amber: #C9A84C;
+    --teal: #8C7A4A;
+    --rec: #C9A84C;
+    --display: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    --mono: Helvetica, "Helvetica Neue", Arial, sans-serif;
+    --wrap: 1200px;
+    --tl-h: 58px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--ground); color: var(--text);
+    font-family: var(--display); font-size: 17px; line-height: 1.6;
+    padding-inline: clamp(16px, 4vw, 40px);
+    padding-bottom: calc(var(--tl-h) + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; }
+  .mono { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Focus-reticle cursor (fine pointers only) ---------- */
+  .af { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; width: 44px; height: 44px; opacity: 0; transition: opacity .2s; }
+  .af.on { opacity: 1; }
+  .af i { position: absolute; width: 12px; height: 12px; border: 0 solid var(--text); transition: border-color .15s; }
+  .af i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .af i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .af i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .af i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+  .af b { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--text); border-radius: 50%; transition: opacity .15s; }
+  .af span { position: absolute; left: 0; top: calc(100% + 6px); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--text); white-space: nowrap; text-transform: uppercase; }
+  .af.lock i { border-color: var(--amber); }
+  .af.lock b { opacity: 0; }
+  .af.lock span { color: var(--amber); }
+  @media (pointer: fine) { body.af-live, body.af-live a, body.af-live button { cursor: none; } }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+    background: color-mix(in srgb, var(--ground) 84%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding-inline: clamp(16px, 4vw, 40px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; white-space: nowrap; }
+  .brand .mk { width: 34px; height: 34px; display: block; }
+  .brand .mk .ring { stroke-width: 1px; }
+  .brand .bw { display: flex; flex-direction: column; line-height: 1; border-left: 1px solid var(--amber); padding-left: 14px; }
+  .brand .bw b { font-weight: 700; font-size: 18px; letter-spacing: .01em; color: var(--text); }
+  .brand .bw em { font-style: normal; font-size: 7.5px; letter-spacing: .44em; color: var(--amber); margin-bottom: 4px; }
+  @media (max-width: 420px) { .brand { font-size: 13px; } .nav nav { gap: 12px; } }
+  @keyframes blink { to { visibility: hidden; } }
+  .nav nav { display: flex; gap: clamp(14px, 3vw, 28px); }
+  .nav nav a { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .nav nav a:hover { color: var(--text); }
+  @media (max-width: 600px) { .nav nav a.hide-sm { display: none; } }
+  @media (max-width: 420px) { .nav nav a { font-size: 10px; letter-spacing: .08em; } .brand { gap: 10px; } .brand .mk { width: 28px; height: 28px; } .brand .bw { padding-left: 10px; } .brand .bw b { font-size: 15px; } }
+
+  /* ---------- Hero: letterboxed frame ---------- */
+  .hero {
+    position: relative; margin-inline: calc(-1 * clamp(16px, 4vw, 40px));
+    padding: clamp(70px, 9vw, 120px) clamp(16px, 4vw, 40px) clamp(56px, 7vw, 96px);
+    background:
+      radial-gradient(70% 70% at 78% 110%, rgba(201,168,76,.16), transparent 60%),
+      radial-gradient(60% 70% at 10% -10%, rgba(201,168,76,.07), transparent 60%),
+      var(--ground);
+    overflow: hidden; isolation: isolate;
+  }
+  .hero::before, .hero::after { content: ""; position: absolute; left: 0; right: 0; height: 34px; background: #000; z-index: 2; animation: bars 1.4s cubic-bezier(.7,0,.2,1) both; }
+  .hero::before { top: 0; } .hero::after { bottom: 0; }
+  @keyframes bars { from { height: 22%; } to { height: 34px; } }
+  .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; mix-blend-mode: overlay; pointer-events: none; z-index: 1; }
+  .hud { position: absolute; left: clamp(16px, 4vw, 40px); right: clamp(16px, 4vw, 40px); z-index: 3; display: flex; justify-content: space-between; gap: 12px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(239,230,214,.78); }
+  .hud.top { top: 9px; } .hud.bot { bottom: 9px; }
+  .hud .rec { display: inline-flex; align-items: center; gap: 7px; }
+  .hud .rec i { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); animation: blink 1.2s steps(2, start) infinite; }
+  .tc { font-variant-numeric: tabular-nums; }
+  .hero .inner { position: relative; z-index: 3; max-width: var(--wrap); margin-inline: auto; }
+  .hero .eyebrow { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; }
+  .name {
+    margin: 0; font-weight: 700; text-transform: uppercase; line-height: .86; letter-spacing: -.01em;
+    font-size: clamp(44px, 10vw, 150px); user-select: none;
+  }
+  .name .row { display: block; white-space: nowrap; }
+  .name .row.sm { color: var(--amber); font-weight: 400; font-size: .24em; letter-spacing: .44em; margin-bottom: .5em; }
+  .lockup { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
+  .lockup .mk { width: clamp(78px, 15vw, 220px); height: auto; flex: none; display: block; }
+  .lockup .mk .ring { stroke-width: 1.5px; }
+  .lockup .vrule { width: 1.5px; align-self: stretch; margin-block: 4%; background: var(--amber); flex: none; }
+  .lockup .name { padding-bottom: .14em; border-bottom: 1px solid var(--amber); }
+  .name .ch { display: inline-block; will-change: filter; transition: filter .25s ease-out; }
+  .slogan { margin: clamp(16px, 2.4vw, 28px) 0 0; font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; font-weight: 400; font-size: clamp(18px, 2.2vw, 28px); line-height: 1.25; letter-spacing: .04em; color: #C9A84C; }
+  .hero .pitch { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 56px; margin-top: clamp(26px, 4vw, 44px); align-items: end; }
+  .roles { margin: 0; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; font-weight: 400; font-stretch: 100%; max-width: 22ch; text-wrap: balance; }
+  .slot { display: inline-block; position: relative; overflow: hidden; vertical-align: bottom; height: 1.2em; }
+  .slot b { display: block; color: var(--amber); font-weight: 800; font-stretch: 118%; transition: transform .55s cubic-bezier(.7,0,.2,1); }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: transparent; transition: border-color .2s, background .2s, color .2s, transform .25s ease-out; }
+  .btn:hover { border-color: var(--text); }
+  .btn.primary { background: var(--amber); color: #0A0A0A; border-color: var(--amber); font-weight: 500; }
+  .btn.primary:hover { background: #E8C96A; border-color: #E8C96A; }
+  .hint { margin-top: 26px; }
+  @media (pointer: coarse) { .hint { display: none; } }
+  @media (max-width: 760px) { .hero .pitch { grid-template-columns: 1fr; } .cta-row { justify-content: flex-start; } .hud .hide-xs { display: none; } }
+
+  /* ---------- Marquee ---------- */
+  .marquee { margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); overflow: hidden; border-block: 1px solid var(--line); padding-block: 18px; background: var(--surface); }
+  .marquee .track { display: flex; width: max-content; will-change: transform; }
+  .marquee span { font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 56px); line-height: 1; padding-right: .6em; white-space: nowrap; }
+  .marquee span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--muted); }
+  .marquee span.a { color: var(--amber); -webkit-text-stroke: 0; }
+
+  /* ---------- Sections ---------- */
+  section.block { padding-block: clamp(64px, 9vw, 120px); }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 12px 40px; margin-bottom: clamp(30px, 4vw, 52px); align-items: baseline; }
+  .sec-head h2 { font-weight: 800; font-stretch: 120%; text-transform: uppercase; font-size: clamp(32px, 5vw, 64px); line-height: .95; margin: 0; text-wrap: balance; }
+  .sec-head p { margin: 16px 0 0; color: var(--muted); max-width: 58ch; }
+  .scene-no { color: var(--amber); }
+  @media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } }
+
+  /* ---------- Work ---------- */
+  .work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+  .card { display: flex; flex-direction: column; gap: 14px; text-decoration: none; perspective: 900px; color: inherit; }
+  .reel { cursor: pointer; }
+  .reel.silent { cursor: pointer; }
+  .reel .playbtn { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 1.5px solid var(--amber); background: rgba(10,10,10,.55); display: none; align-items: center; justify-content: center; z-index: 3; pointer-events: none; }
+  .reel .playbtn::before { content: ""; margin-left: 5px; border-left: 17px solid var(--amber); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+  .reel.blocked .playbtn { display: flex; }
+  .more .frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
+  .more .mk { width: 34%; height: auto; }
+  .more .mk .ring { stroke-width: 1px; }
+  .more-t { font-size: clamp(16px, 1.6vw, 21px); font-weight: 700; color: var(--text); }
+  .more:hover .more-t { color: var(--amber); }
+  .frame.w169 { aspect-ratio: 16 / 9; }
+  .work-wide { margin-top: clamp(22px, 3vw, 36px); }
+  .frame.w43 { aspect-ratio: 4 / 3; }
+  .personal.personal-2 { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); margin-top: clamp(28px, 4vw, 44px); }
+  .personal { display: grid; grid-template-columns: minmax(0, 3.16fr) minmax(0, 1fr); gap: clamp(12px, 1.6vw, 22px); }
+  @media (max-width: 760px) { .personal { grid-template-columns: 1fr; } .personal:not(.personal-2) .card:last-child { width: min(100%, 300px); } .personal.personal-2 { grid-template-columns: 1fr; } }
+  button.still { padding: 0; border: 0; background: none; font: inherit; cursor: zoom-in; display: block; }
+  button.still .frame { display: block; }
+  .frame video, .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame .tag { text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .frame .snd { position: absolute; left: 12px; bottom: 14px; z-index: 2; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text); background: rgba(10,10,10,.62); padding: 5px 8px; border: 1px solid rgba(201,168,76,.45); }
+  .reel.on .snd { color: #0A0A0A; background: var(--amber); }
+  .lb { padding: 0; border: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+  .lb::backdrop { background: rgba(5,5,5,.92); }
+  .lb img { display: block; max-width: min(92vw, 1100px); max-height: 86vh; width: auto; height: auto; border: 1px solid var(--line); }
+  .lb-x { margin-top: 10px; float: right; background: none; border: 1px solid var(--line); color: var(--text); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; padding: 8px 14px; cursor: pointer; }
+  .frame { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface); max-width: 100%; transform-style: preserve-3d; transition: transform .35s ease-out, border-color .25s; }
+  .card:hover .frame { border-color: rgba(201,168,76,.6); }
+  .frame.v { aspect-ratio: 9 / 16; }
+  .frame.w { flex: 1; min-height: 260px; }
+  .frame.p { aspect-ratio: 4 / 5; }
+  .ph { position: absolute; inset: -8%; transition: filter .4s; background-position: var(--px, 50%) 50%; background-size: 140% 100%; }
+  .ph-ink { background-image: radial-gradient(40% 60% at 30% 60%, #4a3a16, transparent 70%), radial-gradient(40% 50% at 80% 25%, #2a2722, transparent 70%), linear-gradient(120deg, #111110, #181715 50%, #0d0d0c); }
+  .ph-clean { background-image: radial-gradient(60% 40% at 50% 20%, #33302a, transparent 70%), radial-gradient(60% 40% at 50% 95%, #4d3f1c, transparent 70%), linear-gradient(180deg, #121211, #0c0c0b); }
+  .ph-hyrox { background-image: radial-gradient(60% 35% at 50% 85%, #5c4818, transparent 70%), radial-gradient(40% 30% at 30% 25%, #2a2824, transparent 70%), linear-gradient(180deg, #151513, #0a0a0a); }
+  .ph-s1 { background-image: radial-gradient(45% 50% at 50% 40%, #54431c, transparent 70%), linear-gradient(#131312, #0d0d0c); }
+  .ph-s2 { background-image: radial-gradient(45% 50% at 40% 50%, #34312b, transparent 70%), linear-gradient(#121211, #0c0c0b); }
+  .ph-s3 { background-image: radial-gradient(50% 50% at 60% 70%, #4a3c1a, transparent 70%), radial-gradient(40% 30% at 30% 20%, #2a2824, transparent 70%), #0f0f0e; }
+  .frame .tag { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: rgba(239,230,214,.82); z-index: 2; }
+  .frame .scrub { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(239,230,214,.12); z-index: 2; }
+  .frame .scrub::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--sx, 0%); background: var(--amber); }
+  .frame .scrub-tc { position: absolute; right: 12px; bottom: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--text); z-index: 2; opacity: 0; transition: opacity .2s; font-variant-numeric: tabular-nums; }
+  .card:hover .scrub-tc { opacity: 1; }
+  .frame .swap { position: absolute; left: 12px; bottom: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); border: 1px dashed rgba(201,168,76,.5); padding: 4px 8px; z-index: 2; }
+  .card h3 { margin: 0; font-weight: 700; font-stretch: 110%; font-size: 21px; line-height: 1.2; }
+  .card .sub { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .stills-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: clamp(44px, 6vw, 72px); margin-bottom: 20px; align-items: baseline; }
+  .stills-head h3 { margin: 0; font-weight: 800; font-stretch: 120%; text-transform: uppercase; font-size: clamp(22px, 2.6vw, 32px); }
+  .stills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+  @media (max-width: 860px) {
+    .work { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+    .work .card { scroll-snap-align: start; }
+  }
+  @media (max-width: 520px) { .work { grid-auto-columns: 74%; } .stills { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- Services: morphing frame ---------- */
+  .svc-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .svc-list button {
+    width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text);
+    padding: 22px 0; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 18px; font: inherit; cursor: pointer;
+  }
+  .svc-list .r { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .06em; padding-top: 8px; transition: color .2s; }
+  .svc-list h3 { margin: 0; font-weight: 700; font-stretch: 100%; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; transition: font-stretch .35s, color .2s; color: var(--muted); }
+  .svc-list p { margin: 6px 0 0; grid-column: 2; color: var(--muted); max-width: 46ch; font-size: 16px; display: none; }
+  .svc-list button.on h3 { color: var(--text); font-stretch: 122%; }
+  .svc-list button.on .r { color: var(--amber); }
+  .svc-list button.on p { display: block; }
+  .morph-stage { position: sticky; top: 90px; aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; }
+  .morph {
+    position: relative; width: 100%; height: 56.25%; border: 1px solid var(--text);
+    transition: width .6s cubic-bezier(.7,0,.2,1), height .6s cubic-bezier(.7,0,.2,1);
+    background:
+      radial-gradient(60% 60% at 70% 80%, rgba(201,168,76,.28), transparent 70%),
+      radial-gradient(60% 60% at 20% 10%, rgba(201,168,76,.08), transparent 70%), var(--surface);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .morph::before, .morph::after { content: ""; position: absolute; background: rgba(239,230,214,.15); }
+  .morph::before { left: 33.33%; right: 33.33%; top: 0; bottom: 0; border-inline: 1px solid rgba(239,230,214,.15); background: none; }
+  .morph::after { top: 33.33%; bottom: 33.33%; left: 0; right: 0; border-block: 1px solid rgba(239,230,214,.15); background: none; }
+  .morph .big { font-weight: 850; font-stretch: 125%; font-size: clamp(34px, 5vw, 64px); line-height: 1; position: relative; z-index: 1; }
+  .morph .use { position: absolute; left: 12px; bottom: 10px; z-index: 1; }
+  .morph .dims { position: absolute; right: 12px; top: 10px; z-index: 1; }
+  @media (max-width: 860px) {
+    .svc-wrap { grid-template-columns: 1fr; }
+    .morph-stage { position: relative; top: 0; order: -1; width: min(100%, 360px); margin-inline: auto; }
+  }
+
+  /* ---------- Pricing ---------- */
+  .ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: clamp(18px, 3vw, 30px); }
+  .ptabs button { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 12px 18px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+  .ptabs button:hover { color: var(--text); border-color: var(--muted); }
+  .ptabs button.on { background: var(--amber); border-color: var(--amber); color: #0A0A0A; }
+  .pcat { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 14px 40px; padding: clamp(20px, 3vw, 30px) 0; border-top: 1px solid var(--line); }
+  .pch h3 { margin: 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.2; font-weight: 700; }
+  .pch p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .ptiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .ptiers.t3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ptier { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); padding: 20px 20px 18px; }
+  .ptier.pop { border-color: rgba(201,168,76,.55); box-shadow: inset 3px 0 0 var(--amber); }
+  .pth { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ptn { font-weight: 700; font-size: 16px; }
+  .pbadge { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; background: var(--amber); color: #0A0A0A; padding: 4px 7px 3px; }
+  .ptp { margin-top: 8px; font-size: clamp(30px, 3vw, 38px); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; }
+  .ptp small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+  .ptier ul { list-style: none; margin: 14px 0 16px; padding: 0; flex: 1; }
+  .ptier li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.5; color: #CFCCC4; margin-bottom: 4px; }
+  .ptier li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+  .pbook { align-self: flex-start; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--amber); border-bottom: 1px solid rgba(201,168,76,.5); padding-bottom: 3px; }
+  .pbook:hover { color: #E8C96A; border-color: #E8C96A; }
+  .pbook::after { content: " →"; }
+  .padds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 30px; }
+  .pagrp .mono { display: block; color: var(--amber); margin-bottom: 6px; }
+  .pa { display: flex; align-items: baseline; gap: 8px; font-size: 14.5px; line-height: 2; color: #CFCCC4; }
+  .pa::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #3A3A36; transform: translateY(-4px); }
+  .pa b { order: 2; color: var(--amber); font-weight: 700; white-space: nowrap; }
+  .pnote { display: flex; justify-content: space-between; align-items: center; gap: 18px 40px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: clamp(20px, 3vw, 30px); }
+  .pnote p { margin: 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
+  .pnote p b { color: var(--amber); }
+  @media (max-width: 900px) { .pcat { grid-template-columns: 1fr; } .ptiers.t3, .padds { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ptiers, .ptiers.t3, .padds { grid-template-columns: 1fr; } .ptabs button { flex: 1 1 auto; padding: 11px 10px; letter-spacing: .12em; } }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+  .bio p { margin: 0 0 18px; max-width: 58ch; }
+  .bio p:first-child { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.4; }
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; border-top: 1px solid var(--line); }
+  .facts dt, .facts dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-right: 28px; padding-top: 14px; }
+  .facts dd { font-size: 15px; }
+  .facts small { color: var(--faint); font-size: 13px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact { padding-block: clamp(72px, 11vw, 140px); border-top: 1px solid var(--line); }
+  .contact h2 { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(40px, 8vw, 116px); line-height: .9; margin: 14px 0 28px; text-wrap: balance; }
+  .contact h2 em { font-style: normal; color: var(--amber); font-weight: 250; }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
+  .contact-grid a { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, background .2s; }
+  .contact-grid a:hover { border-color: var(--amber); background: var(--surface); }
+  .contact-grid strong { font-weight: 600; font-size: 19px; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .contact-grid strong { font-size: 16px; overflow-wrap: normal; } }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding-block: 26px 30px; border-top: 1px solid var(--line); }
+
+  /* ---------- Edit timeline (scroll = playhead) ---------- */
+  .timeline {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 8px clamp(16px, 4vw, 40px) calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(10,10,10,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center;
+  }
+  .tl-tc { font-family: var(--mono); font-size: 13px; color: var(--amber); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .tl-tc small { display: block; font-size: 9px; color: var(--faint); letter-spacing: .12em; }
+  .tracks { position: relative; display: grid; gap: 3px; }
+  .track { display: flex; gap: 2px; height: 16px; }
+  .track.a { height: 10px; }
+  .clip { flex: 1 1 0; min-width: 0; border: 0; padding: 0 6px; text-align: left; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #0A0A0A; background: var(--teal); cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 16px; opacity: .55; transition: opacity .2s; }
+  .clip.on { opacity: 1; }
+  .clip:nth-child(3n+2) { background: var(--amber); }
+  .clip:nth-child(3n) { background: #B8B4A8; }
+  .aud { flex: 1 1 0; background: repeating-linear-gradient(90deg, rgba(201,168,76,.45) 0 2px, transparent 2px 4px); opacity: .5; mask: linear-gradient(0deg, #000 30%, transparent); }
+  .playhead { position: absolute; top: -6px; bottom: -4px; width: 2px; background: var(--rec); left: 0; pointer-events: none; }
+  .playhead::before { content: ""; position: absolute; top: 0; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--rec); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero::before, .hero::after { animation: none; }
+    .brand i, .hud .rec i { animation: none; }
+    .morph, .slot b, .frame { transition: none; }
+  }
+</style>
+
+<div class="af" id="af" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><span id="afLabel">AF-C</span></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" data-af="Home" aria-label="Filmed by Nova"><svg class="mk" viewBox="25.5 30 61.3 61" aria-hidden="true"><circle class="ring" cx="56.16" cy="60.48" r="30" fill="none" stroke="#C9A84C" vector-effect="non-scaling-stroke"/><path fill="#C9A84C" d="M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z"/><circle cx="56.16" cy="60.48" r="4" fill="#0A0A0A"/><circle cx="56.16" cy="60.48" r="1.8" fill="#E8C96A"/></svg><span class="bw" aria-hidden="true"><em>FILMED BY</em><b>NOVA</b></span></a>
+    <nav aria-label="Sections">
+      <a href="#work" data-af="Work">Work</a>
+      <a class="hide-sm" href="#services" data-af="Services">Services</a>
+      <a href="#pricing" data-af="Pricing">Pricing</a>
+      <a class="hide-sm" href="#about" data-af="About">About</a>
+      <a href="#contact" data-af="Contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top" data-scene="Open">
+  <canvas class="grain" id="grain" aria-hidden="true"></canvas>
+  <div class="hud top">
+    <span class="rec"><i></i>REC</span>
+    <span class="tc" id="hudTc">00:00:00:00</span>
+    <span class="hide-xs">23.976p · 4K · S-Log3</span>
+  </div>
+  <div class="hud bot">
+    <span>ISO 800</span>
+    <span class="hide-xs">1/50 · f/1.7</span>
+    <span id="focusDist">Focus ∞</span>
+  </div>
+
+  <div class="inner">
+    <div class="eyebrow">
+      <span class="mono">Films · Stills · Stories</span>
+      <span class="mono">Mississauga · GTA</span>
+      <span class="mono">Founded by Joniel Chisholm</span>
+    </div>
+    <div class="lockup">
+      <svg class="mk" viewBox="25.5 30 61.3 61" aria-hidden="true"><circle class="ring" cx="56.16" cy="60.48" r="30" fill="none" stroke="#C9A84C" vector-effect="non-scaling-stroke"/><path fill="#C9A84C" d="M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z"/><circle cx="56.16" cy="60.48" r="4" fill="#0A0A0A"/><circle cx="56.16" cy="60.48" r="1.8" fill="#E8C96A"/></svg>
+      <span class="vrule" aria-hidden="true"></span>
+      <h1 class="name" id="name" aria-label="Filmed by Nova">
+        <span class="row sm" aria-hidden="true">Filmed by</span>
+        <span class="row" aria-hidden="true">Nova</span>
+      </h1>
+    </div>
+    <p class="slogan">Find the light. Tell the story.</p>
+    <div class="pitch">
+      <p class="roles">We <span class="slot" id="slot"><b>shoot</b><b>cut</b><b>grade</b><b>deliver</b></span><br>video, photo and content for businesses, events and people.</p>
+      <div class="cta-row">
+        <a class="btn primary magnet" href="#contact" data-af="Book">Book a shoot</a>
+        <a class="btn magnet" href="#work" data-af="Watch">See the work</a>
+      </div>
+    </div>
+    <p class="mono hint">Move your cursor over the title to pull focus</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee"></div>
+</div>
+
+<main class="wrap">
+  <section class="block" id="work" data-scene="Work">
+    <div class="sec-head">
+      <span class="mono"><span class="scene-no">Sc. 02</span> · Selected work</span>
+      <div>
+        <h2>Recent work</h2>
+        <p>Reels cut for where people actually watch. Hover a reel to scrub through it, and click or tap for sound.</p>
+      </div>
+    </div>
+
+    <div class="work">
+      <article class="card tilt reel" tabindex="0" data-af="Sound" aria-label="Event Coffee Bar. Tap for sound.">
+        <div class="frame v">
+          <video src="media/coffee-bar.mp4" poster="media/coffee-bar-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Event · Recap</span><span>9:16</span></div>
+          <span class="snd">Sound off</span>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Event Coffee Bar</h3><p class="sub">Recap reel from a mobile coffee bar at a corporate summit</p></div>
+      </article>
+      <article class="card tilt reel" tabindex="0" data-af="Sound" aria-label="Community Market. Tap for sound.">
+        <div class="frame v">
+          <video src="media/market.mp4" poster="media/market-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Event · Recap</span><span>9:16</span></div>
+          <span class="snd">Sound off</span>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Community Market</h3><p class="sub">Recap reel for a local outdoor vendor market</p></div>
+      </article>
+      <article class="card tilt reel" tabindex="0" data-af="Sound" aria-label="Cookie Bakery. Tap for sound.">
+        <div class="frame v">
+          <video src="media/bakery.mp4" poster="media/bakery-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Brand reel</span><span>9:16</span></div>
+          <span class="snd">Sound off</span>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Cookie Bakery</h3><p class="sub">Brand reel for a local cookie shop</p></div>
+      </article>
+      <article class="card tilt reel" tabindex="0" data-af="Sound" aria-label="Catering Company. Tap for sound.">
+        <div class="frame v">
+          <video src="media/catering.mp4" poster="media/catering-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Brand reel</span><span>9:16</span></div>
+          <span class="snd">Sound off</span>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Catering Company</h3><p class="sub">Brand reel for a catering company</p></div>
+      </article>
+    </div>
+
+    <div class="work-wide">
+      <article class="card tilt reel" tabindex="0" data-af="Sound" aria-label="Company Softball Day. Tap for sound.">
+        <div class="frame w169">
+          <video src="media/softball.mp4" poster="media/softball-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Event · Recap film</span><span>16:9</span></div>
+          <span class="snd">Sound off</span>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Company Softball Day</h3><p class="sub">Recap film from a company softball match</p></div>
+      </article>
+    </div>
+
+    <div class="stills-head">
+      <h3>Event &amp; brand stills</h3>
+      <span class="mono">Corporate event coverage</span>
+    </div>
+    <div class="stills">
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03784.jpg"><span class="frame p"><img src="media/photo-03784.jpg" alt="Speaker smiling on stage at the summit" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03630.jpg"><span class="frame p"><img src="media/photo-03630.jpg" alt="Bartender pouring blue drinks into gold cups" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03671.jpg"><span class="frame p"><img src="media/photo-03671.jpg" alt="Guests holding branded summit cups" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-02976.jpg"><span class="frame p"><img src="media/photo-02976.jpg" alt="Barista with a portafilter at a dark espresso bar" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03694.jpg"><span class="frame p"><img src="media/photo-03694.jpg" alt="Coffee grinder on the bar" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03688.jpg"><span class="frame p"><img src="media/photo-03688.jpg" alt="Coffee cups handed across the bar" loading="lazy" decoding="async"></span></button>
+      <button type="button" class="card tilt still" data-af="View" data-full="media/photo-03631.jpg"><span class="frame p"><img src="media/photo-03631.jpg" alt="Blue drink being poured over gold cups" loading="lazy" decoding="async"></span></button>
+      <a class="card more" href="https://www.instagram.com/filmedbynova/" target="_blank" rel="noopener" data-af="Open"><span class="frame p"><svg class="mk" viewBox="25.5 30 61.3 61" aria-hidden="true"><circle class="ring" cx="56.16" cy="60.48" r="30" fill="none" stroke="#C9A84C" vector-effect="non-scaling-stroke"/><path fill="#C9A84C" d="M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z"/><circle cx="56.16" cy="60.48" r="4" fill="#0A0A0A"/><circle cx="56.16" cy="60.48" r="1.8" fill="#E8C96A"/></svg><span class="more-t">More on Instagram</span><span class="mono">@filmedbynova</span></span></a>
+    </div>
+    <div class="stills-head personal-head">
+      <h3>Personal projects</h3>
+      <span class="mono">Our own style · no brief</span>
+    </div>
+    <div class="personal">
+      <article class="card tilt reel silent" tabindex="0" data-af="Play" aria-label="The World Is Yours">
+        <div class="frame w169">
+          <video src="media/world-is-yours.mp4" poster="media/world-is-yours-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Personal · Short film</span><span>16:9</span></div>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>The World Is Yours</h3><p class="sub">A cinematic short shot and graded in-house</p></div>
+      </article>
+      <article class="card tilt reel silent" tabindex="0" data-af="Play" aria-label="Talking-Head Setup">
+        <div class="frame v">
+          <video src="media/talking-head.mp4" poster="media/talking-head-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Personal · Talking head</span><span>9:16</span></div>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Talking-Head Setup</h3><p class="sub">Moody two-light setup for creator and founder content</p></div>
+      </article>
+    </div>
+    <div class="personal personal-2">
+      <article class="card tilt reel silent" tabindex="0" data-af="Play" aria-label="Documenting Life">
+        <div class="frame w43">
+          <video src="media/documenting-life.mp4" poster="media/documenting-life-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Personal · Travel film</span><span>4:3</span></div>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Documenting Life</h3><p class="sub">A travel film, shot and graded in-house</p></div>
+      </article>
+      <article class="card tilt reel silent" tabindex="0" data-af="Play" aria-label="Night Ride">
+        <div class="frame w169">
+          <video src="media/night-ride.mp4" poster="media/night-ride-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="playbtn" aria-hidden="true"></span>
+          <div class="tag"><span>Personal · Colour study</span><span>16:9</span></div>
+          <span class="scrub-tc">00:00</span>
+          <div class="scrub"></div>
+        </div>
+        <div><h3>Night Ride</h3><p class="sub">Slow-motion colour study at the CNE</p></div>
+      </article>
+    </div>
+    <dialog class="lb" id="lb" aria-label="Photo viewer"><img id="lbImg" alt=""><button type="button" class="lb-x" id="lbX" data-af="Close">Close</button></dialog>
+  </section>
+
+  <section class="block" id="services" data-scene="Services">
+    <div class="sec-head">
+      <span class="mono"><span class="scene-no">Sc. 03</span> · Services</span>
+      <div>
+        <h2>Every frame, every format</h2>
+        <p>One-off shoots, or a monthly retainer that keeps your feed stocked with fresh content every week.</p>
+      </div>
+    </div>
+    <div class="svc-wrap">
+      <ul class="svc-list" id="svcList">
+        <li><button type="button" class="on" data-w="100" data-h="56.25" data-big="16:9" data-use="Website · YouTube" data-dims="3840 × 2160" data-af="16:9"><span class="r">16:9</span><h3>Brand &amp; business films</h3><p>Walkthroughs, about-us pieces and promos that show customers what it feels like to walk through your door.</p></button></li>
+        <li><button type="button" data-w="56.25" data-h="100" data-big="9:16" data-use="Reels · TikTok · Shorts" data-dims="2160 × 3840" data-af="9:16"><span class="r">9:16</span><h3>Vertical social content</h3><p>Reels, TikToks and Shorts planned and shot vertical from the start, not cropped as an afterthought.</p></button></li>
+        <li><button type="button" data-w="80" data-h="100" data-big="4:5" data-use="Feed · Headshots" data-dims="4000 × 5000" data-af="4:5"><span class="r">4:5</span><h3>Portraits &amp; headshots</h3><p>Team photos, headshots and lifestyle stills, shot on location or in your space with natural light.</p></button></li>
+        <li><button type="button" data-w="100" data-h="41.84" data-big="2.39:1" data-use="Cinematic · Hero films" data-dims="3840 × 1607" data-af="2.39"><span class="r">LOG</span><h3>Colour grading</h3><p>A film-print look built by hand in DaVinci Resolve and kept consistent across every video you post.</p></button></li>
+      </ul>
+      <div class="morph-stage" aria-hidden="true">
+        <div class="morph" id="morph">
+          <span class="mono dims" id="mDims">3840 × 2160</span>
+          <span class="big" id="mBig">16:9</span>
+          <span class="mono use" id="mUse">Website · YouTube</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" data-scene="Pricing">
+    <div class="sec-head">
+      <span class="mono"><span class="scene-no">Sc. 04</span> · Pricing</span>
+      <div>
+        <h2>Clear pricing, no guesswork</h2>
+        <p>Every package and price, upfront. Pick one, or tell us what you need and we'll build a custom quote. All prices in CAD.</p>
+      </div>
+    </div>
+    <div class="ptabs" role="tablist" aria-label="Pricing categories">
+      <button type="button" role="tab" class="on" aria-selected="true" aria-controls="pp-video" id="pt-video" data-af="Video">Video</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="pp-photo" id="pt-photo" data-af="Photo">Photo</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="pp-more" id="pt-more" data-af="Bundles">Bundles &amp; Retainers</button>
+    </div>
+    <div class="ppanel" role="tabpanel" id="pp-video" aria-labelledby="pt-video"><div class="pcat"><div class="pch"><h3>Weddings</h3><p>Your day, filmed as a story</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Standard</span></div><div class="ptp">$1,400</div><ul><li>Up to 8 hours of coverage</li><li>4–6 min cinematic highlight film</li><li>Ceremony edit + digital delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Weddings%20%E2%80%93%20Standard" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Premium</span><span class="pbadge">Most popular</span></div><div class="ptp">$2,200</div><ul><li>Full day coverage</li><li>Cinematic film + ceremony + speeches</li><li>2-week priority delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Weddings%20%E2%80%93%20Premium" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Events &amp; Corporate</h3><p>Launches, parties, conferences</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Half Day</span></div><div class="ptp">$750</div><ul><li>Up to 4 hours of coverage</li><li>3–4 min highlight reel</li><li>Digital delivery within 2 weeks</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Events%20%26%20Corporate%20%E2%80%93%20Half%20Day" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Full Day</span><span class="pbadge">Most popular</span></div><div class="ptp">$1,400</div><ul><li>Up to 8 hours of coverage</li><li>5–7 min cinematic recap film</li><li>2-week priority delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Events%20%26%20Corporate%20%E2%80%93%20Full%20Day" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Real Estate</h3><p>Listing walkthroughs</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Standard</span></div><div class="ptp">$300</div><ul><li>Interior walkthrough (up to 3,000 sq ft)</li><li>Same-week digital delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Real%20Estate%20%E2%80%93%20Standard" data-af="Book">Book this</a></div><div class="ptier"><div class="pth"><span class="ptn">Premium</span></div><div class="ptp">$500</div><ul><li>Interior + exterior footage</li><li>Up to 5,000 sq ft · 48-hour turnaround</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Real%20Estate%20%E2%80%93%20Premium" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Social Media Content</h3><p>Reels, TikToks and Shorts</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Starter</span></div><div class="ptp">$350</div><ul><li>3 short-form clips (under 60 sec)</li><li>1 location · 2-hour shoot</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Social%20Media%20Content%20%E2%80%93%20Starter" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Growth</span><span class="pbadge">Most popular</span></div><div class="ptp">$650</div><ul><li>6 short-form clips for Reels/TikTok</li><li>2 locations · up to 4 hours</li><li>Caption + audio suggestions</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Social%20Media%20Content%20%E2%80%93%20Growth" data-af="Book">Book this</a></div></div></div></div>
+    <div class="ppanel" role="tabpanel" id="pp-photo" aria-labelledby="pt-photo" hidden><div class="pcat"><div class="pch"><h3>Portraits &amp; Headshots</h3><p>Professionals, creators and teams</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Headshot</span></div><div class="ptp">$175</div><ul><li>30-minute session · 1 look</li><li>5 edited high-res images</li><li>Delivered within 5 days</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Portraits%20%26%20Headshots%20%E2%80%93%20Headshot" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Portrait Session</span><span class="pbadge">Most popular</span></div><div class="ptp">$325</div><ul><li>1-hour session · up to 3 looks</li><li>15 edited high-res images</li><li>Up to 2 locations</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Portraits%20%26%20Headshots%20%E2%80%93%20Portrait%20Session" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Events</h3><p>Parties, launches, corporate</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">2-Hour Coverage</span></div><div class="ptp">$350</div><ul><li>Up to 2 hours of coverage</li><li>75+ edited images</li><li>Online gallery within 1 week</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Events%20%E2%80%93%202-Hour%20Coverage" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Half Day</span><span class="pbadge">Most popular</span></div><div class="ptp">$650</div><ul><li>Up to 4 hours of coverage</li><li>150+ edited images</li><li>10 sneak peeks within 48 hours</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Events%20%E2%80%93%20Half%20Day" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Brand &amp; Product</h3><p>For websites, ads and socials</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Essentials</span></div><div class="ptp">$500</div><ul><li>Up to 2 hours · 1 location</li><li>12 edited images</li><li>Products, space or team</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Brand%20%26%20Product%20%E2%80%93%20Essentials" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Signature</span><span class="pbadge">Most popular</span></div><div class="ptp">$850</div><ul><li>Up to 4 hours · people, space + products</li><li>20 edited images</li><li>Shot list planned with you</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Brand%20%26%20Product%20%E2%80%93%20Signature" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Real Estate</h3><p>Listing photos</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Standard</span></div><div class="ptp">$199</div><ul><li>Up to 2,000 sq ft</li><li>25 edited photos</li><li>48-hour delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Real%20Estate%20%E2%80%93%20Standard" data-af="Book">Book this</a></div><div class="ptier"><div class="pth"><span class="ptn">Premium</span></div><div class="ptp">$279</div><ul><li>Up to 3,500 sq ft</li><li>40 edited photos</li><li>48-hour delivery</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Real%20Estate%20%E2%80%93%20Premium" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Weddings &amp; Couples</h3><p>Engagements, elopements, weddings</p></div><div class="ptiers"><div class="ptier"><div class="pth"><span class="ptn">Engagement</span></div><div class="ptp">$375</div><ul><li>90-minute session · 2 locations</li><li>40 edited images</li><li>Online gallery within 2 weeks</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Weddings%20%26%20Couples%20%E2%80%93%20Engagement" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Wedding Day</span><span class="pbadge">Most popular</span></div><div class="ptp">$1,600</div><ul><li>Up to 6 hours of coverage</li><li>300+ edited images</li><li>Online gallery within 4 weeks</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Weddings%20%26%20Couples%20%E2%80%93%20Wedding%20Day" data-af="Book">Book this</a></div></div></div></div>
+    <div class="ppanel" role="tabpanel" id="pp-more" aria-labelledby="pt-more" hidden><div class="pcat"><div class="pch"><h3>Film + Stills Bundles</h3><p>Video and photo, one booking, a better rate</p></div><div class="ptiers t3"><div class="ptier"><div class="pth"><span class="ptn">Event Bundle</span></div><div class="ptp">$1,200<small>save $200</small></div><ul><li>Half day video + half day photos</li><li>3–4 min highlight reel + 150+ images</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Film%20%2B%20Stills%20Bundles%20%E2%80%93%20Event%20Bundle" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Brand Bundle</span><span class="pbadge">Most popular</span></div><div class="ptp">$1,300<small>save $200</small></div><ul><li>Signature photo session</li><li>+ 6 short-form clips (Growth)</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Film%20%2B%20Stills%20Bundles%20%E2%80%93%20Brand%20Bundle" data-af="Book">Book this</a></div><div class="ptier"><div class="pth"><span class="ptn">Wedding Bundle</span></div><div class="ptp">$2,600<small>save $400</small></div><ul><li>Standard wedding film + Wedding Day photos</li><li>Highlight film + 300+ images</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Film%20%2B%20Stills%20Bundles%20%E2%80%93%20Wedding%20Bundle" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Monthly Retainers</h3><p>Fresh content every month, billed monthly</p></div><div class="ptiers t3"><div class="ptier"><div class="pth"><span class="ptn">Content Creator</span></div><div class="ptp">$1,000<small>/ month</small></div><ul><li>8 short-form clips per month</li><li>2 shoots/month · 1 location each</li><li>Delivered within 5 business days</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Monthly%20Retainers%20%E2%80%93%20Content%20Creator" data-af="Book">Book this</a></div><div class="ptier pop"><div class="pth"><span class="ptn">Brand Partner</span><span class="pbadge">Most popular</span></div><div class="ptp">$1,800<small>/ month</small></div><ul><li>16 short-form clips per month</li><li>4 shoots/month · multiple locations</li><li>Monthly strategy call included</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Monthly%20Retainers%20%E2%80%93%20Brand%20Partner" data-af="Book">Book this</a></div><div class="ptier"><div class="pth"><span class="ptn">Real Estate Agent</span></div><div class="ptp">$900<small>/ month</small></div><ul><li>4 property videos per month</li><li>Interior + exterior per listing</li><li>Priority 48-hour turnaround</li></ul><a class="pbook" href="mailto:hello@filmedbynova.ca?subject=Booking%20enquiry%3A%20Monthly%20Retainers%20%E2%80%93%20Real%20Estate%20Agent" data-af="Book">Book this</a></div></div></div><div class="pcat"><div class="pch"><h3>Add-ons</h3><p>Add to any package</p></div><div class="padds"><div class="pagrp"><span class="mono">Video</span><div class="pa"><span>Extra hour</span><b>+$150</b></div><div class="pa"><span>Rush delivery (48hr)</span><b>+$150</b></div><div class="pa"><span>Raw footage</span><b>+$200</b></div><div class="pa"><span>Additional shooter</span><b>+$300/day</b></div></div><div class="pagrp"><span class="mono">Photo</span><div class="pa"><span>Extra edited image</span><b>+$30 each</b></div><div class="pa"><span>Team headshots (min. 5)</span><b>$95/person</b></div><div class="pa"><span>Extra hour</span><b>+$125</b></div><div class="pa"><span>Rush delivery (48hr)</span><b>+$100</b></div></div><div class="pagrp"><span class="mono">Both</span><div class="pa"><span>Prints &amp; albums</span><b>Custom quote</b></div><div class="pa"><span>Travel (outside the GTA)</span><b>Custom quote</b></div></div></div></div></div>
+    <div class="pnote">
+      <p><b>Introductory rates for 2026.</b> Subject to change. Travel outside the GTA is quoted separately. Not sure which package fits? We'll help you pick.</p>
+      <a class="btn primary magnet" href="mailto:hello@filmedbynova.ca?subject=Custom%20quote%20request" data-af="Quote">Request a custom quote</a>
+    </div>
+  </section>
+
+  <section class="block" id="about" data-scene="About">
+    <div class="sec-head">
+      <span class="mono"><span class="scene-no">Sc. 05</span> · About</span>
+      <div><h2>About Filmed by Nova</h2></div>
+    </div>
+    <div class="about">
+      <div class="bio">
+        <p>Filmed by Nova is a video, photo and content studio based in Mississauga, working with businesses, events and people across the GTA.</p>
+        <p>Our work sits between cinematic and social: films with a real grade and a film-print feel, photos that hold up in print, and vertical content built for how people actually scroll. We handle the whole job, from planning and shooting to editing, colour and delivery.</p>
+        <p>We take on one-off projects and monthly content retainers. Founded by Joniel Chisholm.</p>
+      </div>
+      <dl class="facts">
+        <dt>Services</dt><dd>Films · Stills · Stories</dd>
+        <dt>Based in</dt><dd>Mississauga · serving the GTA</dd>
+        <dt>Work with us</dt><dd>One-off projects · monthly retainers</dd>
+        <dt>Founder</dt><dd>Joniel Chisholm</dd>
+        <dt>Social</dt><dd>@filmedbynova</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" data-scene="Contact">
+    <span class="mono"><span class="scene-no">Sc. 06</span> · Contact</span>
+    <h2>Let's make<br><em>something good.</em></h2>
+    <p style="margin:0;color:var(--muted);max-width:52ch">Tell us what you're working on: a one-off shoot, an event, or ongoing monthly content. We usually reply within a day.</p>
+    <div class="contact-grid">
+      <a href="mailto:hello@filmedbynova.ca?subject=Project%20enquiry" data-af="Email"><span class="mono">Email</span><strong>hello@filmedbynova.ca</strong></a>
+      <a href="https://www.instagram.com/filmedbynova/" target="_blank" rel="noopener" data-af="Open"><span class="mono">Instagram</span><strong>@filmedbynova</strong></a>
+      <a href="#services" data-af="Services"><span class="mono">Services</span><strong>Films · Stills · Stories</strong></a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 Filmed by Nova · Founder Joniel Chisholm</span>
+    <span class="mono">Find the light. Tell the story. · Mississauga, Ontario</span>
+  </footer>
+</main>
+
+<div class="timeline" aria-label="Page timeline">
+  <div class="tl-tc"><small>Timeline</small><span id="tlTc">00:00:00:00</span></div>
+  <div class="tracks" id="tracks">
+    <div class="track v" id="vTrack"></div>
+    <div class="track a" aria-hidden="true" id="aTrack"></div>
+    <div class="playhead" id="playhead"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tcFromFrames(f) { var s = Math.floor(f / 24); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + ":" + pad(f % 24); }
+
+  /* ---- Hero timecode ---- */
+  var hudTc = document.getElementById("hudTc"), t0 = performance.now();
+  function hudTick(now) { hudTc.textContent = tcFromFrames(Math.floor((now - t0) / (1000 / 24))); requestAnimationFrame(hudTick); }
+  if (reduce) hudTc.textContent = "00:01:24:12"; else requestAnimationFrame(hudTick);
+
+  /* ---- Film grain ---- */
+  var gc = document.getElementById("grain"), gx = gc.getContext("2d");
+  gc.width = 260; gc.height = 140;
+  var gi = gx.createImageData(gc.width, gc.height);
+  function grain() { for (var i = 0; i < gi.data.length; i += 4) { var v = Math.random() * 255 | 0; gi.data[i] = gi.data[i+1] = gi.data[i+2] = v; gi.data[i+3] = 46; } gx.putImageData(gi, 0, 0); }
+  grain(); if (!reduce) setInterval(grain, 80);
+
+  /* ---- Name: rack focus + width follow the pointer ---- */
+  var name = document.getElementById("name"), chars = [];
+  name.querySelectorAll(".row").forEach(function (row) {
+    var txt = row.textContent; row.textContent = "";
+    for (var i = 0; i < txt.length; i++) { var s = document.createElement("span"); s.className = "ch"; s.textContent = txt[i] === " " ? "\u00a0" : txt[i]; row.appendChild(s); chars.push(s); }
+  });
+  var focusDist = document.getElementById("focusDist");
+  var fx = null, fy = null, userMoved = false;
+  function applyFocus(px, py) {
+    var hero = name.getBoundingClientRect();
+    chars.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
+      var blur = Math.min(3.2, Math.max(0, (d - 90) / 110));
+      var wdth = Math.max(78, 125 - Math.max(0, d - 60) / 7);
+      c.style.filter = blur > 0.05 ? "blur(" + blur.toFixed(2) + "px)" : "none";
+      c.style.fontVariationSettings = '"wdth" ' + wdth.toFixed(0);
+    });
+    var rel = Math.max(0, Math.min(1, (py - hero.top) / Math.max(1, hero.height)));
+    focusDist.textContent = "Focus " + (0.8 + rel * 4.2).toFixed(1) + "m";
+  }
+  function resetFocus() { chars.forEach(function (c) { c.style.filter = "none"; c.style.fontVariationSettings = '"wdth" 125'; }); focusDist.textContent = "Focus ∞"; }
+  var heroEl = document.querySelector(".hero");
+  if (!reduce) {
+    heroEl.addEventListener("pointermove", function (e) { userMoved = true; applyFocus(e.clientX, e.clientY); });
+    heroEl.addEventListener("pointerleave", function () { if (fine) resetFocus(); });
+    // On touch screens, the focus plane sweeps on its own
+    if (!fine) {
+      var st = performance.now();
+      (function sweep(now) {
+        if (userMoved) return;
+        var r = name.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) {
+          var p = (Math.sin((now - st) / 1400) + 1) / 2;
+          applyFocus(r.left + r.width * p, r.top + r.height * (0.3 + 0.4 * p));
+        }
+        requestAnimationFrame(sweep);
+      })(st);
+    }
+  }
+
+  /* ---- Rotating verb ---- */
+  var slot = document.getElementById("slot"), words = slot.querySelectorAll("b"), wi = 0;
+  function sizeSlot() { var w = 0; words.forEach(function (b) { w = Math.max(w, b.scrollWidth); }); slot.style.width = w + "px"; }
+  sizeSlot(); window.addEventListener("resize", sizeSlot);
+  if (!reduce) setInterval(function () { wi = (wi + 1) % words.length; words.forEach(function (b) { b.style.transform = "translateY(" + (-100 * wi) + "%)"; }); }, 1900);
+  document.fonts && document.fonts.ready.then(sizeSlot);
+
+  /* ---- Marquee, sped up by scroll ---- */
+  var mq = document.getElementById("marquee");
+  var phrase = ["Films", "Stills", "Stories", "Find the light", "Tell the story", "Shoot", "Cut", "Grade", "Mississauga"];
+  var html = "";
+  for (var k = 0; k < 3; k++) phrase.forEach(function (p, i) { html += '<span' + (i === 2 ? ' class="a"' : '') + '>' + p + ' ✦</span>'; });
+  mq.innerHTML = html;
+  var mx = 0, lastY = scrollY, vel = 0;
+  function mqTick() {
+    var dy = scrollY - lastY; lastY = scrollY;
+    vel = vel * 0.9 + Math.abs(dy) * 0.12;
+    mx -= 0.6 + vel;
+    var third = mq.scrollWidth / 3;
+    if (-mx > third) mx += third;
+    mq.style.transform = "translateX(" + mx + "px)";
+    requestAnimationFrame(mqTick);
+  }
+  if (!reduce) requestAnimationFrame(mqTick);
+
+  /* ---- Focus-reticle cursor ---- */
+  if (fine && !reduce) {
+    document.body.classList.add("af-live");
+    var af = document.getElementById("af"), afL = document.getElementById("afLabel");
+    var cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, w = 44, h = 44, tw = 44, th = 44, target = null;
+    document.addEventListener("pointermove", function (e) {
+      af.classList.add("on");
+      var el = e.target.closest && e.target.closest("[data-af]");
+      if (el) {
+        var r = el.getBoundingClientRect(); var padd = 8;
+        tx = r.left - padd; ty = r.top - padd; tw = r.width + padd * 2; th = r.height + padd * 2;
+        if (target !== el) { target = el; af.classList.add("lock"); afL.textContent = "● " + el.getAttribute("data-af"); }
+      } else {
+        target = null; af.classList.remove("lock"); afL.textContent = "AF-C";
+        tw = 44; th = 44; tx = e.clientX - 22; ty = e.clientY - 22;
+      }
+    });
+    document.addEventListener("pointerleave", function () { af.classList.remove("on"); });
+    (function loop() {
+      cx += (tx - cx) * 0.25; cy += (ty - cy) * 0.25; w += (tw - w) * 0.25; h += (th - h) * 0.25;
+      af.style.transform = "translate(" + cx + "px," + cy + "px)"; af.style.width = w + "px"; af.style.height = h + "px";
+      requestAnimationFrame(loop);
+    })();
+    // Recalculate a locked box on scroll
+    addEventListener("scroll", function () { if (target) { var r = target.getBoundingClientRect(); tx = r.left - 8; ty = r.top - 8; } }, { passive: true });
+
+    /* Magnetic buttons */
+    document.querySelectorAll(".magnet").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.25) + "px," + ((e.clientY - r.top - r.height / 2) * 0.35) + "px)"; });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* ---- Work cards: tilt + scrub ---- */
+  document.querySelectorAll(".tilt").forEach(function (card) {
+    var frame = card.querySelector(".frame"), vid = card.querySelector("video"), tc = card.querySelector(".scrub-tc");
+    function mmss(t) { t = Math.floor(t || 0); return pad(Math.floor(t / 60)) + ":" + pad(t % 60); }
+    var scrubbing = false;
+    if (vid) vid.addEventListener("timeupdate", function () { if (!scrubbing && vid.duration) { frame.style.setProperty("--sx", (vid.currentTime / vid.duration * 100) + "%"); if (tc) tc.textContent = mmss(vid.currentTime); } });
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var r = frame.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y));
+      if (!reduce) frame.style.transform = "rotateY(" + ((x - .5) * 10) + "deg) rotateX(" + ((.5 - y) * 8) + "deg)";
+      if (vid && vid.muted && vid.duration) {
+        if (!scrubbing) { scrubbing = true; vid.pause(); }
+        vid.currentTime = x * vid.duration;
+        frame.style.setProperty("--sx", (x * 100) + "%");
+        if (tc) tc.textContent = mmss(x * vid.duration);
+      }
+    });
+    card.addEventListener("pointerleave", function () {
+      frame.style.transform = "";
+      if (vid && scrubbing) { scrubbing = false; if (card.dataset.vis === "1" && !reduce) vid.play().catch(function () {}); }
+    });
+  });
+
+
+  /* ---- Reels: play in view; tap for sound (client reels) or play/pause (personal) ---- */
+  var reels = Array.prototype.slice.call(document.querySelectorAll(".reel"));
+  function tryPlay(card) {
+    var v = card.querySelector("video");
+    if (v.preload === "none") v.preload = "auto";
+    var pr = v.play();
+    if (pr && pr.then) pr.then(function () { card.classList.remove("blocked"); }).catch(function () { if (v.paused) card.classList.add("blocked"); });
+  }
+  function setSound(card, on) {
+    var v = card.querySelector("video"), l = card.querySelector(".snd");
+    v.muted = !on; card.classList.toggle("on", on); if (l) l.textContent = on ? "Sound on" : "Sound off";
+    if (on) tryPlay(card);
+  }
+  reels.forEach(function (card) {
+    var v = card.querySelector("video"), silent = card.classList.contains("silent");
+    v.addEventListener("playing", function () { card.classList.remove("blocked"); });
+    if (reduce) card.classList.add("blocked");
+    function tap() {
+      if (silent) { if (v.paused) tryPlay(card); else { v.pause(); card.classList.add("blocked"); } return; }
+      var on = v.muted;
+      reels.forEach(function (c) { if (c !== card && !c.classList.contains("silent")) setSound(c, false); });
+      setSound(card, on);
+    }
+    card.addEventListener("click", tap);
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var card = en.target, v = card.querySelector("video");
+        card.dataset.vis = en.isIntersecting ? "1" : "0";
+        if (en.isIntersecting) { if (!reduce) tryPlay(card); }
+        else { v.pause(); if (!v.muted) setSound(card, false); }
+      });
+    }, { threshold: 0.35 });
+    reels.forEach(function (c) { io.observe(c); });
+  } else { reels.forEach(function (c) { if (!reduce) tryPlay(c); }); }
+
+  /* ---- Stills: lightbox ---- */
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  document.querySelectorAll(".still").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var im = b.querySelector("img"); lbImg.src = b.dataset.full; lbImg.alt = im.alt;
+      if (lb.showModal) lb.showModal(); else window.open(b.dataset.full, "_blank");
+    });
+  });
+  document.getElementById("lbX").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
+  /* ---- Pricing tabs ---- */
+  var ptabs = Array.prototype.slice.call(document.querySelectorAll(".ptabs button"));
+  ptabs.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      ptabs.forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+    });
+    b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { var n = ptabs[(i + d + ptabs.length) % ptabs.length]; n.focus(); n.click(); } });
+  });
+
+  /* ---- Services: morphing frame ---- */
+  var morph = document.getElementById("morph"), mBig = document.getElementById("mBig"), mUse = document.getElementById("mUse"), mDims = document.getElementById("mDims");
+  var svcBtns = document.querySelectorAll("#svcList button"), svcIdx = 0, svcUserTouched = false;
+  function pick(i) {
+    svcIdx = i; var b = svcBtns[i];
+    svcBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+    morph.style.width = b.dataset.w + "%"; morph.style.height = b.dataset.h + "%";
+    mBig.textContent = b.dataset.big; mUse.textContent = b.dataset.use; mDims.textContent = b.dataset.dims;
+  }
+  svcBtns.forEach(function (b, i) {
+    b.addEventListener("mouseenter", function () { svcUserTouched = true; pick(i); });
+    b.addEventListener("focus", function () { svcUserTouched = true; pick(i); });
+    b.addEventListener("click", function () { svcUserTouched = true; pick(i); });
+  });
+  if (!reduce) setInterval(function () { if (!svcUserTouched) pick((svcIdx + 1) % svcBtns.length); }, 2600);
+
+  /* ---- Edit timeline: scroll position = playhead ---- */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
+  var vTrack = document.getElementById("vTrack"), aTrack = document.getElementById("aTrack"), playhead = document.getElementById("playhead"), tracks = document.getElementById("tracks"), tlTc = document.getElementById("tlTc");
+  var clips = scenes.map(function (sc) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "clip"; b.textContent = sc.getAttribute("data-scene"); b.setAttribute("data-af", "Jump");
+    b.addEventListener("click", function () { sc.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+    vTrack.appendChild(b);
+    var a = document.createElement("div"); a.className = "aud"; aTrack.appendChild(a);
+    return { el: b, aud: a, sc: sc };
+  });
+  function layoutClips() { clips.forEach(function (c) { var h = c.sc.offsetHeight; c.el.style.flexGrow = h; c.aud.style.flexGrow = h; }); }
+  var TOTAL_FRAMES = 24 * 90; // a 90-second "cut"
+  function updatePlayhead() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    playhead.style.left = (p * tracks.clientWidth - 1) + "px";
+    tlTc.textContent = tcFromFrames(Math.floor(p * TOTAL_FRAMES));
+    var mid = innerHeight * 0.4;
+    clips.forEach(function (c) { var r = c.sc.getBoundingClientRect(); c.el.classList.toggle("on", r.top <= mid && r.bottom > mid); });
+  }
+  layoutClips(); updatePlayhead();
+  addEventListener("scroll", updatePlayhead, { passive: true });
+  addEventListener("resize", function () { layoutClips(); updatePlayhead(); });
+  document.fonts && document.fonts.ready.then(function () { layoutClips(); updatePlayhead(); });
+})();
+</script>
+
+</body></html>
