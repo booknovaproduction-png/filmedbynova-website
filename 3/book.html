@@ -242,9 +242,9 @@
     delete data._next;
     go.disabled = true; go.textContent = "Sending…";
     var finished = false;
-    var slow = setTimeout(function () { if (!finished) go.textContent = "Still sending…"; }, 6000);
+    var slow = setTimeout(function () { if (!finished) { go.textContent = "Still sending…"; err.style.display = "block"; err.style.borderColor = "var(--line)"; err.textContent = "Hang tight, this can take up to a minute. Please keep this page open."; } }, 6000);
     var ctrl = window.AbortController ? new AbortController() : null;
-    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
     // Plan B: the standard (non-JavaScript) send. It always answers, and on the very first
     // request it shows FormSubmit's one-time "activate this form" page.
     function sendTheClassicWay() {
@@ -259,7 +259,7 @@
       .then(function (res) {
         if (finished) return;
         if (!res.ok || String(res.j.success) === "false") return sendTheClassicWay();
-        finished = true; clearTimeout(slow); clearTimeout(limit);
+        finished = true; clearTimeout(slow); clearTimeout(limit); err.style.display = "none";
         document.getElementById("donemsg").textContent = "Thanks, " + data.Name.split(" ")[0] + "! We've got your request and will reply to " + data.email + " within a day.";
         form.hidden = true; done.hidden = false; done.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
       })
