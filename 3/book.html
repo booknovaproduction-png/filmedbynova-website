@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book a shoot · Filmed by Nova</title>
+<meta name="description" content="Tell Filmed by Nova about your shoot. Video, photo and content in Mississauga and the GTA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='24 28.5 64.3 64'><rect x='24' y='28.5' width='64.3' height='64' fill='%230A0A0A'/><circle cx='56.16' cy='60.48' r='29' fill='none' stroke='%23C9A84C' stroke-width='2'/><path fill='%23C9A84C' d='M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z'/></svg>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://filmedbynova.ca/book.html">
+<meta property="og:title" content="Book a shoot · Filmed by Nova">
+<meta property="og:description" content="Tell us about your project and we'll get back to you within a day.">
+<meta property="og:image" content="https://filmedbynova.ca/thumb.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+  :root { --ground:#0A0A0A; --surface:#121211; --raise:#1a1a18; --line:#2a2a27; --text:#F4F2EC; --muted:#A3A19A; --faint:#6E6C66;
+          --amber:#C9A84C; --amber2:#E8C96A; --bad:#E07A5F; --font: Helvetica, "Helvetica Neue", Arial, sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--font); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; background:
+      radial-gradient(60% 40% at 85% 0%, rgba(201,168,76,.10), transparent 70%),
+      radial-gradient(50% 30% at 0% 100%, rgba(201,168,76,.06), transparent 70%), var(--ground); }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+  .mono { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  header { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; white-space: nowrap; }
+  .brand .mk { width: 34px; height: 34px; display: block; }
+  .brand .bw { display: flex; flex-direction: column; line-height: 1; border-left: 1px solid var(--amber); padding-left: 14px; }
+  .brand .bw b { font-weight: 700; font-size: 18px; letter-spacing: .01em; }
+  .brand .bw em { font-style: normal; font-size: 7.5px; letter-spacing: .44em; color: var(--amber); margin-bottom: 4px; }
+  .back { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 14px 0; margin: -14px 0; }
+  .back:hover { color: var(--text); }
+  main { padding-block: clamp(36px, 6vw, 72px) clamp(56px, 8vw, 96px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .intro .k { color: var(--amber); }
+  h1 { margin: 14px 0 0; font-size: clamp(40px, 6vw, 72px); line-height: .95; font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; }
+  h1 span { color: var(--amber); font-weight: 400; display: block; }
+  .intro p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 40ch; margin: 22px 0 0; }
+  .steps { list-style: none; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--line); }
+  .steps li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .steps b { color: var(--amber); font-size: 12px; letter-spacing: .1em; padding-top: 2px; }
+  .steps strong { color: var(--text); font-weight: 600; display: block; }
+  .alt { margin-top: 24px; font-size: 14px; color: var(--muted); }
+  .alt a { color: var(--amber); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,.4); }
+  form, .done { background: var(--surface); border: 1px solid var(--line); padding: clamp(20px, 3.4vw, 40px); }
+  fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
+  legend { padding: 0; margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .f { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; min-width: 0; }
+  .f > span { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+  .f > span i { font-style: normal; color: var(--amber); }
+  .f > span small { font-weight: 400; letter-spacing: 0; color: var(--faint); }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--raise); border: 1px solid var(--line);
+      border-radius: 0; padding: 13px 14px; min-height: 48px; outline: none; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--amber) 50%), linear-gradient(135deg, var(--amber) 50%, transparent 50%);
+      background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+  input[type=date] { color-scheme: dark; }
+  textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+  input:focus, select:focus, textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(201,168,76,.18); }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  .f.err input, .f.err select, .f.err textarea { border-color: var(--bad); }
+  .f .msg { display: none; font-size: 12px; color: var(--bad); }
+  .f.err .msg { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; padding: 0; }
+  .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); background: var(--raise);
+      font-size: 14px; color: var(--muted); cursor: pointer; transition: all .15s; user-select: none; }
+  .chips input:checked + span { border-color: var(--amber); color: #0A0A0A; background: var(--amber); font-weight: 700; }
+  .chips input:focus-visible + span { box-shadow: 0 0 0 3px rgba(201,168,76,.35); }
+  .chips span:hover { color: var(--text); border-color: var(--faint); }
+  .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 8px; }
+  button { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 26px;
+      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #0A0A0A; background: var(--amber);
+      border: 1px solid var(--amber); cursor: pointer; transition: background .2s; }
+  button:hover { background: var(--amber2); }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .fine { font-size: 12px; color: var(--faint); line-height: 1.5; }
+  .formerr { display: none; margin-top: 16px; padding: 14px 16px; border: 1px solid var(--bad); color: var(--text); font-size: 14px; line-height: 1.5; }
+  .formerr a { color: var(--amber); }
+  .done { text-align: left; }
+  .done svg { width: 64px; height: 64px; }
+  .done h2 { margin: 18px 0 0; font-size: clamp(28px, 4vw, 40px); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+  .done p { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 14px 0 0; }
+  .done .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .done a.b { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 20px; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; text-decoration: none; border: 1px solid var(--line); }
+  .done a.b.p { background: var(--amber); color: #0A0A0A; border-color: var(--amber); }
+  footer { border-top: 1px solid var(--line); padding-block: 24px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  @media (max-width: 340px) { .brand .bw em { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Filmed by Nova home"><svg class="mk" viewBox="25.5 30 61.3 61" aria-hidden="true"><circle cx="56.16" cy="60.48" r="30" fill="none" stroke="#C9A84C" vector-effect="non-scaling-stroke"/><path fill="#C9A84C" d="M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z"/><circle cx="56.16" cy="60.48" r="4" fill="#0A0A0A"/><circle cx="56.16" cy="60.48" r="1.8" fill="#E8C96A"/></svg><span class="bw" aria-hidden="true"><em>FILMED BY</em><b>NOVA</b></span></a>
+    <a class="back" href="./#pricing">&larr; Back to pricing</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="intro">
+      <div class="mono k">Book a shoot</div>
+      <h1>Let&rsquo;s plan<span>your shoot.</span></h1>
+      <p>Tell us what you&rsquo;re working on and we&rsquo;ll get back to you within a day with availability and next steps.</p>
+      <ol class="steps">
+        <li><b>01</b><div><strong>Send your request</strong>Takes about two minutes.</div></li>
+        <li><b>02</b><div><strong>We reply within a day</strong>Availability, questions and a quote.</div></li>
+        <li><b>03</b><div><strong>Lock in your date</strong>A simple agreement and a 50% deposit.</div></li>
+      </ol>
+      <p class="alt">Prefer email? <a href="mailto:hello@filmedbynova.ca">hello@filmedbynova.ca</a><br>Or DM us on Instagram <a href="https://instagram.com/filmedbynova" target="_blank" rel="noopener">@filmedbynova</a></p>
+    </section>
+
+    <section>
+      <form id="book" action="https://formsubmit.co/hello@filmedbynova.ca" method="POST" novalidate>
+        <input type="hidden" name="_subject" id="subj" value="New booking request · Filmed by Nova">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://filmedbynova.ca/book.html?sent=1">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+        <fieldset>
+          <legend>01 · Your details</legend>
+          <div class="row">
+            <label class="f" data-req><span>Full name <i>*</i></span><input name="Name" autocomplete="name" required><em class="msg">Please add your name.</em></label>
+            <label class="f" data-req><span>Email <i>*</i></span><input type="email" name="email" autocomplete="email" inputmode="email" required><em class="msg">Please add a valid email.</em></label>
+          </div>
+          <div class="row">
+            <label class="f"><span>Phone <small>(optional)</small></span><input type="tel" name="Phone" autocomplete="tel" inputmode="tel"></label>
+            <label class="f"><span>Business or brand <small>(optional)</small></span><input name="Business" autocomplete="organization"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>02 · What you&rsquo;re looking for</legend>
+          <div class="f" data-req data-chips>
+            <span>What do you need? <i>*</i></span>
+            <div class="chips" role="radiogroup" aria-label="What do you need?">
+              <label><input type="radio" name="Service" value="Video" required><span>Video</span></label>
+              <label><input type="radio" name="Service" value="Photo"><span>Photo</span></label>
+              <label><input type="radio" name="Service" value="Video + Photo"><span>Video + Photo</span></label>
+              <label><input type="radio" name="Service" value="Monthly content"><span>Monthly content</span></label>
+              <label><input type="radio" name="Service" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+            <em class="msg">Pick one so we know where to start.</em>
+          </div>
+          <label class="f"><span>Package</span>
+            <select name="Package" id="pkg"><option value="Not sure yet / custom">Not sure yet / custom</option><optgroup label="Video · Weddings"><option value="Video · Weddings – Standard">Weddings · Standard · $1,400</option><option value="Video · Weddings – Premium">Weddings · Premium · $2,200</option></optgroup><optgroup label="Video · Events &amp; Corporate"><option value="Video · Events &amp; Corporate – Half Day">Events &amp; Corporate · Half Day · $750</option><option value="Video · Events &amp; Corporate – Full Day">Events &amp; Corporate · Full Day · $1,400</option></optgroup><optgroup label="Video · Real Estate"><option value="Video · Real Estate – Standard">Real Estate · Standard · $300</option><option value="Video · Real Estate – Premium">Real Estate · Premium · $500</option></optgroup><optgroup label="Video · Social Media Content"><option value="Video · Social Media Content – Starter">Social Media Content · Starter · $350</option><option value="Video · Social Media Content – Growth">Social Media Content · Growth · $650</option></optgroup><optgroup label="Photo · Portraits &amp; Headshots"><option value="Photo · Portraits &amp; Headshots – Headshot">Portraits &amp; Headshots · Headshot · $175</option><option value="Photo · Portraits &amp; Headshots – Portrait Session">Portraits &amp; Headshots · Portrait Session · $325</option></optgroup><optgroup label="Photo · Events"><option value="Photo · Events – 2-Hour Coverage">Events · 2-Hour Coverage · $350</option><option value="Photo · Events – Half Day">Events · Half Day · $650</option></optgroup><optgroup label="Photo · Brand &amp; Product"><option value="Photo · Brand &amp; Product – Essentials">Brand &amp; Product · Essentials · $500</option><option value="Photo · Brand &amp; Product – Signature">Brand &amp; Product · Signature · $850</option></optgroup><optgroup label="Photo · Real Estate"><option value="Photo · Real Estate – Standard">Real Estate · Standard · $199</option><option value="Photo · Real Estate – Premium">Real Estate · Premium · $279</option></optgroup><optgroup label="Photo · Weddings &amp; Couples"><option value="Photo · Weddings &amp; Couples – Engagement">Weddings &amp; Couples · Engagement · $375</option><option value="Photo · Weddings &amp; Couples – Wedding Day">Weddings &amp; Couples · Wedding Day · $1,600</option></optgroup><optgroup label="Film + Stills Bundles"><option value="Film + Stills Bundles – Event Bundle">Film + Stills Bundles · Event Bundle · $1,200</option><option value="Film + Stills Bundles – Brand Bundle">Film + Stills Bundles · Brand Bundle · $1,300</option><option value="Film + Stills Bundles – Wedding Bundle">Film + Stills Bundles · Wedding Bundle · $2,600</option></optgroup><optgroup label="Monthly Retainers"><option value="Monthly Retainers – Content Creator">Monthly Retainers · Content Creator · $1,000/month</option><option value="Monthly Retainers – Brand Partner">Monthly Retainers · Brand Partner · $1,800/month</option><option value="Monthly Retainers – Real Estate Agent">Monthly Retainers · Real Estate Agent · $900/month</option></optgroup></select>
+          </label>
+          <div class="row">
+            <label class="f"><span>Shoot or event date <small>(if you have one)</small></span><input type="date" name="Date" id="date"></label>
+            <label class="f"><span>Location</span><input name="Location" placeholder="e.g. Mississauga, Toronto"></label>
+          </div>
+          <div class="row">
+            <label class="f"><span>Budget</span>
+              <select name="Budget"><option value="">Choose a range</option><option>Under $500</option><option>$500 – $1,000</option><option>$1,000 – $2,000</option><option>$2,000+</option><option>Not sure yet</option></select>
+            </label>
+            <label class="f"><span>How did you hear about us?</span>
+              <select name="Heard about us"><option value="">Choose one</option><option>Instagram</option><option>Referral / word of mouth</option><option>Google</option><option>Saw our work at an event</option><option>Other</option></select>
+            </label>
+          </div>
+          <label class="f" data-req><span>Tell us about the project <i>*</i></span>
+            <textarea name="Project details" required placeholder="What are you planning, what's it for, and anything we should know (style, references, must-have shots)?"></textarea>
+            <em class="msg">A few lines about the project helps us quote accurately.</em>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" id="go">Send booking request</button>
+          <span class="fine">We&rsquo;ll only use your details to reply to this request.</span>
+        </div>
+        <div class="formerr" id="ferr" role="alert"></div>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <svg class="mk" style="width:64px;height:64px" viewBox="25.5 30 61.3 61" aria-hidden="true"><circle cx="56.16" cy="60.48" r="30" fill="none" stroke="#C9A84C" vector-effect="non-scaling-stroke"/><path fill="#C9A84C" d="M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z"/><circle cx="56.16" cy="60.48" r="4" fill="#0A0A0A"/><circle cx="56.16" cy="60.48" r="1.8" fill="#E8C96A"/></svg>
+        <h2>Request sent.</h2>
+        <p id="donemsg">Thanks! We&rsquo;ve got your request and will reply within a day.</p>
+        <div class="btns"><a class="b p" href="./#work">See our work</a><a class="b" href="https://instagram.com/filmedbynova" target="_blank" rel="noopener">@filmedbynova</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span class="mono">© 2026 Filmed by Nova · Mississauga · GTA</span><span class="mono">Find the light. Tell the story.</span></div></footer>
+
+<script>
+(function () {
+  var form = document.getElementById("book"), done = document.getElementById("done"), err = document.getElementById("ferr"), go = document.getElementById("go");
+  var q = new URLSearchParams(location.search);
+
+  // Arrived back from the no-JavaScript fallback
+  if (q.get("sent")) { form.hidden = true; done.hidden = false; }
+
+  // Pre-select the package (and service type) from the "Book this" button
+  var pkg = q.get("package"), sel = document.getElementById("pkg");
+  if (pkg) {
+    var opt = [].slice.call(sel.options).find(function (o) { return o.value === pkg; });
+    if (opt) {
+      sel.value = pkg;
+      var grp = opt.parentNode.label || "", svc = q.get("service");
+      if (!svc) svc = /^Video/.test(grp) ? "Video" : /^Photo/.test(grp) ? "Photo" : /Bundle/.test(grp) ? "Video + Photo" : /Retainer/.test(grp) ? "Monthly content" : null;
+      if (svc) { var r = form.querySelector('input[name="Service"][value="' + svc + '"]'); if (r) r.checked = true; }
+    }
+  } else if (q.get("service")) {
+    var r2 = form.querySelector('input[name="Service"][value="' + q.get("service") + '"]'); if (r2) r2.checked = true;
+  }
+  // No past dates
+  var d = new Date(); document.getElementById("date").min = d.toISOString().slice(0, 10);
+
+  function validate() {
+    var ok = true, first = null;
+    form.querySelectorAll("[data-req]").forEach(function (f) {
+      var bad;
+      if (f.hasAttribute("data-chips")) bad = !form.querySelector('input[name="Service"]:checked');
+      else { var el = f.querySelector("input,textarea"); bad = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())); }
+      f.classList.toggle("err", bad);
+      if (bad && !first) first = f;
+      if (bad) ok = false;
+    });
+    if (first) { (first.querySelector("input,textarea") || first).focus({ preventScroll: true }); first.scrollIntoView({ block: "center", behavior: "smooth" }); }
+    return ok;
+  }
+  form.addEventListener("input", function (e) { var f = e.target.closest(".f.err"); if (f) f.classList.remove("err"); });
+  form.addEventListener("change", function (e) { var f = e.target.closest(".f.err"); if (f) f.classList.remove("err"); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.style.display = "none";
+    if (!validate()) return;
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    if (data._honey) return;                      // bot
+    data._subject = "New booking request · " + (data.Name || "") + " · " + (data.Service || "");
+    delete data._next;
+    go.disabled = true; go.textContent = "Sending…";
+    fetch("https://formsubmit.co/ajax/hello@filmedbynova.ca", {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || String(res.j.success) === "false") throw new Error(res.j.message || "Send failed");
+        document.getElementById("donemsg").textContent = "Thanks, " + data.Name.split(" ")[0] + "! We've got your request and will reply to " + data.email + " within a day.";
+        form.hidden = true; done.hidden = false; done.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(function () {
+        go.disabled = false; go.textContent = "Send booking request";
+        err.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:hello@filmedbynova.ca">hello@filmedbynova.ca</a>.';
+        err.style.display = "block";
+      });
+  });
+})();
+</script>
+</body>
+</html>
