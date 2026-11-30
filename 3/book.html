@@ -119,12 +119,12 @@
     </section>
 
     <section>
-      <form id="book" action="https://formsubmit.co/hello@filmedbynova.ca" method="POST" novalidate>
-        <input type="hidden" name="_subject" id="subj" value="New booking request · Filmed by Nova">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://filmedbynova.ca/book.html?sent=1">
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <form id="book" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="87d7b9b4-07a6-4d94-95db-45433ee4968d">
+        <input type="hidden" name="subject" id="subj" value="New booking request · Filmed by Nova">
+        <input type="hidden" name="from_name" value="Filmed by Nova website">
+        <input type="hidden" name="redirect" value="https://filmedbynova.ca/book.html?sent=1">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
 
         <fieldset>
           <legend>01 · Your details</legend>
@@ -237,28 +237,28 @@
     if (!validate()) return;
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
-    if (data._honey) return;                      // bot
-    data._subject = "New booking request · " + (data.Name || "") + " · " + (data.Service || "");
-    delete data._next;
+    if (data.botcheck) return;                    // bot
+    data.subject = "New booking request · " + (data.Name || "") + " · " + (data.Service || "");
+    delete data.redirect; delete data.botcheck;
     go.disabled = true; go.textContent = "Sending…";
     var finished = false;
-    var slow = setTimeout(function () { if (!finished) { go.textContent = "Still sending…"; err.style.display = "block"; err.style.borderColor = "var(--line)"; err.textContent = "Hang tight, this can take up to a minute. Please keep this page open."; } }, 6000);
+    var slow = setTimeout(function () { if (!finished) { go.textContent = "Still sending…"; err.style.display = "block"; err.style.borderColor = "var(--line)"; err.textContent = "Almost there. Please keep this page open."; } }, 6000);
     var ctrl = window.AbortController ? new AbortController() : null;
-    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 90000);
+    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     // Plan B: the standard (non-JavaScript) send. It always answers, and on the very first
     // request it shows FormSubmit's one-time "activate this form" page.
     function sendTheClassicWay() {
       if (finished) return; finished = true; clearTimeout(slow); clearTimeout(limit);
-      document.getElementById("subj").value = data._subject;
+      document.getElementById("subj").value = data.subject;
       HTMLFormElement.prototype.submit.call(form);
     }
-    fetch("https://formsubmit.co/ajax/hello@filmedbynova.ca", {
+    fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (finished) return;
-        if (!res.ok || String(res.j.success) === "false") return sendTheClassicWay();
+        if (!res.ok || res.j.success === false || String(res.j.success) === "false") return sendTheClassicWay();
         finished = true; clearTimeout(slow); clearTimeout(limit); err.style.display = "none";
         document.getElementById("donemsg").textContent = "Thanks, " + data.Name.split(" ")[0] + "! We've got your request and will reply to " + data.email + " within a day.";
         form.hidden = true; done.hidden = false; done.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
