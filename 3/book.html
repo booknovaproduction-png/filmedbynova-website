@@ -241,19 +241,29 @@
     data._subject = "New booking request · " + (data.Name || "") + " · " + (data.Service || "");
     delete data._next;
     go.disabled = true; go.textContent = "Sending…";
+    var finished = false;
+    var slow = setTimeout(function () { if (!finished) go.textContent = "Still sending…"; }, 6000);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    // Plan B: the standard (non-JavaScript) send. It always answers, and on the very first
+    // request it shows FormSubmit's one-time "activate this form" page.
+    function sendTheClassicWay() {
+      if (finished) return; finished = true; clearTimeout(slow); clearTimeout(limit);
+      document.getElementById("subj").value = data._subject;
+      HTMLFormElement.prototype.submit.call(form);
+    }
     fetch("https://formsubmit.co/ajax/hello@filmedbynova.ca", {
-      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data)
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok || String(res.j.success) === "false") throw new Error(res.j.message || "Send failed");
+        if (finished) return;
+        if (!res.ok || String(res.j.success) === "false") return sendTheClassicWay();
+        finished = true; clearTimeout(slow); clearTimeout(limit);
         document.getElementById("donemsg").textContent = "Thanks, " + data.Name.split(" ")[0] + "! We've got your request and will reply to " + data.email + " within a day.";
         form.hidden = true; done.hidden = false; done.focus(); window.scrollTo({ top: 0, behavior: "smooth" });
       })
-      .catch(function () {
-        go.disabled = false; go.textContent = "Send booking request";
-        err.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:hello@filmedbynova.ca">hello@filmedbynova.ca</a>.';
-        err.style.display = "block";
-      });
+      .catch(sendTheClassicWay);
   });
 })();
 </script>
