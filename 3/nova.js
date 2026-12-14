@@ -450,6 +450,26 @@
   }
   onScroll();
 
+  /* ---- Mobile bar: the left side always leads to the next chapter ---- */
+  var mNext = $("#mbarNext");
+  if (mNext && scenes.length) {
+    var nextScene = null;
+    scrollFns.push(function () {
+      var mid = window.innerHeight * 0.4, idx = 0;
+      scenes.forEach(function (sc, i) { if (sc.getBoundingClientRect().top <= mid) idx = i; });
+      var n = scenes[idx + 1] || null; if (n === nextScene && mNext.getAttribute("data-set")) return;
+      nextScene = n; mNext.setAttribute("data-set", "1"); mNext.classList.toggle("up", !n);
+      $("small", mNext).textContent = n ? "Next" : "Back to";
+      $("span", mNext).textContent = n ? n.getAttribute("data-rail") : "Top";
+    });
+    mNext.addEventListener("click", function () {
+      var t = nextScene || $("#top") || d.body;
+      if (window.novaScrollTo) window.novaScrollTo(nextScene ? t : 0);
+      else window.scrollTo({ top: nextScene ? t.getBoundingClientRect().top + window.scrollY - 70 : 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    onScroll();
+  }
+
   /* ---- Sticky mobile call to action ---- */
   var mbar = $(".mbar"), contact = $("#contact");
   if (mbar && hero && hasIO) {

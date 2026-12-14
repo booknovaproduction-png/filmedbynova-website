@@ -32,9 +32,11 @@
       e.preventDefault(); lenis.scrollTo(id === "#top" ? 0 : yOf(t));
       try { history.replaceState(null, "", id); } catch (x) {}
     });
-    // The page must not scroll behind the photo viewer
-    var lb = $("#lb");
-    if (lb) new MutationObserver(function () { if (lb.open) lenis.stop(); else lenis.start(); }).observe(lb, { attributes: true, attributeFilter: ["open"] });
+    // The page must not scroll behind the photo viewer or the booking sheet
+    var dialogs = $$("dialog");
+    dialogs.forEach(function (dg) {
+      new MutationObserver(function () { if (dialogs.some(function (x) { return x.open; })) lenis.stop(); else lenis.start(); }).observe(dg, { attributes: true, attributeFilter: ["open"] });
+    });
     if (gsap) { gsap.ticker.add(function (t) { lenis.raf(t * 1000); }); gsap.ticker.lagSmoothing(0); if (ST) lenis.on("scroll", ST.update); }
     else (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
