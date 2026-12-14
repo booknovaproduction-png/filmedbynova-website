@@ -15,7 +15,7 @@ export function Process() {
   return (
     <section id="process" className="section">
       <div className={`wrap ${kitHost}`}>
-        <Kit name="support" label="Support & movement" />
+        <Kit name="support" label="Support & movement" side="right" />
         <Reveal className="section-head">
           <span className="kicker">How it works</span>
           <h2 className="h2">

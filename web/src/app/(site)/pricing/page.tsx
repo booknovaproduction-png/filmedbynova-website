@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AddOns } from "@/components/pricing/AddOns";
@@ -7,7 +8,12 @@ import styles from "@/components/pricing/PricingPage.module.css";
 import { PricingTabs, type PricingTab } from "@/components/pricing/PricingTabs";
 import { Arrow } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
-import { catalog, priceNote, servicePageFor, type Medium } from "@/data/pricing";
+import {
+  catalog,
+  priceNote,
+  servicePageFor,
+  type Medium,
+} from "@/data/pricing";
 import { site } from "@/data/site";
 
 /** The lowest one-off price for a medium across the whole catalog, as the catalog writes it. */
@@ -19,7 +25,10 @@ function lowest(medium: Medium): string {
     .filter((tier) => !tier.small)
     .map((tier) => tier.price);
   const amount = (price: string) => Number(price.replace(/[^0-9.]/g, ""));
-  return prices.reduce((low, price) => (amount(price) < amount(low) ? price : low), prices[0] ?? "");
+  return prices.reduce(
+    (low, price) => (amount(price) < amount(low) ? price : low),
+    prices[0] ?? "",
+  );
 }
 
 const title = "Video and Photography Prices in Mississauga · Filmed by Nova";
@@ -50,7 +59,12 @@ const tabs: PricingTab[] = catalog.map((need) => {
       <>
         <PriceList need={need} />
         <p className={styles.more}>
-          <Link className="tlink quiet" href={`/${more.slug}`} data-track="svc_page" data-label={need.id}>
+          <Link
+            className="tlink quiet"
+            href={`/${more.slug}`}
+            data-track="svc_page"
+            data-label={need.id}
+          >
             {more.label} <Arrow />
           </Link>
         </p>
@@ -64,18 +78,24 @@ export default function PricingPage() {
     <>
       <section className={styles.top}>
         <div className="wrap">
-          <div className={styles.head}>
-            <h1 className="h1">
-              Every price, <em>in plain sight.</em>
-            </h1>
-            <p className="lede">Pick a package to start a booking request. Nothing to pay yet.</p>
+          <div className={kitHost}>
+            <Kit name="slate" label="Slate & shot list" place="top" />
+            <div className={styles.head}>
+              <h1 className="h1">
+                Every price, <em>in plain sight.</em>
+              </h1>
+              <p className="lede">
+                Pick a package to start a booking request. Nothing to pay yet.
+              </p>
+            </div>
           </div>
           <PricingTabs tabs={tabs} label="What are you shooting?" />
         </div>
       </section>
 
       <section className={`section ${styles.addons}`} id="add-ons">
-        <div className="wrap">
+        <div className={`wrap ${kitHost}`}>
+          <Kit name="support" label="Support & movement" side="left" />
           <Reveal className="section-head">
             <h2 className="h2">Add-ons</h2>
           </Reveal>

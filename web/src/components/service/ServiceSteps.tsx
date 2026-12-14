@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import { Reveal } from "@/components/ui/Reveal";
 import { StepFold } from "@/components/ui/StepFold";
 import { serviceSteps } from "@/data/services";
@@ -7,7 +8,8 @@ import styles from "./ServiceSteps.module.css";
 export function ServiceSteps() {
   return (
     <section className="section" id="process">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="support" label="Support & movement" side="left" />
         <Reveal className="section-head">
           <span className="kicker">How it works</span>
           <h2 className="h2">

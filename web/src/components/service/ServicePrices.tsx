@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import { PriceList } from "@/components/pricing/PriceList";
 import { PriceNote } from "@/components/pricing/PriceNote";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,7 +10,8 @@ import { RichText } from "./RichText";
 export function ServicePrices({ page }: { page: ServicePage }) {
   return (
     <section className="section" id="prices">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="slate" label="Slate & shot list" side="right" />
         <Reveal className="section-head">
           <span className="kicker">Prices</span>
           <h2 className="h2">

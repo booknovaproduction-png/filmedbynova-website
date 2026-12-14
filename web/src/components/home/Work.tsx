@@ -25,7 +25,7 @@ export function Work() {
   return (
     <section id="work" className="section">
       <div className={`wrap ${kitHost}`}>
-        <Kit name="monitor" label="Monitoring & focus" />
+        <Kit name="monitor" label="Monitoring & focus" side="left" />
         <Reveal className="section-head">
           <span className="kicker">Recent work</span>
           <h2 className="h2">

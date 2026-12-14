@@ -11,19 +11,19 @@ export function Faq() {
       <div className={`wrap ${styles.grid}`}>
         <div className={`${styles.head} ${kitHost}`}>
           <Reveal>
-          <span className="kicker">FAQ</span>
-          <h2 className="h2">
-            Fair questions, <em>plain answers.</em>
-          </h2>
-          <p className="lede">
-            Wondering about something else?{" "}
-            <BookLink className="tlink" intent={{ mode: "ask" }}>
-              Ask us
-            </BookLink>
-            .
-          </p>
+            <span className="kicker">FAQ</span>
+            <h2 className="h2">
+              Fair questions, <em>plain answers.</em>
+            </h2>
+            <p className="lede">
+              Wondering about something else?{" "}
+              <BookLink className="tlink" intent={{ mode: "ask" }}>
+                Ask us
+              </BookLink>
+              .
+            </p>
           </Reveal>
-          <Kit name="audio" label="Audio" place="faq" />
+          <Kit name="audio" label="Audio" place="faq" side="right" />
         </div>
         <FaqList items={faq} first={4} />
       </div>

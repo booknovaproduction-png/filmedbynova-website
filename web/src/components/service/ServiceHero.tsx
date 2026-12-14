@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Kit, kitHost } from "@/components/art/Kit";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { Arrow } from "@/components/ui/icons";
 import type { ServicePage } from "@/data/services";
@@ -19,14 +20,22 @@ export function ServiceHero({ page }: { page: ServicePage }) {
         <h1 className={`h1 ${styles.title}`}>
           <RichText value={page.h1} />
         </h1>
-        <p className={`lede ${styles.lede}`}>{page.lede}</p>
-        <div className={styles.actions}>
-          <BookLink className="btn btn-primary" intent={{ need: page.need }} data-track="cta_book" data-label={`hero ${page.slug}`}>
-            Book a shoot <Arrow />
-          </BookLink>
-          <a className="tlink" href="#prices">
-            See the prices <span aria-hidden="true">↓</span>
-          </a>
+        <div className={kitHost}>
+          <Kit name="camera" label="Camera & lenses" place="top" />
+          <p className={`lede ${styles.lede}`}>{page.lede}</p>
+          <div className={styles.actions}>
+            <BookLink
+              className="btn btn-primary"
+              intent={{ need: page.need }}
+              data-track="cta_book"
+              data-label={`hero ${page.slug}`}
+            >
+              Book a shoot <Arrow />
+            </BookLink>
+            <a className="tlink" href="#prices">
+              See the prices <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
         <dl className={styles.facts}>
           {page.facts.map((fact) => (

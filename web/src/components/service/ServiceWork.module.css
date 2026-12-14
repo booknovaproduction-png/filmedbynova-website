@@ -1,5 +1,9 @@
 /* The heading may run the width of the page. The line under it keeps its reading width. */
 .head { max-width: none; }
+/* While the sketch sits in the corner, the heading stops short of it. */
+@media (min-width: 761px) and (max-width: 1499px) {
+  :global(.section-head).head { max-width: min(640px, calc(100% - 220px)); }
+}
 
 /* Photos that follow the films get room of their own. */
 .below { margin-top: clamp(56px, 8vw, 96px); }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Kit, kitHost } from "@/components/art/Kit";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { Arrow } from "@/components/ui/icons";
 import { servicePages, type ServicePage } from "@/data/services";
@@ -12,7 +13,8 @@ export function ServiceClose({ page }: { page: ServicePage }) {
 
   return (
     <section className="section">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="light" label="Lighting & grip" place="margin" side="left" />
         <h2 className="h1">
           <RichText value={page.closing} />
         </h2>

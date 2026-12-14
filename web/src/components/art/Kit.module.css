@@ -1,7 +1,8 @@
 /* Gear sketches in the empty spaces.
    Phones: a small sketch in the gap above each section.
    Tablets and laptops: in the empty corner beside each heading.
-   Wide screens: larger, with a caption. */
+   Wide screens: larger, with a caption.
+   Wider still: out in the empty margins on either side of the page. */
 .host { position: relative; }
 
 .kit {
@@ -14,6 +15,12 @@
 
 /* The FAQ sketch is placed against the heading block, which has no side padding of its own. */
 .faq { right: 0; }
+
+/* The top of an inner page: beside the opening lines, once there is an empty right-hand side to put it in.
+   It is placed against a block with no padding of its own. */
+.top { display: none; }
+/* A sketch that only appears once the side margins open up. */
+.margin { display: none; }
 
 @media (min-width: 761px) {
   .kit { --kw: 132px; top: -12px; }
@@ -42,6 +49,24 @@
   .light { --kw: 180px; top: auto; bottom: -8px; }
   .faq { --kw: 190px; top: auto; }
   .contact { --kw: 150px; top: auto; }
+}
+
+@media (min-width: 1280px) {
+  .top { display: block; --kw: clamp(200px, 17vw, 250px); top: 0; right: 0; }
+  .top svg { --ks: 1.3; }
+}
+
+/* The page is narrower than the screen from here, so the sketches move out into the margins.
+   The page column is 1216px wide with its padding. A sketch stops 20px short of the words. */
+@media (min-width: 1500px) {
+  .margin { display: block; }
+  .left, .right { position: absolute; top: 76px; bottom: auto; margin: 0; --kw: clamp(150px, calc((100vw - 1216px) / 2 - 16px), 270px); }
+  .left svg, .right svg { --ks: 1.4; }
+  .left { left: auto; right: calc(100% - 28px); }
+  .right { right: auto; left: calc(100% - 28px); }
+  /* The FAQ sketch is placed against the heading block in the left column. The page's words are 1120px wide
+     from here up, so the right-hand margin starts that far across, plus the gap. */
+  .faq.right { left: 1140px; top: 0; }
 }
 
 @media print { .kit { display: none; } }

@@ -14,7 +14,7 @@ export function About() {
   return (
     <section id="about" className="section">
       <div className={`wrap ${kitHost}`}>
-        <Kit name="light" label="Lighting & grip" place="light" />
+        <Kit name="light" label="Lighting & grip" place="light" side="left" />
         <Reveal className={styles.copy}>
           <span className="kicker">About</span>
           <h2 className="sr">About Filmed by Nova</h2>

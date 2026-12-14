@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { ChevronIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,19 +10,26 @@ export function ServiceFaq({ questions }: { questions: Question[] }) {
   return (
     <section className="section" id="faq">
       <div className={`wrap ${styles.cols}`}>
-        <Reveal className={styles.head}>
-          <span className="kicker">FAQ</span>
-          <h2 className="h2">
-            Fair questions, <em>plain answers.</em>
-          </h2>
-          <p className={styles.ask}>
-            Wondering about something else?{" "}
-            <BookLink className="tlink" intent={{ mode: "ask" }} data-track="faq_ask">
-              Ask us
-            </BookLink>
-            .
-          </p>
-        </Reveal>
+        <div className={`${styles.head} ${kitHost}`}>
+          <Reveal>
+            <span className="kicker">FAQ</span>
+            <h2 className="h2">
+              Fair questions, <em>plain answers.</em>
+            </h2>
+            <p className={styles.ask}>
+              Wondering about something else?{" "}
+              <BookLink
+                className="tlink"
+                intent={{ mode: "ask" }}
+                data-track="faq_ask"
+              >
+                Ask us
+              </BookLink>
+              .
+            </p>
+          </Reveal>
+          <Kit name="audio" label="Audio" place="faq" side="right" />
+        </div>
         <div className={styles.list}>
           {questions.map((item, i) => (
             <details key={item.q} className={styles.item} open={i === 0}>

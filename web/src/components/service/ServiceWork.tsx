@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import { Stills } from "@/components/media/Stills";
 import { Reveal } from "@/components/ui/Reveal";
 import { filmById } from "@/data/films";
@@ -16,7 +17,8 @@ export function ServiceWork({ work }: { work: Work }) {
 
   return (
     <section className="section" id="work">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="monitor" label="Monitoring & focus" side="left" />
         <Reveal className={`section-head ${styles.head}`}>
           <span className="kicker">{work.kicker}</span>
           <h2 className="h2">

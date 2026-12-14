@@ -15,7 +15,7 @@ export function Contact() {
   return (
     <section id="contact" className="section">
       <div className={`wrap ${styles.grid} ${kitHost}`}>
-        <Kit name="slate" label="Slate & shot list" place="contact" />
+        <Kit name="slate" label="Slate & shot list" place="contact" side="left" />
         <div>
           <Reveal>
             <span className="kicker">Get in touch</span>
