@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "bash vercel-build.sh",
+  "outputDirectory": "_site"
+}
