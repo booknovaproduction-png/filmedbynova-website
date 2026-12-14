@@ -73,6 +73,9 @@
 .form :global(.field) { min-width: 0; }
 .form :global(.field) > span i { font-style: normal; color: var(--gold); }
 .form :global(.field) input, .form :global(.field) textarea { background: var(--bg); }
+/* The focused field gets a second line of border, in the error colour when it needs fixing. */
+.form :global(.field) input:focus, .form :global(.field) textarea:focus { box-shadow: 0 0 0 1px var(--gold); }
+.form :global(.field.err) input:focus, .form :global(.field.err) textarea:focus { box-shadow: 0 0 0 1px var(--bad); }
 .form :global(.field) input[type="date"] { min-width: 0; max-width: 100%; }
 .form :global(.field) input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

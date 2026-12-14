@@ -15,6 +15,8 @@
 .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 560; letter-spacing: -.016em; line-height: 1.3; }
 .mark { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--gold); white-space: nowrap; }
 .bullets { font-size: 15px; line-height: 1.5; color: var(--muted); transition: color .2s; }
+/* A long line breaks between two points, never inside one. */
+.bullet { display: inline-block; }
 .dot { color: var(--faint); }
 .price { font-size: clamp(18px, 1.7vw, 21px); font-weight: 600; letter-spacing: -.018em; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .price small { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }

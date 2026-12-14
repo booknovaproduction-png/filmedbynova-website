@@ -18,11 +18,12 @@
 
 .list { border-top: 1px solid var(--line); }
 .list > li { border-bottom: 1px solid var(--line); }
-.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; min-height: 56px; padding: 16px 0; color: var(--muted); text-decoration: none; transition: color .2s; }
+/* Title and running time share a line when they fit. On a narrow screen the running time drops below the title. */
+.item { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; min-height: 56px; padding: 16px 0; color: var(--muted); text-decoration: none; transition: color .2s; }
 .item:hover, .item[aria-current] { color: var(--text); }
 .title { font-size: 17px; font-weight: 560; letter-spacing: -.012em; }
-.meta { font-size: 14px; color: var(--faint); text-align: right; }
-.line { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--faint); transition: color .2s; }
+.meta { font-size: 14px; color: var(--faint); }
+.line { flex-basis: 100%; font-size: 15px; line-height: 1.45; color: var(--faint); transition: color .2s; }
 .item[aria-current] .line { color: var(--muted); }
 /* One small mark shows which film is in the player. */
 .item[aria-current] .title::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--gold); vertical-align: middle; transform: translateY(-1px); }
@@ -34,5 +35,12 @@
   .reel[data-set] .stage[data-shape="tall"] { height: min(64svh, 520px); }
   /* A mixed set keeps its one screen, so the list below does not jump when the film changes shape. */
   .reel[data-set="mixed"] .stage, .reel[data-set="mixed"] .stage[data-shape="tall"] { height: min(60svh, 460px); }
+  /* A set of wide films keeps the room its tallest one needs, for the same reason. */
+  .reel[data-set="wide"] .stage { aspect-ratio: var(--reserve, auto); align-items: center; }
   .reel[data-set="tall"] .list { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  /* Every entry reads the same way on a phone: title, then running time, then the line about it. */
+  .meta { flex-basis: 100%; }
 }

@@ -1,0 +1,28 @@
+/* The /book page: a short introduction, the booking steps, and what happens next. */
+
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(32px, 5.4vw, 72px) clamp(56px, 8vw, 96px); }
+.head :global(.h1) { font-size: clamp(34px, 5vw, 60px); }
+.head :global(.lede) { margin-top: 16px; max-width: 38ch; color: var(--muted); }
+.flow { min-width: 0; }
+
+.next { border-top: 1px solid var(--line); }
+.next li { display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
+.next li > b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1; color: var(--gold); }
+.next strong { display: block; font-weight: 560; color: var(--text); }
+.reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 20px; font-size: 15px; color: var(--muted); }
+.soc { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 50%; color: var(--soft); transition: border-color .2s, color .2s; }
+.soc:hover { border-color: var(--text); color: var(--text); }
+.soc svg { width: 18px; height: 18px; }
+
+/* The plain form shown only when JavaScript is off. */
+.plain { display: grid; gap: 20px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); }
+.plain :global(.field) input, .plain :global(.field) textarea { background: var(--bg); }
+.plain :global(.btn) { justify-self: start; }
+
+/* From a tablet up the introduction stays beside the steps. */
+@media (min-width: 900px) {
+  .page { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 96px); row-gap: 32px; align-items: start; }
+  .head { grid-column: 1; grid-row: 1; }
+  .aside { grid-column: 1; grid-row: 2; }
+  .flow { grid-column: 2; grid-row: 1 / span 2; }
+}

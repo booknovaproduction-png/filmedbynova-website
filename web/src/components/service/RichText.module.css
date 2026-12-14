@@ -1,0 +1,2 @@
+/* The italic half holds together. When it does not fit beside the plain half it moves to the next line whole. */
+.em { display: inline-block; }

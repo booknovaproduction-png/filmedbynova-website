@@ -81,22 +81,24 @@ export function PricingTabs({ tabs, label }: PricingTabsProps) {
 
   return (
     <div className={styles.root} data-ready={ready ? "" : undefined}>
-      <div ref={rowRef} className={styles.tabs} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`tab-${t.id}`}
-            className={styles.tab}
-            aria-selected={t.id === active}
-            aria-controls={t.id}
-            tabIndex={t.id === active ? 0 : -1}
-            onClick={() => choose(t.id, t.label)}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className={styles.bar}>
+        <div ref={rowRef} className={styles.tabs} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`tab-${t.id}`}
+              className={styles.tab}
+              aria-selected={t.id === active}
+              aria-controls={t.id}
+              tabIndex={t.id === active ? 0 : -1}
+              onClick={() => choose(t.id, t.label)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div ref={panelsRef}>
