@@ -1,0 +1,16 @@
+/* Row: native sideways scrolling with snap points. It runs edge to edge and lines up with the page gutter. */
+.row { --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); padding-inline: var(--edge); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.row::-webkit-scrollbar { display: none; }
+.row > li { flex: none; width: clamp(180px, 22vw, 260px); scroll-snap-align: start; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+
+.still { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-m); overflow: hidden; background: var(--surface); cursor: zoom-in; aspect-ratio: 4 / 5; }
+.still img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), opacity .3s; }
+.still:hover img { transform: scale(1.03); }
+
+@media (max-width: 560px) {
+  .row > li { width: 62vw; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .still:hover img { transform: none; } }

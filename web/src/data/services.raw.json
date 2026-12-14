@@ -1,0 +1,559 @@
+{
+  "films": {
+    "coffee": {
+      "file": "coffee-bar",
+      "ratio": "9/16",
+      "title": "Event Coffee Bar",
+      "meta": "Event recap · 0:19",
+      "line": "A mobile coffee bar at a corporate summit"
+    },
+    "market": {
+      "file": "market",
+      "ratio": "9/16",
+      "title": "Community Market",
+      "meta": "Event recap · 0:23",
+      "line": "A local outdoor vendor market"
+    },
+    "softball": {
+      "file": "softball",
+      "ratio": "16/9",
+      "title": "Company Softball Day",
+      "meta": "Event recap film · 0:21",
+      "line": "A company softball match"
+    },
+    "bakery": {
+      "file": "bakery",
+      "ratio": "9/16",
+      "title": "Cookie Bakery",
+      "meta": "Brand reel · 0:34",
+      "line": "A brand reel for a local cookie shop"
+    },
+    "catering": {
+      "file": "catering",
+      "ratio": "9/16",
+      "title": "Catering Company",
+      "meta": "Brand reel · 0:24",
+      "line": "A brand reel for a catering company"
+    },
+    "talking": {
+      "file": "talking-head",
+      "ratio": "9/16",
+      "title": "Talking-Head Setup",
+      "meta": "Personal · Talking head · 1:06",
+      "line": "A two-light setup for creators and founders"
+    },
+    "world": {
+      "file": "world-is-yours",
+      "ratio": "16/9",
+      "title": "The World Is Yours",
+      "meta": "Personal · Short film · 0:17",
+      "line": "A short film, shot and graded in-house"
+    },
+    "life": {
+      "file": "documenting-life",
+      "ratio": "4/3",
+      "title": "Documenting Life",
+      "meta": "Personal · Travel film · 0:26",
+      "line": "A travel film, shot and graded in-house"
+    },
+    "night": {
+      "file": "night-ride",
+      "ratio": "16/9",
+      "title": "Night Ride",
+      "meta": "Personal · Colour study · 0:16",
+      "line": "A colour study in slow motion"
+    }
+  },
+  "eventStills": [
+    {
+      "id": "photo-03784",
+      "full": "photo-03784.jpg",
+      "alt": "Speaker smiling on stage at the summit"
+    },
+    {
+      "id": "photo-03630",
+      "full": "photo-03630.jpg",
+      "alt": "Bartender pouring blue drinks into gold cups"
+    },
+    {
+      "id": "photo-03671",
+      "full": "photo-03671.jpg",
+      "alt": "Guests holding branded summit cups"
+    },
+    {
+      "id": "photo-02976",
+      "full": "photo-02976.jpg",
+      "alt": "Barista with a portafilter at a dark espresso bar"
+    },
+    {
+      "id": "photo-03694",
+      "full": "photo-03694.jpg",
+      "alt": "Coffee grinder on the bar"
+    },
+    {
+      "id": "photo-03688",
+      "full": "photo-03688.jpg",
+      "alt": "Coffee cups handed across the bar"
+    }
+  ],
+  "portraits": [
+    {
+      "id": "portrait-04620",
+      "full": "portrait-04620-1400.jpg",
+      "alt": "Smiling studio portrait on a grey backdrop"
+    },
+    {
+      "id": "portrait-04924",
+      "full": "portrait-04924-1400.jpg",
+      "alt": "Bold portrait against a red backdrop"
+    },
+    {
+      "id": "portrait-04694",
+      "full": "portrait-04694-1400.jpg",
+      "alt": "Moody low-key portrait on a black backdrop"
+    },
+    {
+      "id": "portrait-04568",
+      "full": "portrait-04568-1400.jpg",
+      "alt": "Relaxed headshot in a white tee"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "weddings",
+      "need": "weddings",
+      "nav": "Weddings",
+      "crumb": "Weddings",
+      "title": "Wedding Videographer & Photographer Mississauga · Filmed by Nova",
+      "desc": "Wedding films from $1,400 and wedding day photography at $1,600 in Mississauga and across the GTA. Every price is listed. We reply within a day.",
+      "service": "Wedding videography and photography",
+      "types": [
+        "Wedding videography",
+        "Wedding photography",
+        "Engagement photography"
+      ],
+      "h1": "Wedding films and photographs <em>in Mississauga and the GTA.</em>",
+      "lede": "We film and photograph weddings across the GTA. Wedding films start at $1,400. Wedding day photography is $1,600 and an engagement session is $375. Book film and photos together and save $400.",
+      "facts": [
+        {
+          "label": "Wedding films from",
+          "value": "$1,400"
+        },
+        {
+          "label": "Wedding day photos",
+          "value": "$1,600"
+        },
+        {
+          "label": "Film + photos",
+          "value": "$2,600"
+        },
+        {
+          "label": "We reply",
+          "value": "Within a day"
+        }
+      ],
+      "work": {
+        "kicker": "How we shoot",
+        "h2": "No wedding films here yet. <em>This is how we shoot.</em>",
+        "note": "These are personal films, shot and graded in-house. They show how we handle light, movement and colour.",
+        "films": [
+          "world",
+          "life",
+          "night"
+        ],
+        "stills": []
+      },
+      "ph2": "Wedding prices, <em>in plain sight.</em>",
+      "end": "Tell us about <em>your day.</em>",
+      "faq": [
+        {
+          "q": "How much does a wedding videographer cost in Mississauga?",
+          "a": "Our wedding films start at $1,400. That covers up to 8 hours, a 4 to 6 minute highlight film and a ceremony edit. Premium is $2,200 for the full day, with the ceremony and the speeches."
+        },
+        {
+          "q": "Can you film and photograph the same wedding?",
+          "a": "Yes. The Wedding Bundle is $2,600. It pairs the Standard wedding film with Wedding Day photos and saves $400 over booking them apart."
+        },
+        {
+          "q": "How much is wedding photography?",
+          "a": "Wedding Day photography is $1,600. You get up to 6 hours of coverage and 300 or more edited images, in an online gallery within 4 weeks."
+        },
+        {
+          "q": "Do you shoot engagements?",
+          "a": "Yes. An engagement session is $375. It runs 2 hours across 2 locations. You get 40 edited images in an online gallery within 2 weeks."
+        },
+        {
+          "q": "Do you travel outside Mississauga?",
+          "a": "We shoot across the GTA. Further out is fine too. We quote travel separately."
+        },
+        {
+          "q": "How do we hold our date?",
+          "a": "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date."
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "need": "events",
+      "nav": "Events",
+      "crumb": "Events",
+      "title": "Event Videographer & Photographer Mississauga · Filmed by Nova",
+      "desc": "Event video from $750 and event photography from $350 in Mississauga and across the GTA. Launches, conferences, parties and company days. Every price is listed.",
+      "service": "Event videography and photography",
+      "types": [
+        "Event videography",
+        "Event photography",
+        "Corporate video production"
+      ],
+      "h1": "Event video and photography <em>in Mississauga and the GTA.</em>",
+      "lede": "Launches, conferences, parties and company days. Video starts at $750 for a half day. Photography starts at $350 for two hours. Highlight reels arrive within 2 weeks.",
+      "facts": [
+        {
+          "label": "Event video from",
+          "value": "$750"
+        },
+        {
+          "label": "Event photos from",
+          "value": "$350"
+        },
+        {
+          "label": "Video + photos",
+          "value": "$1,200"
+        },
+        {
+          "label": "We reply",
+          "value": "Within a day"
+        }
+      ],
+      "work": {
+        "kicker": "Recent events",
+        "h2": "Three events, <em>cut short.</em>",
+        "note": "",
+        "films": [
+          "coffee",
+          "market",
+          "softball"
+        ],
+        "stills": [
+          {
+            "id": "photo-03784",
+            "full": "photo-03784.jpg",
+            "alt": "Speaker smiling on stage at the summit"
+          },
+          {
+            "id": "photo-03630",
+            "full": "photo-03630.jpg",
+            "alt": "Bartender pouring blue drinks into gold cups"
+          },
+          {
+            "id": "photo-03671",
+            "full": "photo-03671.jpg",
+            "alt": "Guests holding branded summit cups"
+          },
+          {
+            "id": "photo-02976",
+            "full": "photo-02976.jpg",
+            "alt": "Barista with a portafilter at a dark espresso bar"
+          },
+          {
+            "id": "photo-03694",
+            "full": "photo-03694.jpg",
+            "alt": "Coffee grinder on the bar"
+          },
+          {
+            "id": "photo-03688",
+            "full": "photo-03688.jpg",
+            "alt": "Coffee cups handed across the bar"
+          }
+        ],
+        "stills_h": "Stills from the summit"
+      },
+      "ph2": "Event prices, <em>in plain sight.</em>",
+      "end": "Tell us about <em>your event.</em>",
+      "faq": [
+        {
+          "q": "How much does event videography cost in Mississauga?",
+          "a": "A half day is $750. That covers up to 4 hours and a 3 to 4 minute highlight reel. A full day is $1,400, with up to 8 hours and a 5 to 7 minute recap film."
+        },
+        {
+          "q": "How much is event photography?",
+          "a": "Two hours is $350, with 75 or more edited images. A half day is $650, with 150 or more."
+        },
+        {
+          "q": "How fast do we get the video and photos?",
+          "a": "Highlight reels arrive within 2 weeks. The 2-hour photo gallery arrives within 1 week. Half day photo coverage includes 10 sneak peeks within 48 hours."
+        },
+        {
+          "q": "Can one booking cover video and photos?",
+          "a": "Yes. The Event Bundle is $1,200 for a half day of both. It saves $200 over booking them apart."
+        },
+        {
+          "q": "Where do you shoot?",
+          "a": "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately."
+        },
+        {
+          "q": "How do we book a date?",
+          "a": "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date."
+        }
+      ]
+    },
+    {
+      "slug": "brand-content",
+      "need": "brands",
+      "nav": "Brand content",
+      "crumb": "Brand content",
+      "title": "Brand Video & Social Media Content Mississauga · Filmed by Nova",
+      "desc": "Short-form video from $350, brand photography from $500 and monthly content from $1,000 for businesses in Mississauga and the GTA. Every price is listed.",
+      "service": "Brand video and social media content",
+      "types": [
+        "Social media video production",
+        "Brand photography",
+        "Product photography",
+        "Monthly content retainer"
+      ],
+      "h1": "Brand video and social content <em>for GTA businesses.</em>",
+      "lede": "Reels, TikToks, Shorts and the photographs your website needs. Short-form video starts at $350 for three clips. Brand photography starts at $500. Want new content every month? Retainers start at $1,000.",
+      "facts": [
+        {
+          "label": "Short-form video from",
+          "value": "$350"
+        },
+        {
+          "label": "Brand photos from",
+          "value": "$500"
+        },
+        {
+          "label": "Monthly from",
+          "value": "$1,000"
+        },
+        {
+          "label": "We reply",
+          "value": "Within a day"
+        }
+      ],
+      "work": {
+        "kicker": "Recent work",
+        "h2": "Reels for the way <em>people scroll.</em>",
+        "note": "",
+        "films": [
+          "bakery",
+          "catering",
+          "talking"
+        ],
+        "stills": []
+      },
+      "ph2": "Content prices, <em>in plain sight.</em>",
+      "end": "Tell us about <em>your brand.</em>",
+      "faq": [
+        {
+          "q": "How much does social media video cost?",
+          "a": "Starter is $350 for 3 short clips from a 2-hour shoot. Growth is $650 for 6 clips across 2 locations, with caption and audio suggestions."
+        },
+        {
+          "q": "Do you offer monthly content?",
+          "a": "Yes. Content Creator is $1,000 a month for 8 clips and 2 shoots. Brand Partner is $1,800 a month for 16 clips, 4 shoots and a monthly strategy call."
+        },
+        {
+          "q": "Do you shoot brand and product photos?",
+          "a": "Yes. Essentials is $500 for up to 2 hours and 12 edited images. Signature is $850 for up to 4 hours and 20 images, with a shot list planned with you."
+        },
+        {
+          "q": "Can we get video and photos in one booking?",
+          "a": "Yes. The Brand Bundle is $1,300. It pairs a Signature photo session with 6 short clips and saves $200."
+        },
+        {
+          "q": "Where do you shoot?",
+          "a": "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately."
+        },
+        {
+          "q": "How do we get started?",
+          "a": "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date."
+        }
+      ]
+    },
+    {
+      "slug": "real-estate",
+      "need": "realestate",
+      "nav": "Real estate",
+      "crumb": "Real estate",
+      "title": "Real Estate Video & Photography Mississauga · Filmed by Nova",
+      "desc": "Listing photos from $199 with 48-hour delivery and walkthrough video from $300 in Mississauga and across the GTA. A monthly plan for agents is $900.",
+      "service": "Real estate photography and video",
+      "types": [
+        "Real estate photography",
+        "Real estate videography",
+        "Listing walkthrough video"
+      ],
+      "h1": "Real estate video and photos <em>for GTA listings.</em>",
+      "lede": "Listing photos start at $199 and arrive in 48 hours. Walkthrough video starts at $300 and arrives the same week. For agents with regular listings there’s a monthly plan at $900.",
+      "facts": [
+        {
+          "label": "Listing photos from",
+          "value": "$199"
+        },
+        {
+          "label": "Walkthrough video from",
+          "value": "$300"
+        },
+        {
+          "label": "Photo delivery",
+          "value": "48 hours"
+        },
+        {
+          "label": "Agent plan",
+          "value": "$900 / month"
+        }
+      ],
+      "work": null,
+      "ph2": "Listing prices, <em>in plain sight.</em>",
+      "end": "Tell us about <em>the listing.</em>",
+      "faq": [
+        {
+          "q": "How much does real estate photography cost in Mississauga?",
+          "a": "Standard is $199 for homes up to 2,000 square feet, with 25 edited photos. Premium is $279 for up to 3,500 square feet, with 40 edited photos."
+        },
+        {
+          "q": "How fast are listing photos delivered?",
+          "a": "Within 48 hours, on both photo packages."
+        },
+        {
+          "q": "Do you shoot walkthrough video?",
+          "a": "Yes. Standard is $300 for an interior walkthrough up to 3,000 square feet, delivered the same week. Premium is $500. It adds exterior footage, covers up to 5,000 square feet and arrives in 48 hours."
+        },
+        {
+          "q": "Is there a plan for agents?",
+          "a": "Yes. $900 a month covers 4 property videos, interior and exterior, with priority 48-hour turnaround."
+        },
+        {
+          "q": "Where do you shoot?",
+          "a": "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately."
+        },
+        {
+          "q": "How do I book a listing?",
+          "a": "Send a booking request with the address and the date. We reply within a day with our availability and a quote."
+        }
+      ]
+    },
+    {
+      "slug": "headshots",
+      "need": "portraits",
+      "nav": "Headshots",
+      "crumb": "Headshots",
+      "title": "Headshots & Portrait Photographer Mississauga · Filmed by Nova",
+      "desc": "Professional headshots at $175 and portrait sessions at $325 in Mississauga and the GTA. Team headshots are $95 a person. Edited images within 5 days.",
+      "service": "Headshot and portrait photography",
+      "types": [
+        "Headshot photography",
+        "Portrait photography",
+        "Corporate team headshots"
+      ],
+      "h1": "Headshots and portraits <em>in Mississauga.</em>",
+      "lede": "A headshot session is 30 minutes and $175. You get 5 edited images within 5 days. A full portrait session is $325. Teams of five or more are $95 a person.",
+      "facts": [
+        {
+          "label": "Headshot session",
+          "value": "$175"
+        },
+        {
+          "label": "Portrait session",
+          "value": "$325"
+        },
+        {
+          "label": "Team headshots",
+          "value": "$95 / person"
+        },
+        {
+          "label": "Headshot delivery",
+          "value": "Within 5 days"
+        }
+      ],
+      "work": {
+        "kicker": "Recent portraits",
+        "h2": "Four people, <em>four kinds of light.</em>",
+        "note": "",
+        "films": [],
+        "stills": [
+          {
+            "id": "portrait-04620",
+            "full": "portrait-04620-1400.jpg",
+            "alt": "Smiling studio portrait on a grey backdrop"
+          },
+          {
+            "id": "portrait-04924",
+            "full": "portrait-04924-1400.jpg",
+            "alt": "Bold portrait against a red backdrop"
+          },
+          {
+            "id": "portrait-04694",
+            "full": "portrait-04694-1400.jpg",
+            "alt": "Moody low-key portrait on a black backdrop"
+          },
+          {
+            "id": "portrait-04568",
+            "full": "portrait-04568-1400.jpg",
+            "alt": "Relaxed headshot in a white tee"
+          }
+        ],
+        "stills_h": ""
+      },
+      "ph2": "Portrait prices, <em>in plain sight.</em>",
+      "end": "Tell us who <em>we’re photographing.</em>",
+      "faq": [
+        {
+          "q": "How much is a professional headshot in Mississauga?",
+          "a": "$175. The session is 30 minutes with one look. You get 5 edited high-res images within 5 days."
+        },
+        {
+          "q": "What’s in a portrait session?",
+          "a": "An hour, up to 3 looks and up to 2 locations. You get 15 edited high-res images. It’s $325."
+        },
+        {
+          "q": "Do you shoot team headshots?",
+          "a": "Yes. Team headshots are $95 a person, with a minimum of 5 people."
+        },
+        {
+          "q": "Where do you shoot?",
+          "a": "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately."
+        },
+        {
+          "q": "How do I book a session?",
+          "a": "Send a booking request. We reply within a day with our availability and a quote."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does a shoot cost?",
+      "a": "Every price is on this page. Stills start at $175 and video starts at $300, all in Canadian dollars. If nothing fits, ask and we’ll quote it."
+    },
+    {
+      "q": "How do I book a date?",
+      "a": "Send a booking request. It takes about two minutes. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date."
+    },
+    {
+      "q": "How fast do I get my photos or video?",
+      "a": "Every package lists its own delivery time. Real estate photos arrive in 48 hours. Event highlight reels arrive within 2 weeks and wedding galleries within 4. In a hurry? Add 48-hour rush delivery to any package."
+    },
+    {
+      "q": "Where do you shoot?",
+      "a": "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately."
+    },
+    {
+      "q": "Can you do photo and video at the same shoot?",
+      "a": "Yes. A bundle covers both in one booking and saves you $200 to $400 over booking them apart."
+    },
+    {
+      "q": "Do you offer monthly content?",
+      "a": "Yes. Retainers start at $900 a month and are billed monthly. You get regular shoots and a set number of videos each month."
+    },
+    {
+      "q": "Can I get the raw footage?",
+      "a": "Yes. Raw footage is a $200 add-on to any video package."
+    },
+    {
+      "q": "What if no package fits what I need?",
+      "a": "Then tell us what you’re planning. We’ll build a quote around it."
+    }
+  ]
+}

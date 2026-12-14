@@ -1,0 +1,12 @@
+.sketch { display: block; width: 100%; height: auto; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; --ks: 2; }
+.sketch :global(.k-m) { stroke-width: var(--ks); opacity: .7; }
+.sketch :global(.k-d) { stroke-width: calc(var(--ks) * .72); opacity: .34; }
+
+/* Drawn on, once, when the surrounding Reveal comes into view. */
+:global(.js .reveal) .sketch { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease); transition-delay: calc(var(--delay, 0ms) + 150ms); }
+:global(.js .reveal.in) .sketch { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js .reveal) .sketch { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; }
+}
+@media print { .sketch { display: none; } }

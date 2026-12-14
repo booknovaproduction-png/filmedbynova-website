@@ -1,0 +1,28 @@
+{
+  "name": "filmedbynova-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "media": "node scripts/sync-media.mjs",
+    "predev": "node scripts/sync-media.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-media.mjs",
+    "build": "next build",
+    "preview": "npx --yes serve@14 out -l 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "~5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
