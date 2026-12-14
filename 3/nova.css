@@ -535,14 +535,14 @@ html:not(.js) .seg { display: none; }
 .soc:hover { border-color: var(--gold); color: var(--ink); background: var(--gold); transform: scale(1.06); }
 .soc.sm { width: 44px; height: 44px; }
 .soc.sm svg { width: 20px; height: 20px; }
-.social-cue { display: flex; align-items: center; gap: 6px; margin-top: 34px; max-width: 460px; }
+.social-cue { display: flex; align-items: center; gap: 10px; margin-top: 34px; max-width: 460px; }
 .cue-note { font-family: var(--serif); font-style: italic; font-size: clamp(21px, 2.1vw, 26px); line-height: 1.1; color: var(--gold); transform: rotate(-3deg); white-space: nowrap; margin-bottom: 26px; }
-.squiggle { flex: 1 1 110px; min-width: 84px; max-width: 190px; height: auto; margin-bottom: -4px; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.squiggle { flex: 1 1 110px; min-width: 84px; max-width: 190px; height: auto; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .squiggle path { stroke-dasharray: 1; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .social-cue .squiggle path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1) .35s; }
-  .js .social-cue .squiggle .head { transition-duration: .35s; transition-delay: 1.55s; }
-  .js .social-cue.in .squiggle path { stroke-dashoffset: 0; }
+  .js .social-cue .squiggle path, .js .foot-cue .squiggle path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1) .35s; }
+  .js .social-cue .squiggle .head, .js .foot-cue .squiggle .head { transition-duration: .35s; transition-delay: 1.55s; }
+  .js .social-cue.in .squiggle path, .js .foot-cue.in .squiggle path { stroke-dashoffset: 0; }
   .js .social-cue .soc { opacity: 0; transform: scale(.7); transition: opacity .4s 1.7s, transform .6s cubic-bezier(.3, 1.6, .5, 1) 1.7s, border-color .25s, color .25s, background .25s; }
   .js .social-cue.in .soc { opacity: 1; transform: none; }
   .js .social-cue.in .soc:hover { transform: scale(1.06); transition-delay: 0s; }
@@ -604,6 +604,21 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 22px 40px; flex-wrap: wrap; }
 .foot-nav { display: flex; align-items: center; gap: 10px clamp(18px, 2.6vw, 32px); flex-wrap: wrap; }
 .foot-nav a { color: var(--soft); text-decoration: none; transition: color .15s; }
+/* Footer cue: a hand-drawn hook up to the Instagram icon. On phones the icon sits alone on its row, so the line comes in from the right */
+.foot-ig { position: relative; display: inline-flex; align-items: center; }
+.foot-cue { position: absolute; right: 0; top: calc(100% + 3px); display: flex; align-items: flex-end; gap: 6px; pointer-events: none; }
+.foot-cue .cue-note { font-size: clamp(19px, 1.7vw, 22px); margin-bottom: 4px; }
+.foot-cue .squiggle { flex: none; width: 120px; min-width: 0; max-width: none; }
+.foot-cue .hook-m { display: none; }
+@media (min-width: 861px) { .foot-top { padding-bottom: 50px; } }
+@media (max-width: 350px) { .site-header .nav > a:not(.btn) { display: none; } .social-cue .cue-note { white-space: normal; max-width: 6.4em; margin-bottom: 8px; } }
+@media (max-width: 860px) {
+  .foot-ig { flex-basis: 100%; gap: 10px; }
+  .foot-cue { position: static; flex-direction: row-reverse; align-items: center; gap: 8px; }
+  .foot-cue .hook { display: none; }
+  .foot-cue .hook-m { display: block; width: 104px; }
+  .foot-cue .cue-note { margin-bottom: 14px; }
+}
 .foot-nav a:hover { color: var(--gold-2); }
 /* The wordmark sits in the dark until the pointer lights it */
 .foot-mark-wrap { overflow: hidden; margin: clamp(26px, 4vw, 56px) 0 0; }
