@@ -17,7 +17,7 @@ export function ServiceWork({ work }: { work: Work }) {
   return (
     <section className="section" id="work">
       <div className="wrap">
-        <Reveal className="section-head">
+        <Reveal className={`section-head ${styles.head}`}>
           <span className="kicker">{work.kicker}</span>
           <h2 className="h2">
             <RichText value={work.heading} />

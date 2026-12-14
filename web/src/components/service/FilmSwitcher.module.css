@@ -30,7 +30,9 @@
 @media (max-width: 860px) {
   .reel, .reel[data-set] { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   /* On a phone the stage takes the shape of the film in it. An upright film is held to most of the screen. */
-  .stage, .reel[data-set] .stage { justify-content: center; width: 100%; height: auto; aspect-ratio: auto; max-height: none; background: none; }
+  .stage, .reel[data-set] .stage { justify-content: center; width: 100%; height: auto; aspect-ratio: auto; max-height: none; }
   .reel[data-set] .stage[data-shape="tall"] { height: min(64svh, 520px); }
+  /* A mixed set keeps its one screen, so the list below does not jump when the film changes shape. */
+  .reel[data-set="mixed"] .stage, .reel[data-set="mixed"] .stage[data-shape="tall"] { height: min(60svh, 460px); }
   .reel[data-set="tall"] .list { max-width: none; }
 }

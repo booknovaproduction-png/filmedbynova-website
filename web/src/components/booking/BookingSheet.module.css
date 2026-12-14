@@ -1,0 +1,29 @@
+/* The dialog around the booking flow. A bottom sheet on phones, a centred panel from 700px. */
+
+.sheet {
+  position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; height: 94vh; height: 94dvh; max-height: none; margin: 0; padding: 0; overflow: hidden;
+  border: 0; border-top: 1px solid var(--line-2); border-radius: 22px 22px 0 0; background: var(--surface); color: var(--text);
+  transform: translateY(100%);
+  transition: transform .32s var(--ease), overlay .32s allow-discrete, display .32s allow-discrete;
+}
+.sheet[open] { transform: none; }
+@starting-style { .sheet[open] { transform: translateY(100%); } }
+
+.sheet::backdrop { background: rgb(5 5 5 / 0); transition: background .32s, overlay .32s allow-discrete, display .32s allow-discrete; }
+.sheet[open]::backdrop { background: rgb(5 5 5 / .72); }
+@starting-style { .sheet[open]::backdrop { background: rgb(5 5 5 / 0); } }
+
+@media (min-width: 700px) {
+  .sheet {
+    inset: 0; margin: auto; width: min(640px, calc(100vw - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); height: min(760px, calc(100vh - 48px)); height: min(760px, calc(100dvh - 48px));
+    border: 1px solid var(--line-2); border-radius: var(--r-l);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .24s, transform .24s var(--ease), overlay .24s allow-discrete, display .24s allow-discrete;
+  }
+  .sheet[open] { opacity: 1; transform: none; }
+  @starting-style { .sheet[open] { opacity: 0; transform: translateY(12px); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet::backdrop { transition: none; }
+}

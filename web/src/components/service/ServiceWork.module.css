@@ -1,3 +1,6 @@
+/* The heading may run the width of the page. The line under it keeps its reading width. */
+.head { max-width: none; }
+
 /* Photos that follow the films get room of their own. */
 .below { margin-top: clamp(56px, 8vw, 96px); }
 .stillsHead { margin-bottom: 18px; }
