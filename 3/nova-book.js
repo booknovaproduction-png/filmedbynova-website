@@ -163,6 +163,19 @@
       .observe(dn, { attributes: true, attributeFilter: ["hidden"] });
   });
 
+  /* ---- On a phone the sheet can be pulled down to dismiss, like any system sheet ---- */
+  var top = $(".sheet-top", sheet), pull = null;
+  top.addEventListener("touchstart", function (e) { if (e.target.closest("button")) return; pull = { y: e.touches[0].clientY, t: performance.now(), dy: 0 }; sheet.style.transition = "none"; }, { passive: true });
+  top.addEventListener("touchmove", function (e) { if (!pull) return; pull.dy = Math.max(0, e.touches[0].clientY - pull.y); sheet.style.transform = "translateY(" + pull.dy + "px)"; }, { passive: true });
+  var endPull = function () {
+    if (!pull) return; var p = pull; pull = null;
+    var fast = p.dy > 40 && p.dy / Math.max(performance.now() - p.t, 1) > 0.6;
+    sheet.style.transition = "transform .3s cubic-bezier(.2, .7, .2, 1)";
+    if (p.dy > 120 || fast) { sheet.style.transform = "translateY(100%)"; setTimeout(function () { sheet.close(); sheet.style.transition = ""; sheet.style.transform = ""; }, 280); }
+    else { sheet.style.transform = ""; setTimeout(function () { sheet.style.transition = ""; }, 320); }
+  };
+  top.addEventListener("touchend", endPull); top.addEventListener("touchcancel", endPull);
+
   d.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href^="book.html"], [data-book-ask]');

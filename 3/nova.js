@@ -402,6 +402,61 @@
       if (!quiet) track("brief_change", { label: bNeed.value + " / " + bMed.value });
     };
     bNeed.addEventListener("change", function () { syncBrief(); }); bMed.addEventListener("change", function () { syncBrief(); });
+
+    /* A menu that belongs to the page, in place of the system pop-up.
+       The real <select> stays in the DOM as the source of truth and the no-JavaScript fallback. */
+    var menus = [];
+    var closeMenus = function (except) { menus.forEach(function (m) { if (m !== except) m.close(false); }); };
+    [bNeed, bMed].forEach(function (sel) {
+      var pick = sel.parentNode, btn = d.createElement("button"), list = d.createElement("ul"), label = sel.getAttribute("aria-label") || "";
+      btn.type = "button"; btn.className = "pick-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+      list.className = "pick-menu"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", label); list.hidden = true;
+      [].forEach.call(sel.options, function (o) {
+        var li = d.createElement("li"); li.setAttribute("role", "option"); li.setAttribute("data-v", o.value); li.tabIndex = -1; li.textContent = o.text; list.appendChild(li);
+      });
+      pick.appendChild(btn); pick.appendChild(list); pick.classList.add("js");
+      var items = [].slice.call(list.children);
+      var m = {
+        refresh: function () {
+          btn.textContent = sel.options[sel.selectedIndex].text; btn.setAttribute("aria-label", label + " " + btn.textContent);
+          items.forEach(function (li, i) { li.setAttribute("aria-selected", i === sel.selectedIndex ? "true" : "false"); if (sel.options[i].disabled) li.setAttribute("aria-disabled", "true"); else li.removeAttribute("aria-disabled"); });
+        },
+        open: function () {
+          closeMenus(m); m.refresh(); list.style.setProperty("--shift", "0px"); list.hidden = false; btn.setAttribute("aria-expanded", "true");
+          var left = pick.getBoundingClientRect().left, over = left + list.offsetWidth - (d.documentElement.clientWidth - 12); // keep it on screen on narrow phones
+          if (over > 0) list.style.setProperty("--shift", -Math.min(over, left - 12) + "px");
+          (items[sel.selectedIndex] || items[0]).focus({ preventScroll: true });
+        },
+        close: function (refocus) { if (list.hidden) return; list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (refocus) btn.focus({ preventScroll: true }); },
+        choose: function (li) {
+          if (!li || li.getAttribute("aria-disabled") === "true") return;
+          sel.value = li.getAttribute("data-v"); sel.dispatchEvent(new Event("change", { bubbles: true })); m.close(true);
+        }
+      };
+      var move = function (from, step) { // next option that can be chosen
+        for (var i = from + step; i >= 0 && i < items.length; i += step) if (items[i].getAttribute("aria-disabled") !== "true") { items[i].focus({ preventScroll: true }); return; }
+      };
+      btn.addEventListener("click", function () { if (list.hidden) m.open(); else m.close(true); });
+      btn.addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); m.open(); } });
+      list.addEventListener("click", function (e) { m.choose(e.target.closest("li")); });
+      list.addEventListener("keydown", function (e) {
+        var i = items.indexOf(d.activeElement), k = e.key;
+        if (k === "ArrowDown") { e.preventDefault(); move(i, 1); }
+        else if (k === "ArrowUp") { e.preventDefault(); move(i, -1); }
+        else if (k === "Home") { e.preventDefault(); move(-1, 1); }
+        else if (k === "End") { e.preventDefault(); move(items.length, -1); }
+        else if (k === "Enter" || k === " ") { e.preventDefault(); m.choose(items[i]); }
+        else if (k === "Escape") { e.preventDefault(); e.stopPropagation(); m.close(true); }
+        else if (k === "Tab") m.close(false);
+        else if (k.length === 1) { var hit = items.filter(function (li) { return li.textContent.replace(/^an? /, "").toLowerCase().indexOf(k.toLowerCase()) === 0 && li.getAttribute("aria-disabled") !== "true"; })[0]; if (hit) hit.focus({ preventScroll: true }); }
+      });
+      menus.push(m);
+    });
+    var refreshMenus = function () { menus.forEach(function (m) { m.refresh(); }); };
+    bNeed.addEventListener("change", refreshMenus); bMed.addEventListener("change", refreshMenus);
+    d.addEventListener("pointerdown", function (e) { if (!e.target.closest || !e.target.closest(".pick")) closeMenus(null); });
+    window.addEventListener("resize", function () { closeMenus(null); });
+    refreshMenus();
     window.addEventListener("resize", function () { sizeSel(bNeed); sizeSel(bMed); });
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { sizeSel(bNeed); sizeSel(bMed); });
     syncBrief(true);
