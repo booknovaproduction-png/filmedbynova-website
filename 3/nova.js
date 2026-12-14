@@ -11,6 +11,8 @@
   var lite = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
   var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var hasIO = "IntersectionObserver" in window;
+  // On a touch screen the hint says what a finger does
+  if (!canHover) $$("[data-touch]").forEach(function (el) { el.textContent = el.getAttribute("data-touch"); });
 
   /* ---- Analytics hook: does nothing until Plausible, GA4 or GTM is added to the page ---- */
   function track(name, props) {
@@ -106,24 +108,48 @@
   var hv = $("#heroVideo"), hero = $(".hero"), heroMedia = $("#heroMedia");
   var heroBtn = $("#heroPlay"), heroPlayed = false;
   if (hv) {
-    // Phones in Low Power Mode or Data Saver refuse to start a film on their own.
-    // Then a Play button shows, and the first tap anywhere starts it too.
+    // The film starts by itself wherever the phone allows it. A phone can refuse (iPhone in Low Power Mode,
+    // or a tab that is still in the background), so we ask again at every fair moment.
+    // The Play button only shows once it is clear the film will not start alone.
+    var heroTries = 0, heroErr = "", heroBtnT = null;
     var playHero = function () {
-      if (!hv.getAttribute("src")) hv.src = window.matchMedia("(max-width: 760px)").matches ? hv.getAttribute("data-src-sm") : hv.getAttribute("data-src");
-      hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted", ""); hv.setAttribute("playsinline", "");
+      if (!hv.getAttribute("src")) {
+        hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted", ""); hv.setAttribute("playsinline", ""); hv.setAttribute("webkit-playsinline", "");
+        hv.autoplay = true; hv.preload = "auto";
+        hv.src = window.matchMedia("(max-width: 760px)").matches ? hv.getAttribute("data-src-sm") : hv.getAttribute("data-src");
+      }
+      hv.muted = true; heroTries++;
       var p = hv.play();
-      if (p && p.catch) p.catch(function () { if (!heroPlayed && heroBtn) heroBtn.hidden = false; });
+      if (p && p.catch) p.catch(function (e) {
+        heroErr = (e && e.name) || "refused";
+        if (!heroPlayed && heroBtn && !heroBtnT) heroBtnT = setTimeout(function () { if (!heroPlayed) heroBtn.hidden = false; }, 2600);
+      });
     };
-    hv.addEventListener("playing", function () { heroPlayed = true; hv.classList.add("on"); if (heroBtn) heroBtn.hidden = true; });
+    var heroAgain = function () { if (!heroPlayed && hv.paused && heroOn !== false && d.visibilityState !== "hidden") playHero(); };
+    var heroCues = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown", "scroll", "visibilitychange"];
+    hv.addEventListener("playing", function () {
+      heroPlayed = true; hv.classList.add("on"); clearTimeout(heroBtnT); if (heroBtn) heroBtn.hidden = true;
+      heroCues.forEach(function (n) { d.removeEventListener(n, heroAgain, true); });
+    });
     if (heroBtn) heroBtn.addEventListener("click", playHero);
     if (reduce || lite) { if (heroBtn) heroBtn.hidden = false; }
     else {
-      if (d.readyState === "complete") playHero(); else window.addEventListener("load", playHero);
-      var kickHero = function () {
-        if (heroPlayed) { d.removeEventListener("touchend", kickHero); d.removeEventListener("click", kickHero); return; }
-        if (hv.paused) playHero();
-      };
-      d.addEventListener("touchend", kickHero, { passive: true }); d.addEventListener("click", kickHero);
+      var startHero = function () { playHero(); [500, 1400, 2400].forEach(function (ms) { setTimeout(heroAgain, ms); }); };
+      if (d.readyState === "complete") startHero(); else window.addEventListener("load", startHero);
+      heroCues.forEach(function (n) { d.addEventListener(n, heroAgain, { capture: true, passive: true }); });
+      window.addEventListener("pageshow", heroAgain); window.addEventListener("focus", heroAgain);
+      hv.addEventListener("canplay", heroAgain);
+    }
+    // Add ?diag to the address to see on the phone why a film did not start
+    if (/[?&]diag\b/.test(location.search)) {
+      var dg = d.createElement("pre");
+      dg.style.cssText = "position:fixed;left:8px;top:76px;z-index:99;margin:0;padding:8px 10px;max-width:92vw;background:#000;color:#9f9;font:11px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;border:1px solid #333;border-radius:8px;pointer-events:none";
+      d.body.appendChild(dg);
+      setInterval(function () {
+        dg.textContent = ["film check", "reduce motion: " + reduce, "data saver: " + lite, "tab: " + d.visibilityState, "tries: " + heroTries, "last refusal: " + (heroErr || "none"),
+          "media error: " + (hv.error ? hv.error.code + " " + (hv.error.message || "") : "none"), "network " + hv.networkState + " · ready " + hv.readyState,
+          "paused: " + hv.paused + " · time " + hv.currentTime.toFixed(1), "file: " + ((hv.currentSrc || "not set").split("/").pop()), "played: " + heroPlayed].join("\n");
+      }, 500);
     }
   }
   if (heroMedia && !reduce) {
@@ -291,30 +317,28 @@
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { build(true); });
       if (hasIO) new IntersectionObserver(function (es) { o.on = es[0].isIntersecting; }, { rootMargin: "160px" }).observe(view);
 
-      view.addEventListener("pointerdown", function (e) {
-        if (e.button) return;
-        o.g = { id: e.pointerId, sx: e.clientX, sy: e.clientY, lx: e.clientX, lt: performance.now(), vx: 0, active: false };
+      var grab = function (id, x, y, touch) {
+        o.g = { id: id, sx: x, sy: y, lx: x, lt: performance.now(), vx: 0, active: false, touch: !!touch };
         o.held = true; // grabbing stops the drift straight away
-      });
-      view.addEventListener("pointermove", function (e) {
-        var g = o.g; if (!g || e.pointerId !== g.id) return;
-        var now = performance.now();
+      };
+      var pull = function (x, y) {
+        var g = o.g, now = performance.now();
         if (!g.active) {
-          var tx = e.clientX - g.sx, ty = e.clientY - g.sy;
+          var tx = x - g.sx, ty = y - g.sy;
           if (Math.abs(tx) < 6 && Math.abs(ty) < 6) return;
           if (Math.abs(ty) > Math.abs(tx)) { o.g = null; o.held = false; return; } // a vertical move is a page scroll, not a drag
-          g.active = true; g.lx = e.clientX; g.lt = now;
+          g.active = true; g.lx = x; g.lt = now;
           (dragClassEl || view).classList.add("dragging");
-          try { view.setPointerCapture(g.id); } catch (x) {}
+          if (!g.touch) try { view.setPointerCapture(g.id); } catch (err) {}
           return;
         }
-        var dx = e.clientX - g.lx, dt = Math.max(now - g.lt, 1);
+        var dx = x - g.lx, dt = Math.max(now - g.lt, 1);
         o.x -= dx;
         g.vx = g.vx * 0.55 + (-dx / dt * 16.67) * 0.45; // smoothed speed in px per frame
-        g.lx = e.clientX; g.lt = now;
-      });
-      var release = function (e) {
-        var g = o.g; if (!g || (e && e.pointerId !== undefined && e.pointerId !== g.id)) return;
+        g.lx = x; g.lt = now;
+      };
+      var letGo = function () {
+        var g = o.g; if (!g) return;
         o.g = null; o.held = false;
         if (!g.active) return;
         (dragClassEl || view).classList.remove("dragging");
@@ -322,9 +346,30 @@
         if (Math.abs(o.v) > 1.2) o.dir = o.v > 0 ? 1 : -1;               // keep going the way it was pushed
         o.justDragged = true; setTimeout(function () { o.justDragged = false; }, 80);
       };
+      // Mouse and pen use pointer events. Fingers use touch events, which every phone browser delivers the same way.
+      var touchy = "ontouchstart" in window;
+      var byFinger = function (e) { return touchy && e.pointerType === "touch"; };
+      view.addEventListener("pointerdown", function (e) { if (!e.button && !byFinger(e)) grab(e.pointerId, e.clientX, e.clientY, false); });
+      view.addEventListener("pointermove", function (e) { if (o.g && !o.g.touch && e.pointerId === o.g.id && !byFinger(e)) pull(e.clientX, e.clientY); });
+      var release = function (e) { if (o.g && !o.g.touch && e.pointerId === o.g.id) letGo(); };
       view.addEventListener("pointerup", release);
       view.addEventListener("pointercancel", release);
       view.addEventListener("lostpointercapture", release);
+      if (touchy) {
+        var finger = function (list) { for (var i = 0; i < list.length; i++) if (o.g && list[i].identifier === o.g.id) return list[i]; return null; };
+        view.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) { if (o.g && o.g.touch) letGo(); return; }
+          grab(e.touches[0].identifier, e.touches[0].clientX, e.touches[0].clientY, true);
+        }, { passive: true });
+        view.addEventListener("touchmove", function (e) {
+          if (!o.g || !o.g.touch) return;
+          var t = finger(e.touches); if (!t) return;
+          pull(t.clientX, t.clientY);
+          if (o.g && o.g.active && e.cancelable) e.preventDefault(); // the row has the swipe, the page stays still
+        }, { passive: false });
+        view.addEventListener("touchend", function (e) { if (o.g && o.g.touch && !finger(e.touches)) letGo(); });
+        view.addEventListener("touchcancel", function () { if (o.g && o.g.touch) letGo(); });
+      }
       view.addEventListener("click", function (e) { if (o.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
       view.addEventListener("dragstart", function (e) { e.preventDefault(); });
       // Two-finger sideways swipe on a trackpad moves it too
@@ -555,6 +600,19 @@
       tlItems.forEach(function (li, i) { li.classList.toggle("on", p > i / tlItems.length + 0.04); });
     });
   }
+
+  /* ---- Kit sketches: each one is drawn as it scrolls into view, like a storyboard being pencilled in ---- */
+  var kits = $$("[data-kit]");
+  if (kits.length && !reduce) scrollFns.push(function () {
+    var vh = window.innerHeight;
+    kits.forEach(function (k) {
+      if (!k.offsetParent) return;
+      var r = k.getBoundingClientRect(); if (r.bottom < -120 || r.top > vh + 120) return;
+      var p = clamp((vh * 0.98 - r.top) / (vh * 0.46), 0, 1);
+      k.style.setProperty("--d", (1 - p).toFixed(3));
+      k.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.05).toFixed(1));
+    });
+  });
 
   /* ---- Rail: sections as clips on an edit timeline, with a running timecode ---- */
   var rail = $("#rail"), mprog = $(".mbar-prog");

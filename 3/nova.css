@@ -170,6 +170,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
 .nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 32px); }
 .nav a:not(.btn) { font-size: 14.5px; font-weight: 500; color: var(--soft); text-decoration: none; padding-block: 12px; background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 calc(100% - 8px) / 0 1px; transition: color .15s, background-size .3s var(--ease); }
 .nav a:not(.btn):hover { color: var(--text); background-size: 100% 1px; }
+@media (hover: none), (pointer: coarse) { .nav a:not(.btn) { min-width: 44px; text-align: center; } }
 .nav-ic { display: grid; place-items: center; width: 44px; height: 44px; margin-inline: -10px; border-radius: 50%; color: var(--soft); transition: color .2s; }
 .nav-ic svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav-ic:hover { color: var(--gold-2); }
@@ -957,3 +958,37 @@ html.splash-done .splash { display: none !important; }
   .hero-inner { padding-block: 10px 6px; }
   .hero-play { top: calc(var(--hm) - 74px); bottom: auto; right: var(--gutter); }
 }
+
+/* ---- Kit sketches: gear in the margins, drawn as the page scrolls ----
+   Phones and tablets get a sketch in the gap above each section.
+   Laptops get them in the empty corners of each section.
+   Wide screens get them out in the side margins. */
+main > section > .wrap { position: relative; }
+.kit { position: absolute; z-index: -1; top: -92px; right: max(var(--gutter), env(safe-area-inset-right, 0px)); width: var(--kw); margin: 0; pointer-events: none; -webkit-user-select: none; user-select: none;
+  --kw: 124px; --ks: 2.3; opacity: calc((1 - var(--d, 0)) * 2.5); translate: 0 calc(var(--py, 0) * 1px); }
+.kit svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: rgb(var(--accent-rgb)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--d, 0); }
+.k-m { stroke-width: var(--ks, 3); opacity: .62; }
+.k-d { stroke-width: calc(var(--ks, 3) * .72); opacity: .3; }
+.kit figcaption { display: none; margin-top: 10px; font-size: 11px; font-weight: 550; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.kit-cam { --kw: 92px; --ks: 3; top: -72px; }
+@media (max-width: 380px) { .kit { --kw: 104px; --ks: 2.7; top: -80px; } .kit-cam { --kw: 84px; --ks: 3.3; top: -68px; } }
+@media (min-width: 761px) { .kit { --kw: 150px; --ks: 1.9; top: -104px; } .kit-cam { --kw: 150px; --ks: 1.9; top: -104px; } }
+@media (min-width: 901px) {
+  .faq-wrap .sec-head .kit { position: relative; z-index: 0; top: auto; right: auto; margin-top: 18px; --kw: 190px; --ks: 1.6; }
+  .faq-wrap .sec-head .kit figcaption { display: block; }
+}
+@media (min-width: 1100px) {
+  .kit { --kw: 184px; --ks: 1.6; top: -22px; }
+  .kit figcaption { display: block; }
+  .kit-cam { --kw: clamp(250px, 25vw, 350px); --ks: 1.15; top: 46%; transform: translateY(-50%); }
+  .kit-light { --kw: 180px; top: auto; bottom: -8px; }
+}
+@media (min-width: 1680px) {
+  .kit-l { --kw: clamp(170px, calc((100vw - 1296px) / 2 - 12px), 270px); --ks: 1.35; right: calc(100% - 28px); top: 96px; bottom: auto; }
+  .kit-light { top: 22%; }
+  .faq-wrap .sec-head .kit { position: absolute; z-index: -1; margin: 0; top: 0; right: calc(100% + 20px); }
+}
+@media (min-width: 1900px) {
+  .kit-r:not(.kit-cam) { --kw: clamp(170px, calc((100vw - 1296px) / 2 - 112px), 250px); --ks: 1.4; right: auto; left: calc(100% - 28px); top: 72px; }
+}
+@media print { .kit { display: none; } }
