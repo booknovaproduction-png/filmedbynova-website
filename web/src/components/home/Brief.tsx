@@ -72,7 +72,7 @@ function Pick<T extends string>({ label, value, options, onChange }: PickProps<T
   );
 }
 
-/** "I’m planning a brand shoot and I need video." Two choices that turn into a starting price. */
+/** "I’m planning a brand shoot and I need video." Two choices that turn into a starting price. This is the homepage's pricing section. */
 export function Brief() {
   const [need, setNeed] = useState<NeedId>("brands");
   const [want, setWant] = useState<Want>("video");
@@ -89,7 +89,7 @@ export function Brief() {
   };
 
   return (
-    <section className={styles.brief} aria-labelledby="brief-h">
+    <section id="pricing" className={styles.brief} aria-labelledby="brief-h">
       <div className={`wrap ${kitHost}`}>
         <Kit name="camera" label="Camera & lenses" place="cam" />
         <p className={styles.strip} aria-hidden="true">

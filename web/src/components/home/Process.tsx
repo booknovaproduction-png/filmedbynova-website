@@ -1,17 +1,16 @@
 import { Sketch } from "@/components/art/Sketch";
 import type { SketchName } from "@/components/art/sketches";
 import { Reveal } from "@/components/ui/Reveal";
+import { StepFold, type Step } from "@/components/ui/StepFold";
+import { serviceSteps } from "@/data/services";
 import styles from "./Process.module.css";
 import { Kit, kitHost } from "@/components/art/Kit";
 
-const steps: { art: SketchName; title: string; text: string }[] = [
-  { art: "plan", title: "Tell us the plan", text: "Pick a package or ask for a quote. It takes about two minutes." },
-  { art: "reply", title: "We reply within a day", text: "You’ll hear back with our availability, a few questions and a quote." },
-  { art: "date", title: "Lock in your date", text: "A simple agreement and a 50% deposit hold it for you." },
-  { art: "shoot", title: "We shoot, cut and grade", text: "Then the files are yours. Every package lists its delivery time." },
-];
+// The same four steps every service page shows, each with its storyboard frame.
+const art: SketchName[] = ["plan", "reply", "date", "shoot"];
+const steps: (Step & { art: SketchName })[] = serviceSteps.map((step, i) => ({ ...step, art: art[i] ?? "plan" }));
 
-/** Four steps, each with a storyboard frame that sketches itself in as it arrives. */
+/** Four steps, each with a storyboard frame that sketches itself in as it arrives. Phones get one line a step. */
 export function Process() {
   return (
     <section id="process" className="section">
@@ -38,6 +37,9 @@ export function Process() {
             </Reveal>
           ))}
         </ol>
+        <Reveal>
+          <StepFold steps={steps} className={styles.fold} />
+        </Reveal>
       </div>
     </section>
   );

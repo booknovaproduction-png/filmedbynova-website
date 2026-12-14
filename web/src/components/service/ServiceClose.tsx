@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { Arrow } from "@/components/ui/icons";
-import { serviceFromPrice, servicePages, type ServicePage } from "@/data/services";
+import { servicePages, type ServicePage } from "@/data/services";
 import { site } from "@/data/site";
 import { RichText } from "./RichText";
 import styles from "./ServiceClose.module.css";
@@ -32,9 +32,8 @@ export function ServiceClose({ page }: { page: ServicePage }) {
           <ul>
             {others.map((other) => (
               <li key={other.slug}>
-                <Link href={`/${other.slug}`}>
-                  <b>{other.nav}</b> <span>from {serviceFromPrice(other)}</span>
-                  <Arrow />
+                <Link className="tlink quiet" href={`/${other.slug}`}>
+                  {other.nav}
                 </Link>
               </li>
             ))}

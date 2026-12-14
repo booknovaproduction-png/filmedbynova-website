@@ -20,14 +20,16 @@
 .more { margin-top: 18px; padding: 0 0 3px; border: 0; cursor: pointer; }
 
 .stills { margin-top: clamp(56px, 8vw, 96px); }
-.stillsHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.stillsHead { margin-bottom: 18px; }
 .stillsHead :global(.kicker) { margin: 0; }
-.stillsHead :global(.tlink) { display: inline-flex; align-items: center; gap: 8px; background: none; }
-.ig { width: 18px; height: 18px; }
 
 @media (max-width: 860px) {
   .reel { grid-template-columns: 1fr; gap: 24px; }
   .stage { height: auto; padding: 10px; }
   .stage[data-shape="tall"] { height: min(64svh, 520px); }
   .about { min-height: 0; padding-bottom: 20px; }
+  /* One film at a time. The rest of the list opens with "Show all films". */
+  :global(.js) .list:not(.open) { border-top: 0; }
+  :global(.js) .list:not(.open) > li { display: none; }
+  :global(.js) .list:not(.open) + .more { margin-top: 0; }
 }

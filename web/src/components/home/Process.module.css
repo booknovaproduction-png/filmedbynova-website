@@ -8,11 +8,9 @@
 @media (max-width: 900px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
 }
+/* Phones swap the grid for one line a step. */
+.fold { display: none; }
 @media (max-width: 560px) {
-  .steps { grid-template-columns: 1fr; gap: 0; }
-  .step { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
-  .step:first-child { border-top: 0; padding-top: 0; }
-  .text { margin-top: 0; }
-  .num { font-size: 22px; }
-  .art { --ks: 1.2; }
+  .steps { display: none; }
+  .fold { display: block; }
 }

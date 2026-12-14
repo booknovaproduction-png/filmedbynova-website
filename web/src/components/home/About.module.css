@@ -7,3 +7,13 @@
 @media (min-width: 761px) and (max-width: 1099px) {
   .more { max-width: min(60ch, calc(100% - 172px)); }
 }
+
+/* Phones keep the statement and fold the rest away. */
+.fold { display: none; }
+.fold summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold[open] summary { display: none; }
+@media (max-width: 560px) {
+  .copy > .more { display: none; }
+  .fold { display: block; }
+}

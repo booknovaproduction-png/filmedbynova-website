@@ -4,7 +4,6 @@ import { Contact } from "@/components/home/Contact";
 import { Faq } from "@/components/home/Faq";
 import { Hero } from "@/components/home/Hero";
 import { Process } from "@/components/home/Process";
-import { Services } from "@/components/home/Services";
 import { Work } from "@/components/home/Work";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faq } from "@/data/faq";
@@ -14,7 +13,7 @@ export const metadata = {
   alternates: { canonical: "https://filmedbynova.ca/" },
 };
 
-// The homepage, in the order a new visitor needs it: what we do, a quick price, proof, prices, how, who, questions, contact.
+// The homepage, in the order a new visitor needs it: what we do, a price, proof, how, who, questions, contact.
 export default function HomePage() {
   return (
     <>
@@ -23,7 +22,6 @@ export default function HomePage() {
       <Hero />
       <Brief />
       <Work />
-      <Services />
       <Process />
       <About />
       <Faq />

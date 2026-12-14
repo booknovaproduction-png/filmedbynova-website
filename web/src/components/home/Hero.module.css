@@ -9,7 +9,8 @@
 .inner { display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(min(100svh, 860px) - var(--hh)); padding-block: clamp(96px, 16vw, 180px) clamp(48px, 7vw, 88px); }
 .inner > * { max-width: 760px; }
 .tag { margin-bottom: 18px; font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2vw, 23px); color: var(--gold); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 4vw, 40px); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(28px, 4vw, 40px); }
+.actions :global(.tlink) { font-size: 16px; font-weight: 550; }
 .note { margin-top: 22px; font-size: 15px; color: var(--soft); }
 
 .play { position: absolute; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: 20px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 10, 10, .66); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--text); font-size: 14.5px; font-weight: 550; cursor: pointer; }
@@ -19,5 +20,4 @@
 @media (max-width: 760px) {
   .media img, .video { object-position: 68% 40%; }
   .shade { background: linear-gradient(0deg, rgba(10, 10, 10, .94) 0%, rgba(10, 10, 10, .62) 48%, rgba(10, 10, 10, .2) 100%); }
-  .actions :global(.btn) { flex: 1 1 auto; }
 }

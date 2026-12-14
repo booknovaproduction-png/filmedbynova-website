@@ -10,3 +10,10 @@
   .n { grid-row: span 2; margin: 0; font-size: 32px; }
   .steps p { max-width: none; }
 }
+
+/* Phones swap the list for one line a step. */
+.fold { display: none; }
+@media (max-width: 560px) {
+  .steps { display: none; }
+  .fold { display: block; }
+}

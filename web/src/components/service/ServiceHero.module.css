@@ -19,6 +19,7 @@
 .facts dt { font-size: 12px; font-weight: 560; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin-top: 8px; font-size: clamp(21px, 2.4vw, 30px); font-weight: 600; letter-spacing: var(--track); line-height: 1.15; font-variant-numeric: tabular-nums; }
 
+/* Phones skip the figures here. The paragraph above and the price list below already give them. */
 @media (max-width: 760px) {
-  .facts { grid-template-columns: 1fr 1fr; }
+  .facts { display: none; }
 }

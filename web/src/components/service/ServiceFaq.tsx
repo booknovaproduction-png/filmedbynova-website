@@ -18,8 +18,8 @@ export function ServiceFaq({ questions }: { questions: Question[] }) {
             Wondering about something else?{" "}
             <BookLink className="tlink" intent={{ mode: "ask" }} data-track="faq_ask">
               Ask us
-            </BookLink>{" "}
-            and we’ll write back within a day.
+            </BookLink>
+            .
           </p>
         </Reveal>
         <div className={styles.list}>

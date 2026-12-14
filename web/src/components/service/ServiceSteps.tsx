@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { StepFold } from "@/components/ui/StepFold";
 import { serviceSteps } from "@/data/services";
 import styles from "./ServiceSteps.module.css";
 
@@ -24,6 +25,7 @@ export function ServiceSteps() {
             </li>
           ))}
         </ol>
+        <StepFold steps={serviceSteps} className={styles.fold} />
       </div>
     </section>
   );

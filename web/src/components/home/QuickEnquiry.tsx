@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookLink } from "@/components/booking/BookingProvider";
 import { EnquiryForm } from "@/components/booking/RequestForm";
 import { CheckIcon } from "@/components/ui/icons";
 import styles from "./Contact.module.css";
@@ -28,14 +27,7 @@ export function QuickEnquiry() {
   return (
     <>
       <h3 className="sr">Send a quick enquiry</h3>
-      <EnquiryForm
-        onSent={setSent}
-        aside={
-          <BookLink className="tlink quiet" data-track="book_contact">
-            Or book a package
-          </BookLink>
-        }
-      />
+      <EnquiryForm onSent={setSent} />
     </>
   );
 }

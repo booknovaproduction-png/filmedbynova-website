@@ -11,7 +11,7 @@ interface KitProps {
    * Where it sits. "corner" is the gap above a section on phones and the empty corner beside its heading
    * on wider screens. The others are the same idea tuned for one section.
    */
-  place?: "corner" | "cam" | "light" | "faq";
+  place?: "corner" | "cam" | "light" | "faq" | "contact";
 }
 
 /** The element a Kit is placed against. Put it on the section's wrap. */

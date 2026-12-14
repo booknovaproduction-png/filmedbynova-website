@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { BookLink } from "@/components/booking/BookingProvider";
-import { InstagramIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { FootCue } from "./SocialCue";
 import { serviceLinks, site } from "@/data/site";
@@ -20,7 +18,6 @@ export function Footer() {
           <Link href="/#work">Work</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/#faq">FAQ</Link>
-          <BookLink>Book a shoot</BookLink>
         </nav>
         <nav className={styles.col} aria-label="Services">
           <h2>Services</h2>
@@ -30,13 +27,9 @@ export function Footer() {
             </Link>
           ))}
         </nav>
-        <div className={styles.col}>
+        <div className={`${styles.col} ${styles.reach}`}>
           <h2>Contact</h2>
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.instagram} target="_blank" rel="noopener">
-            <InstagramIcon className={styles.ig} />
-            Instagram
-          </a>
           <Link href="/card">Contact card</Link>
         </div>
       </div>

@@ -1,0 +1,14 @@
+.fold { border-top: 1px solid var(--line); }
+.fold > li { border-bottom: 1px solid var(--line); }
+.item summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 14px 0; font-size: 17px; font-weight: 550; letter-spacing: -.012em; line-height: 1.3; cursor: pointer; list-style: none; }
+.item summary::-webkit-details-marker { display: none; }
+.n { flex: none; width: 32px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; line-height: 1; color: var(--gold); }
+.t { flex: 1 1 auto; min-width: 0; }
+.item summary svg { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .25s var(--ease); }
+.item[open] summary svg { transform: rotate(180deg); }
+
+.body { padding: 0 0 22px 44px; }
+.body p { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.withArt { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; padding-left: 0; }
+.board { aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: var(--r-s); background: rgba(244, 242, 236, .018); overflow: hidden; }
+.board svg { height: 100%; --ks: 1.2; }

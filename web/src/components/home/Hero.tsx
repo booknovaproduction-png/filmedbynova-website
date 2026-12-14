@@ -32,11 +32,11 @@ export function Hero() {
           <BookLink className="btn btn-primary" data-track="book_hero">
             Book a shoot <Arrow />
           </BookLink>
-          <Link className="btn btn-ghost" href="/pricing">
+          <Link className="tlink" href="/pricing">
             See pricing
           </Link>
         </div>
-        <p className={styles.note}>Mississauga and the GTA. Packages from $175. We reply within a day.</p>
+        <p className={styles.note}>Mississauga and the GTA. We reply within a day.</p>
       </div>
     </section>
   );

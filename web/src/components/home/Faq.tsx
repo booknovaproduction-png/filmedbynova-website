@@ -19,8 +19,8 @@ export function Faq() {
             Wondering about something else?{" "}
             <BookLink className="tlink" intent={{ mode: "ask" }}>
               Ask us
-            </BookLink>{" "}
-            and we’ll write back within a day.
+            </BookLink>
+            .
           </p>
           </Reveal>
           <Kit name="audio" label="Audio" place="faq" />

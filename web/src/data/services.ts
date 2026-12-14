@@ -2,7 +2,7 @@
 // The words are the studio's own. Prices shown as figures come from data/pricing.ts.
 import type { Question } from "./faq";
 import type { FilmId } from "./films";
-import { catalog, fromPrice, needById, type Medium, type NeedId } from "./pricing";
+import { catalog, needById, type Medium, type NeedId } from "./pricing";
 import { eventStills, portraits, type Still } from "./stills";
 
 export type ServiceSlug = "weddings" | "events" | "brand-content" | "real-estate" | "headshots";
@@ -253,14 +253,6 @@ export const servicePages: ServicePage[] = [
 
 export function servicePageBySlug(slug: string): ServicePage | undefined {
   return servicePages.find((p) => p.slug === slug);
-}
-
-/**
- * The starting price shown beside a service link, as "from $375".
- * Same rule as the homepage: per-person and monthly rates are left out, so the figure is one you can book on its own.
- */
-export function serviceFromPrice(page: ServicePage): string {
-  return fromPrice(page.need);
 }
 
 /** The four steps from first message to delivery. Every service page shows them. */

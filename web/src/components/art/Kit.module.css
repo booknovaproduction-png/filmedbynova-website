@@ -28,6 +28,11 @@
   .faq figcaption { display: block; }
 }
 
+/* Two columns: the form has the right-hand corner, so the sketch sits where the left column runs out. */
+@media (min-width: 901px) {
+  .contact { top: auto; bottom: -6px; right: auto; left: max(var(--gutter), env(safe-area-inset-left, 0px)); --kw: 150px; }
+}
+
 @media (min-width: 1100px) {
   .kit { --kw: 184px; top: -52px; }
   .kit svg { --ks: 1.6; }
@@ -36,6 +41,7 @@
   .cam svg { --ks: 1.2; }
   .light { --kw: 180px; top: auto; bottom: -8px; }
   .faq { --kw: 190px; top: auto; }
+  .contact { --kw: 150px; top: auto; }
 }
 
 @media print { .kit { display: none; } }

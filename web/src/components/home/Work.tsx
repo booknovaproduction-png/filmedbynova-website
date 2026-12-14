@@ -4,10 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { FilmPlayer } from "@/components/media/FilmPlayer";
 import { Stills } from "@/components/media/Stills";
-import { Arrow, InstagramIcon } from "@/components/ui/icons";
+import { Arrow } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { films, type FilmId } from "@/data/films";
-import { site } from "@/data/site";
 import { homeStills } from "@/data/stills";
 import { track } from "@/lib/track";
 import styles from "./Work.module.css";
@@ -84,10 +83,6 @@ export function Work() {
       <div className={styles.stills}>
         <div className={`wrap ${styles.stillsHead}`}>
           <h3 className="kicker">Stills</h3>
-          <a className="tlink quiet" href={site.instagram} target="_blank" rel="noopener">
-            <InstagramIcon className={styles.ig} />
-            More on Instagram
-          </a>
         </div>
         <Stills stills={homeStills} label="Photographs" />
       </div>
