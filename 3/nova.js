@@ -80,7 +80,7 @@
         var r = heroMedia.getBoundingClientRect(), W = r.width, H = r.height, tx, ty;
         if (px !== null) { tx = px - r.left; ty = py - r.top; }
         else { var t = now - t0; tx = W * (0.62 + 0.24 * Math.sin(t / 3300)); ty = H * (0.46 + 0.2 * Math.cos(t / 2500)); }
-        var tr = held ? Math.max(W, H) * 1.5 : Math.max(Math.min(W, H) * 0.5, W * 0.24);
+        var tr = held ? Math.max(W, H) * 1.5 : W < 700 ? Math.max(W, H) * 0.72 : Math.max(Math.min(W, H) * 0.5, W * 0.24);
         if (hx === null) { hx = tx; hy = ty; hr = tr * 2.2; }
         hx += (tx - hx) * 0.075; hy += (ty - hy) * 0.075; hr += (tr - hr) * 0.06;
         shade.style.setProperty("--lx", hx.toFixed(1) + "px"); shade.style.setProperty("--ly", hy.toFixed(1) + "px"); shade.style.setProperty("--lr", hr.toFixed(0) + "px");
