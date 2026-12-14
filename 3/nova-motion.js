@@ -68,7 +68,7 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(splitHeads); else splitHeads();
 
     // Small labels decode like a slate
-    if (window.ScrambleTextPlugin) $$(".kicker, .strip-head h3, .strip-head span, .pgroup-h b").forEach(function (k) {
+    if (window.ScrambleTextPlugin) $$(".kicker .kt, .strip-head h3, .strip-head span, .pgroup-h b").forEach(function (k) {
       var txt = k.textContent;
       ST.create({ trigger: k, start: "top 92%", once: true, onEnter: function () {
         gsap.to(k, { duration: 0.9, ease: "none", scrambleText: { text: txt, chars: "upperCase", speed: 0.5, revealDelay: 0.1 } });

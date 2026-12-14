@@ -134,16 +134,21 @@
     var stage = $(".stage", reel), frame = $("#frame"), sv = $("#stageVideo"), rows = $$(".index a", reel);
     var at = -1, wantSound = false, stageIn = false, auto = !reduce && !lite, stopped = !auto, hoverT = null;
     var stTag = $("#stTag"), stAr = $("#stAr"), stSnd = $("#stSnd"), stTc = $("#stTc"), stSub = $("#stSub"), stCta = $("#stCta");
+    var stacked = window.matchMedia("(max-width: 900px)"), fitW = -1;
     var fit = function () {
-      var p = rows[Math.max(at, 0)].getAttribute("data-ar").split("/"), a = p[0] / p[1], W = stage.clientWidth, H = stage.clientHeight, w = W, h = W / a;
+      var p = rows[Math.max(at, 0)].getAttribute("data-ar").split("/"), a = p[0] / p[1], W = stage.clientWidth, w = W, h = W / a;
+      // On phones the stage takes the height of the frame, so wide films leave no dead space
+      var H = stacked.matches ? Math.min(window.innerHeight * 0.62, h) : (stage.style.height = "", stage.clientHeight);
       if (h > H) { h = H; w = H * a; }
+      if (stacked.matches) stage.style.height = Math.round(h) + "px";
+      fitW = window.innerWidth;
       frame.style.width = Math.round(w) + "px"; frame.style.height = Math.round(h) + "px";
     };
     var hasAudio = function () { return rows[at].getAttribute("data-audio") === "1"; };
     var paint = function () {
       var snd = hasAudio() && !sv.muted, paused = sv.paused && stopped;
       frame.classList.toggle("sound", snd); frame.classList.toggle("paused", paused);
-      stSnd.textContent = paused ? "Tap to play" : !hasAudio() ? "Silent film" : snd ? "Sound on" : "Tap for sound";
+      stSnd.textContent = paused ? (canHover ? "Click to play" : "Tap to play") : !hasAudio() ? "Silent film" : snd ? "Sound on" : (canHover ? "Click for sound" : "Tap for sound");
       frame.setAttribute("data-cursor", paused ? "Play" : !hasAudio() ? "Pause" : snd ? "Sound off" : "Sound on");
       var cl = $(".cur.on span"); if (cl && frame.matches(":hover")) cl.textContent = frame.getAttribute("data-cursor");
     };
@@ -200,7 +205,7 @@
       stageIn = es[0].isIntersecting;
       if (stageIn) { if (!stopped) playStage(); } else { sv.pause(); if (wantSound) { wantSound = false; sv.muted = true; } }
     }, { threshold: 0.35 }).observe(stage);
-    window.addEventListener("resize", fit);
+    window.addEventListener("resize", function () { if (window.innerWidth !== fitW) fit(); }); // ignore address-bar resizes
     select(0, false);
     $$("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { select(+a.getAttribute("data-pick"), true); }); });
   }
@@ -454,6 +459,12 @@
     new IntersectionObserver(function (es) { pastHero = !es[0].isIntersecting; syncBar(); }, { threshold: 0 }).observe($(".cta-row", hero) || hero);
     if (contact) new IntersectionObserver(function (es) { atContact = es[0].isIntersecting; syncBar(); }, { threshold: 0.12 }).observe(contact);
   }
+
+  /* ---- Text areas grow with what is typed ---- */
+  $$(".f textarea").forEach(function (t) {
+    var grow = function () { t.style.height = "auto"; t.style.height = Math.max(t.scrollHeight, 96) + "px"; };
+    t.addEventListener("input", grow);
+  });
 
   /* ---- Forms ---- */
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
