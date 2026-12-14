@@ -104,13 +104,27 @@
 
   /* ---- Hero: the film loads after the page; the pointer is the light ---- */
   var hv = $("#heroVideo"), hero = $(".hero"), heroMedia = $("#heroMedia");
-  if (hv && !reduce && !lite) {
-    var startHero = function () {
-      hv.src = window.matchMedia("(max-width: 760px)").matches ? hv.getAttribute("data-src-sm") : hv.getAttribute("data-src");
-      hv.addEventListener("playing", function () { hv.classList.add("on"); }, { once: true });
-      var p = hv.play(); if (p && p.catch) p.catch(noop);
+  var heroBtn = $("#heroPlay"), heroPlayed = false;
+  if (hv) {
+    // Phones in Low Power Mode or Data Saver refuse to start a film on their own.
+    // Then a Play button shows, and the first tap anywhere starts it too.
+    var playHero = function () {
+      if (!hv.getAttribute("src")) hv.src = window.matchMedia("(max-width: 760px)").matches ? hv.getAttribute("data-src-sm") : hv.getAttribute("data-src");
+      hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted", ""); hv.setAttribute("playsinline", "");
+      var p = hv.play();
+      if (p && p.catch) p.catch(function () { if (!heroPlayed && heroBtn) heroBtn.hidden = false; });
     };
-    if (d.readyState === "complete") startHero(); else window.addEventListener("load", startHero);
+    hv.addEventListener("playing", function () { heroPlayed = true; hv.classList.add("on"); if (heroBtn) heroBtn.hidden = true; });
+    if (heroBtn) heroBtn.addEventListener("click", playHero);
+    if (reduce || lite) { if (heroBtn) heroBtn.hidden = false; }
+    else {
+      if (d.readyState === "complete") playHero(); else window.addEventListener("load", playHero);
+      var kickHero = function () {
+        if (heroPlayed) { d.removeEventListener("touchend", kickHero); d.removeEventListener("click", kickHero); return; }
+        if (hv.paused) playHero();
+      };
+      d.addEventListener("touchend", kickHero, { passive: true }); d.addEventListener("click", kickHero);
+    }
   }
   if (heroMedia && !reduce) {
     var shade = $(".hero-shade", heroMedia), hx = null, hy = null, hr = null, px = null, py = null, held = false, heroOn = true, t0 = performance.now();
@@ -134,7 +148,7 @@
     window.addEventListener("pointercancel", function () { held = false; px = py = null; });
     if (hasIO) new IntersectionObserver(function (es) {
       heroOn = es[0].isIntersecting;
-      if (hv && hv.src) { if (heroOn) { var p = hv.play(); if (p && p.catch) p.catch(noop); } else hv.pause(); }
+      if (hv && hv.getAttribute("src")) { if (heroOn) { var p = hv.play(); if (p && p.catch) p.catch(noop); } else hv.pause(); }
     }, { threshold: 0.05 }).observe(heroMedia);
   }
 
@@ -587,7 +601,7 @@
   if (mbar && hero && hasIO) {
     d.body.classList.add("has-mbar");
     var pastHero = false, atContact = false;
-    var syncBar = function () { mbar.classList.toggle("show", pastHero && !atContact); };
+    var syncBar = function () { var on = pastHero && !atContact; mbar.classList.toggle("show", on); d.body.classList.toggle("bar-on", on); };
     new IntersectionObserver(function (es) { pastHero = !es[0].isIntersecting; syncBar(); }, { threshold: 0 }).observe($(".cta-row", hero) || hero);
     if (contact) new IntersectionObserver(function (es) { atContact = es[0].isIntersecting; syncBar(); }, { threshold: 0.12 }).observe(contact);
   }

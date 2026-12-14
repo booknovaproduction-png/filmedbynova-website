@@ -197,6 +197,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
 .hero .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; color: var(--gold); margin-bottom: 20px; }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(26px, 3vw, 38px); }
 .hero-note { margin-top: 24px; font-size: 15px; color: var(--soft); }
+.hero-play { position: absolute; right: var(--gutter); bottom: calc(clamp(44px, 6vw, 76px) + 36px); z-index: 3; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 8px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(10,10,10,.66); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--text); font-size: 14.5px; font-weight: 550; cursor: pointer; transition: border-color .2s; }
+.hero-play[hidden] { display: none; }
+.hero-play i { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+.hero-play i::before { content: ""; margin-left: 2px; border-left: 9px solid var(--ink); border-block: 6px solid transparent; }
+.hero-play:hover { border-color: var(--gold); }
+@media (max-width: 760px) { .hero-play { right: calc(var(--gutter) + 12px); bottom: 12px; } }
 .hero-hint { position: absolute; right: var(--gutter); bottom: clamp(44px, 6vw, 76px); z-index: 2; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); display: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 1081px) { .js .hero-hint { display: block; } }
 /* Cinematic open: letterbox bars pull back, copy rises */
@@ -928,3 +934,24 @@ html.splash-done .splash { display: none !important; }
 .pay .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .pay .f .msg { display: none; font-style: normal; font-size: 13.5px; color: var(--bad); margin-top: 4px; }
 .pay .f.bad .msg { display: block; }
+
+/* ---- Phones: one Book button on screen at a time, and no second "Next" row (the bottom bar has it) ---- */
+@media (max-width: 760px) {
+  .section { padding-block: 60px; }
+  .has-mbar .next-ch { display: none; }
+  .bar-on .site-header .nav .btn { display: none; }
+  .bar-on .site-header .nav .hide-sm { display: inline; }
+  .bar-on .site-header .nav .nav-ic { display: grid; }
+  .bar-on .site-header .nav { gap: 26px; }
+}
+
+/* ---- Phones: the film opens the page, under the clear header, and the headline follows it ---- */
+@media (max-width: 760px) {
+  .hero { --hm: clamp(240px, 40svh, 330px); padding-top: 0; }
+  .hero-media { order: 0; aspect-ratio: auto; height: var(--hm); margin: 0; border-radius: 0; }
+  .hero-media::after { display: block; background: linear-gradient(180deg, rgba(10,10,10,.62) 0, rgba(10,10,10,0) 34%, rgba(10,10,10,0) 58%, var(--bg) 100%); }
+  .hero-media img, .hero-media video { object-position: 50% 42%; }
+  .hero .wrap { order: 1; }
+  .hero-inner { padding-block: 10px 6px; }
+  .hero-play { top: calc(var(--hm) - 74px); bottom: auto; right: var(--gutter); }
+}
