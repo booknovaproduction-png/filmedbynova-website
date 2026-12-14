@@ -1,0 +1,51 @@
+/* The contact card: one narrow column, centred, made for a phone held in one hand. */
+.page {
+  display: flex; justify-content: center; min-height: 100vh; min-height: 100dvh;
+  padding: max(28px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  background: radial-gradient(80% 45% at 50% 0%, rgb(var(--accent-rgb) / .16), transparent 70%);
+}
+.card { width: 100%; max-width: 420px; text-align: center; }
+.main { display: flex; flex-direction: column; align-items: center; }
+
+/* Logo lockup */
+.lock { display: inline-flex; align-items: center; gap: 16px; margin-top: 8px; font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; }
+.word { display: flex; flex-direction: column; align-items: flex-start; padding-left: 16px; border-left: 1px solid var(--gold); line-height: 1; }
+.word em { margin-bottom: 6px; font-style: normal; font-size: 11px; letter-spacing: .26em; color: var(--gold); }
+.word b { font-size: 30px; font-weight: 700; letter-spacing: .01em; }
+.word b::after { content: ""; display: block; height: 1px; margin-top: 6px; background: var(--gold); }
+.ring { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+.qrRing { fill: none; stroke: var(--gold); stroke-width: 2; }
+.gold { fill: var(--gold); }
+.ink { fill: var(--ink); }
+.dot { fill: var(--gold-2); }
+.paper { fill: var(--text); }
+
+/* Who and what */
+.name { margin-top: 34px; font-size: 32px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.role { margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.slogan { margin-top: 20px; font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.2; color: var(--gold); }
+.what { margin-top: 10px; font-size: 15px; color: var(--soft); }
+.where { margin-top: 2px; font-size: 14px; color: var(--muted); }
+
+/* Actions */
+.btns { display: grid; gap: 10px; width: 100%; margin-top: 28px; }
+.btns :global(.btn) { width: 100%; min-height: 54px; }
+.btns :global(.btn):not(:global(.btn-primary)) { background: var(--surface); border-color: var(--line-2); }
+.btns :global(.btn):not(:global(.btn-primary)):hover { border-color: var(--gold); }
+.btns svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* QR code */
+.qrbox { width: 100%; margin-top: 30px; padding: 22px 18px 18px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); }
+.qr { width: min(240px, 70vw); height: auto; margin: 0 auto; border-radius: 10px; }
+.qrbox p { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+.qrbox p b { font-weight: 600; color: var(--gold); }
+
+.foot { margin-top: 24px; font-size: 13px; color: var(--faint); }
+.foot a { display: inline-block; margin: -14px -8px; padding: 14px 8px; color: var(--muted); }
+.foot a:hover { color: var(--text); }
+
+@media print {
+  .page { background: none; }
+  .btns { display: none; }
+}

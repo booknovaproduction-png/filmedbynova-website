@@ -1,0 +1,14 @@
+.page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.top { display: flex; align-items: center; height: var(--hh); margin-top: env(safe-area-inset-top, 0px); }
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(56px, 10vw, 120px); }
+.main :global(.lede) { margin-top: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(28px, 4vw, 40px); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 22px calc(22px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+.foot a { position: relative; color: var(--muted); }
+.foot a::before { content: ""; position: absolute; inset: -14px -10px; }
+.foot a:hover { color: var(--text); }
+
+@media (max-width: 480px) {
+  .actions :global(.btn) { flex: 1 1 100%; }
+}

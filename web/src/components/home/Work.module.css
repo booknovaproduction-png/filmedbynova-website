@@ -1,0 +1,33 @@
+.reel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+
+/* The stage keeps one height whatever the film's shape, so switching films never moves the page. */
+.stage { display: flex; justify-content: center; align-items: center; height: clamp(420px, 68vh, 600px); padding: 14px; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); }
+.stage .frame { width: 100%; height: auto; max-height: 100%; }
+.stage[data-shape="tall"] .frame { width: auto; height: 100%; max-width: 100%; }
+
+.about { min-height: 132px; padding-bottom: 28px; }
+.about p { margin: 8px 0 14px; color: var(--soft); max-width: 44ch; }
+.about :global(.tlink) { font-size: 15px; font-weight: 550; }
+
+.list { border-top: 1px solid var(--line); }
+.list > li { border-bottom: 1px solid var(--line); }
+:global(.js) .list:not(.open) > .extra { display: none; }
+.item { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; width: 100%; min-height: 56px; padding: 14px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--muted); transition: color .2s; }
+.item:hover, .item[aria-current] { color: var(--text); }
+.title { font-size: 17px; font-weight: 550; letter-spacing: -.012em; }
+.meta { font-size: 14px; color: var(--faint); }
+.meta b { margin-right: 10px; font-weight: 600; color: var(--gold); }
+.more { margin-top: 18px; padding: 0 0 3px; border: 0; cursor: pointer; }
+
+.stills { margin-top: clamp(56px, 8vw, 96px); }
+.stillsHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.stillsHead :global(.kicker) { margin: 0; }
+.stillsHead :global(.tlink) { display: inline-flex; align-items: center; gap: 8px; background: none; }
+.ig { width: 18px; height: 18px; }
+
+@media (max-width: 860px) {
+  .reel { grid-template-columns: 1fr; gap: 24px; }
+  .stage { height: auto; padding: 10px; }
+  .stage[data-shape="tall"] { height: min(64svh, 520px); }
+  .about { min-height: 0; padding-bottom: 20px; }
+}

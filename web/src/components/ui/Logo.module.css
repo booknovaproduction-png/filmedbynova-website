@@ -1,5 +1,6 @@
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--text); }
 .mark { width: 34px; height: 34px; color: var(--gold); flex: none; }
 .word { display: grid; gap: 3px; padding-left: 12px; border-left: 1px solid var(--line-2); line-height: 1; }
+.word em, .word b { white-space: nowrap; }
 .word em { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .26em; color: var(--gold); }
 .word b { font-size: 15px; font-weight: 650; letter-spacing: .04em; }

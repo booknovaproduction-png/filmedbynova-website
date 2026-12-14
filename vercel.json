@@ -2,5 +2,6 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "bash vercel-build.sh",
-  "outputDirectory": "_site"
+  "outputDirectory": "_site",
+  "cleanUrls": true
 }

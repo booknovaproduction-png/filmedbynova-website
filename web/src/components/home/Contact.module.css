@@ -1,0 +1,11 @@
+.box { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.box :global(.lede) { margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 4vw, 40px); }
+.reach { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin-top: 34px; }
+.ig { display: inline-flex; align-items: center; gap: 8px; }
+.ig svg { width: 18px; height: 18px; }
+
+@media (max-width: 560px) {
+  .actions { width: 100%; }
+  .actions :global(.btn) { flex: 1 1 100%; }
+}
