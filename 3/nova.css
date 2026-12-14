@@ -135,6 +135,20 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
   .brand:hover .mk-dot { transform: scale(1.45); }
 }
 .brand:focus-visible .mk-star { transform: rotate(90deg); fill: var(--gold-2); }
+/* A press also turns the mark into the tool: a stills camera, then a film camera, turn about.
+   The ring becomes the lens and the star stays in the glass. It settles back to the mark on its own. */
+.mk-lens { transform-box: fill-box; transform-origin: center; transition: transform .75s cubic-bezier(.3, 1.25, .4, 1); }
+.mk-ring { transition: stroke-width .5s var(--ease); }
+.mk-body { fill: none; stroke: var(--gold); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .5s var(--ease), opacity .2s linear .3s; }
+.mk-bit { fill: var(--gold-2); opacity: 0; transition: opacity .25s linear; }
+.brand.is-cam .mk-lens { transform: translate(0, 2px) scale(.42); }
+.brand.is-vid .mk-lens { transform: translate(-9.2px, 0) scale(.33); }
+.brand.is-cam .mk-ring { stroke-width: 4.5; }
+.brand.is-vid .mk-ring { stroke-width: 5.8; }
+.brand.is-cam .mk-cam, .brand.is-vid .mk-vid { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .8s var(--ease) .12s, opacity .1s linear .12s; }
+.brand.is-cam .mk-cam-bit { opacity: 1; transition-delay: .7s; }
+.brand.is-vid .mk-vid-bit { opacity: 1; animation: mkRec 1s steps(1, end) .8s infinite; }
+@keyframes mkRec { 50% { opacity: .15; } }
 .brand.snap .mk { animation: mkPress .5s var(--ease); }
 .brand.snap .mk-star { animation: mkSnap .6s cubic-bezier(.3, 1.2, .5, 1); }
 .brand.snap .mk-ring { animation: mkFlash .6s ease-out; }
@@ -144,7 +158,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
 @keyframes mkSnap { 0% { transform: rotate(0) scale(1); } 30% { transform: rotate(45deg) scale(.22); } 70% { transform: rotate(90deg) scale(1.14); } 100% { transform: rotate(90deg) scale(1); } }
 @keyframes mkFlash { 0% { fill-opacity: 0; } 32% { fill-opacity: .38; } 100% { fill-opacity: 0; } }
 @keyframes mkBlink { 30% { transform: scale(2.6); } }
-@media (prefers-reduced-motion: reduce) { .mk-star, .mk-iris, .mk-dot { transition: none; } .brand .mk, .brand .mk-star, .brand .mk-ring, .brand .mk-dot { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mk-star, .mk-iris, .mk-dot, .mk-lens, .mk-ring, .mk-body, .mk-bit { transition: none; } .brand .mk, .brand .mk-star, .brand .mk-ring, .brand .mk-dot { animation: none !important; } }
 .brand .bw { display: flex; flex-direction: column; line-height: 1; border-left: 1px solid var(--gold); padding-left: 12px; font-family: Helvetica, "Helvetica Neue", Arial, sans-serif; }
 .brand .bw em { font-style: normal; font-size: 7.5px; letter-spacing: .44em; color: var(--gold); margin-bottom: 4px; }
 .brand .bw b { font-weight: 700; font-size: 17px; letter-spacing: .01em; color: var(--text); }

@@ -25,16 +25,23 @@
     if (el) track(el.getAttribute("data-track"), { label: el.getAttribute("data-label") || (el.textContent || "").trim().slice(0, 60) });
   });
 
-  /* ---- Logo: a press fires the shutter (hover pulls focus in CSS) ---- */
+  /* ---- Logo: a press fires the shutter, then the mark becomes the tool.
+          Stills camera on one press, film camera on the next, and back to the mark after a beat ---- */
   $$(".brand").forEach(function (b) {
-    var t;
+    var t, back, n = 0;
     b.novaSnap = function () {
       if (reduce) return;
       b.classList.remove("snap"); void b.offsetWidth; b.classList.add("snap");
       clearTimeout(t); t = setTimeout(function () { b.classList.remove("snap"); }, 700);
     };
-    b.addEventListener("pointerdown", b.novaSnap);
-    b.addEventListener("keydown", function (e) { if (e.key === "Enter") b.novaSnap(); });
+    function press() {
+      if (reduce) return;
+      b.novaSnap(); n++;
+      b.classList.toggle("is-cam", n % 2 === 1); b.classList.toggle("is-vid", n % 2 === 0);
+      clearTimeout(back); back = setTimeout(function () { b.classList.remove("is-cam", "is-vid"); }, 2800);
+    }
+    b.addEventListener("pointerdown", press);
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter") press(); });
   });
 
   /* ---- Splash: any tap, key or scroll skips it. The CSS timeline also clears it on its own ---- */
