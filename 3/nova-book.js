@@ -50,7 +50,7 @@
       $("#optNeed").innerHTML = CAT.map(function (n) {
         var all = []; n.groups.forEach(function (g) { all = all.concat(g.tiers); });
         return opt(n.id, n.plan, NEED_DESC[n.id], "from " + money(from(all)), "", "", state.need === n.id);
-      }).join("") + opt("other", "Something else", "Tell us and we’ll build a quote", "", "", "", state.need === "other");
+      }).join("") + opt("other", "Something else", "Tell us and we’ll quote it", "", "", "", state.need === "other");
     },
     medium: function () {
       var n = needOf(state.need);

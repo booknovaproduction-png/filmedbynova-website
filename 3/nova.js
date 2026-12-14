@@ -25,6 +25,38 @@
     if (el) track(el.getAttribute("data-track"), { label: el.getAttribute("data-label") || (el.textContent || "").trim().slice(0, 60) });
   });
 
+  /* ---- Logo: a press fires the shutter (hover pulls focus in CSS) ---- */
+  $$(".brand").forEach(function (b) {
+    var t;
+    b.novaSnap = function () {
+      if (reduce) return;
+      b.classList.remove("snap"); void b.offsetWidth; b.classList.add("snap");
+      clearTimeout(t); t = setTimeout(function () { b.classList.remove("snap"); }, 700);
+    };
+    b.addEventListener("pointerdown", b.novaSnap);
+    b.addEventListener("keydown", function (e) { if (e.key === "Enter") b.novaSnap(); });
+  });
+
+  /* ---- Splash: any tap, key or scroll skips it. The CSS timeline also clears it on its own ---- */
+  (function () {
+    var sp = $("#splash"); if (!sp || !root.classList.contains("splash-on")) return;
+    var over = false, evs = ["pointerdown", "keydown", "wheel", "touchstart"];
+    function off() { evs.forEach(function (n) { window.removeEventListener(n, skip, true); }); }
+    function finish() {
+      if (over) return; over = true; off(); root.classList.add("splash-done");
+      var b = $(".site-header .brand"); if (b && b.novaSnap) b.novaSnap();
+    }
+    function skip() {
+      if (over) return; off();
+      var t = ((d.timeline && d.timeline.currentTime) || performance.now()) / 1000 - .3;
+      if (t < 1.25) root.style.setProperty("--intro", Math.max(0, t).toFixed(2) + "s"); // start the hero now, not after the full splash
+      root.classList.add("splash-skip"); setTimeout(finish, 240);
+    }
+    evs.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); });
+    sp.addEventListener("animationend", function (e) { if (e.target === sp && e.animationName.indexOf("spIris") === 0) finish(); });
+    setTimeout(finish, 3200);
+  })();
+
   /* ---- Remember where the visitor came from, so each enquiry says how it found you ---- */
   var src = null;
   try {
@@ -652,7 +684,7 @@
       delete data.redirect; delete data.botcheck;
       go.disabled = true; go.textContent = "Sending…";
       var finished = false;
-      var slow = setTimeout(function () { if (!finished) { go.textContent = "Still sending…"; info("Almost there. Please keep this page open.", true); } }, 6000);
+      var slow = setTimeout(function () { if (!finished) { go.textContent = "Still sending…"; info("Almost there. Keep this page open.", true); } }, 6000);
       var ctrl = window.AbortController ? new AbortController() : null;
       var limit = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
       // Plan B: the standard (non-JavaScript) send, which always answers.
@@ -672,7 +704,7 @@
           track("lead_sent", { label: form.id, service: data.Service || "", package: data.Package || "" });
           if (done) {
             var m = $("[data-donemsg]", done);
-            if (m) m.textContent = "Thanks, " + String(data.Name || "").trim().split(" ")[0] + "! We’ve got your request and will reply to " + data.email + " within a day.";
+            if (m) m.textContent = "Thanks, " + String(data.Name || "").trim().split(" ")[0] + ". It’s with us now. We’ll write back to " + data.email + " within a day.";
             form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
             done.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
           }
