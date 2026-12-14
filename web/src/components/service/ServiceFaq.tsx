@@ -1,0 +1,39 @@
+import { BookLink } from "@/components/booking/BookingProvider";
+import { ChevronIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
+import type { Question } from "@/data/faq";
+import styles from "./ServiceFaq.module.css";
+
+/** The questions people ask about this service. Native details, so they open with JavaScript off. */
+export function ServiceFaq({ questions }: { questions: Question[] }) {
+  return (
+    <section className="section" id="faq">
+      <div className={`wrap ${styles.cols}`}>
+        <Reveal className={styles.head}>
+          <span className="kicker">FAQ</span>
+          <h2 className="h2">
+            Fair questions, <em>plain answers.</em>
+          </h2>
+          <p className={styles.ask}>
+            Wondering about something else?{" "}
+            <BookLink className="tlink" intent={{ mode: "ask" }} data-track="faq_ask">
+              Ask us
+            </BookLink>{" "}
+            and we’ll write back within a day.
+          </p>
+        </Reveal>
+        <div className={styles.list}>
+          {questions.map((item, i) => (
+            <details key={item.q} className={styles.item} open={i === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <ChevronIcon className={styles.chevron} />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

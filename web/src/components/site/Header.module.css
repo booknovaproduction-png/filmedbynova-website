@@ -9,4 +9,10 @@
 @media (max-width: 560px) {
   .wide { display: none !important; }
 }
+@media (max-width: 420px) {
+  .bar { gap: 8px; }
+  .nav { gap: 0; }
+  .nav > a:not(:global(.btn)) { padding: 0 4px; }
+  .nav > a:global(.btn) { margin-left: 2px; padding: 0 15px; }
+}
 @media print { .header { display: none; } }

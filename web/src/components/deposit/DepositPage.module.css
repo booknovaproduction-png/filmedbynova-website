@@ -1,0 +1,27 @@
+/* Two columns on a wide screen: the words on the left, the form on the right.
+   On a phone it reads top to bottom: heading, form, then what happens next. */
+.grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "head form" "aside form";
+  column-gap: clamp(28px, 6vw, 96px); align-items: start;
+  padding-block: clamp(40px, 6vw, 88px) var(--space);
+}
+.head { grid-area: head; }
+.form { grid-area: form; }
+.aside { grid-area: aside; }
+
+/* Sized so the heading stays on one line beside the form. */
+.head :global(.h1) { font-size: clamp(38px, 4.6vw, 60px); }
+.head :global(.lede) { margin-top: 18px; max-width: 38ch; }
+
+.steps { margin-top: 34px; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
+.steps b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1; color: var(--gold); }
+.steps strong { display: block; font-weight: 560; color: var(--text); }
+.alt { margin-top: 24px; font-size: 15px; color: var(--muted); }
+.alt + .alt { margin-top: 14px; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "form" "aside"; row-gap: 28px; }
+  .steps { margin-top: 12px; }
+}

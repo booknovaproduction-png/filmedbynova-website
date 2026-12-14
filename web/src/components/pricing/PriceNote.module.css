@@ -1,0 +1,3 @@
+.note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 20px 48px; margin-top: clamp(32px, 4vw, 48px); font-size: 15px; }
+.note p { max-width: 60ch; color: var(--muted); }
+.note :global(.tlink) { font-weight: 550; }

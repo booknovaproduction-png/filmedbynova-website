@@ -1,0 +1,24 @@
+/* No space underneath: the section that follows brings its own. */
+.hero { padding-top: clamp(28px, 5vw, 64px); }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 12px; font-weight: 560; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; transition: color .2s; }
+.crumbs a:hover { color: var(--text); }
+.crumbs span[aria-hidden] { color: var(--faint); }
+
+.title { margin-top: 12px; max-width: 1000px; }
+/* The italic half always starts a line of its own, so the heading breaks in the same place on every screen. */
+.title em { display: block; margin-top: .04em; }
+.lede { margin-top: clamp(20px, 2.4vw, 30px); max-width: 58ch; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(28px, 3.6vw, 40px); }
+.actions :global(.tlink) { font-size: 16px; font-weight: 550; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(18px, 3vw, 40px); margin-top: clamp(48px, 7vw, 88px); }
+.facts > div { padding-top: 18px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 12px; font-weight: 560; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin-top: 8px; font-size: clamp(21px, 2.4vw, 30px); font-weight: 600; letter-spacing: var(--track); line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+}

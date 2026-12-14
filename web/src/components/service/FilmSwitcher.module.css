@@ -1,0 +1,36 @@
+/* The player on the left, the list of films on the right. The stage keeps one size for the whole set,
+   so switching films never moves the page. */
+.reel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.stage { display: flex; justify-content: flex-start; align-items: flex-start; width: 100%; aspect-ratio: var(--reserve, auto); max-height: clamp(420px, 68vh, 600px); }
+.stage .frame { width: 100%; height: auto; max-height: 100%; }
+.stage[data-shape="tall"] .frame { width: auto; height: 100%; max-width: 100%; }
+
+/* Only upright films: the stage is exactly as wide as one of them, and the list sits right beside it. */
+.reel[data-set="tall"] { grid-template-columns: auto minmax(0, 1fr); }
+.reel[data-set="tall"] .stage { width: auto; height: clamp(420px, 68vh, 600px); }
+.reel[data-set="tall"] .list { max-width: 560px; }
+
+/* Only wide films: a wider player. */
+.reel[data-set="wide"] { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+
+/* Upright and wide films together: one dark screen, and each film sits in the middle of it. */
+.reel[data-set="mixed"] .stage { justify-content: center; align-items: center; aspect-ratio: auto; height: clamp(420px, 62vh, 540px); border-radius: var(--r-l); background: var(--surface); }
+
+.list { border-top: 1px solid var(--line); }
+.list > li { border-bottom: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; min-height: 56px; padding: 16px 0; color: var(--muted); text-decoration: none; transition: color .2s; }
+.item:hover, .item[aria-current] { color: var(--text); }
+.title { font-size: 17px; font-weight: 560; letter-spacing: -.012em; }
+.meta { font-size: 14px; color: var(--faint); text-align: right; }
+.line { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--faint); transition: color .2s; }
+.item[aria-current] .line { color: var(--muted); }
+/* One small mark shows which film is in the player. */
+.item[aria-current] .title::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: var(--gold); vertical-align: middle; transform: translateY(-1px); }
+
+@media (max-width: 860px) {
+  .reel, .reel[data-set] { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* On a phone the stage takes the shape of the film in it. An upright film is held to most of the screen. */
+  .stage, .reel[data-set] .stage { justify-content: center; width: 100%; height: auto; aspect-ratio: auto; max-height: none; background: none; }
+  .reel[data-set] .stage[data-shape="tall"] { height: min(64svh, 520px); }
+  .reel[data-set="tall"] .list { max-width: none; }
+}

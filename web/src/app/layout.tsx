@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { BookingProvider } from "@/components/booking/BookingProvider";
+import { TrackClicks } from "@/components/site/TrackClicks";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <BookingProvider>{children}</BookingProvider>
+        <TrackClicks />
       </body>
     </html>
   );

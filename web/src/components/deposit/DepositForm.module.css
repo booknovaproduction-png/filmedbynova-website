@@ -1,0 +1,38 @@
+.card { border: 1px solid var(--line); border-radius: var(--r-l); padding: clamp(22px, 3.2vw, 40px); }
+.card :global(.field) + :global(.field) { margin-top: 22px; }
+.card select { cursor: pointer; text-overflow: ellipsis; }
+/* Keeps a bracketed hint such as "(Canadian dollars)" in one piece when the label wraps on a phone. */
+.card :global(.field) > span small { display: inline-block; margin-left: 0; }
+
+/* The sums: package price, deposit today, balance. */
+.sum { margin-top: 28px; border-top: 1px solid var(--line); }
+.sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.sum dd { font-variant-numeric: tabular-nums; color: var(--soft); white-space: nowrap; }
+.sum .due { color: var(--text); font-weight: 560; border-bottom-color: rgb(var(--accent-rgb) / .55); }
+.sum .due dd { font-size: 24px; font-weight: 600; letter-spacing: var(--track); color: var(--gold-2); }
+
+.actions { margin-top: 28px; }
+.pay[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+.fine { margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--faint); }
+.info { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: var(--r-s); font-size: 15px; line-height: 1.5; color: var(--soft); }
+/* The root layout adds "js" to <html> before first paint. These two swap the notes without waiting for React. */
+:global(html.js) .scriptOff { display: none; }
+:global(html:not(.js)) .scriptOn { display: none; }
+
+/* After payment */
+.done { color: var(--text); }
+.mark { width: 56px; height: 56px; color: var(--gold); }
+.done h2 { margin-top: 22px; font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; letter-spacing: var(--track); line-height: 1.05; }
+.done p { max-width: 46ch; margin-top: 12px; color: var(--soft); }
+.done ol { display: grid; gap: 8px; margin-top: 20px; counter-reset: step; }
+.done li { display: grid; grid-template-columns: 26px 1fr; font-size: 15px; color: var(--muted); counter-increment: step; }
+.done li::before { content: counter(step); font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.15; color: var(--gold); }
+.doneActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.social { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--text); transition: border-color .2s; }
+.social svg { width: 22px; height: 22px; }
+.social:hover { border-color: var(--text); }
+
+@media (max-width: 480px) {
+  .actions :global(.btn) { width: 100%; }
+}

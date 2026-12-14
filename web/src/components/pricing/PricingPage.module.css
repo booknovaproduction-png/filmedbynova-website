@@ -1,0 +1,9 @@
+/* Layout of the /pricing page itself. The pieces inside it have their own files. */
+.top { padding-block: clamp(48px, 7vw, 96px) var(--space); }
+.head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 56px); }
+.head :global(.lede) { margin-top: clamp(18px, 2.2vw, 26px); }
+
+.more { margin-top: clamp(28px, 3.4vw, 40px); }
+
+/* The section above is not a plain .section, so the dividing line is drawn here. */
+.addons { border-top: 1px solid var(--line); }
