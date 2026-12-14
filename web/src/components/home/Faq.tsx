@@ -4,6 +4,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { faq } from "@/data/faq";
 import { FaqList } from "./FaqList";
 import styles from "./Faq.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 export function Faq() {
   return (
@@ -11,10 +13,10 @@ export function Faq() {
       <div className={`wrap ${styles.grid}`}>
         <div className={`${styles.head} ${kitHost}`}>
           <Reveal>
-            <span className="kicker">FAQ</span>
-            <h2 className="h2">
+            <Kicker>FAQ</Kicker>
+            <Words as="h2" className="h2">
               Fair questions, <em>plain answers.</em>
-            </h2>
+            </Words>
             <p className="lede">
               Wondering about something else?{" "}
               <BookLink className="tlink" intent={{ mode: "ask" }}>

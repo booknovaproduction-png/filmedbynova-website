@@ -5,6 +5,8 @@ import { StepFold, type Step } from "@/components/ui/StepFold";
 import { serviceSteps } from "@/data/services";
 import styles from "./Process.module.css";
 import { Kit, kitHost } from "@/components/art/Kit";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 // The same four steps every service page shows, each with its storyboard frame.
 const art: SketchName[] = ["plan", "reply", "date", "shoot"];
@@ -15,12 +17,12 @@ export function Process() {
   return (
     <section id="process" className="section">
       <div className={`wrap ${kitHost}`}>
-        <Kit name="support" label="Support & movement" side="right" />
+        <Kit name="support" label="Support & movement" place="steps" side="right" />
         <Reveal className="section-head">
-          <span className="kicker">How it works</span>
-          <h2 className="h2">
+          <Kicker>How it works</Kicker>
+          <Words as="h2" className="h2">
             From hello <em>to the final cut.</em>
-          </h2>
+          </Words>
         </Reveal>
 
         <ol className={styles.steps}>

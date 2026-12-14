@@ -1,12 +1,20 @@
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.steps { --gap: clamp(20px, 3vw, 36px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .board { aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: var(--r-s); background: rgba(244, 242, 236, .018); overflow: hidden; }
 .art { height: 100%; --ks: .8; }
 .text { margin-top: 20px; }
-.num { display: block; margin-bottom: 6px; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--gold); }
+.num { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--gold); }
+/* The line from this step to the next. It reaches across the gap, and fills with gold one step after another. */
+.num::after { content: ""; flex: 1 1 auto; height: 1px; margin-right: calc(-1 * var(--gap) + 14px); background: linear-gradient(rgb(var(--accent-rgb) / .6), rgb(var(--accent-rgb) / .6)) no-repeat 0 0 / 100% 100%, var(--line-2); }
+.step:last-child .num::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .step .num::after { background-size: 0% 100%, auto; transition: background-size .5s linear calc(var(--delay, 0ms) * 4.5 + 500ms); }
+  :global(.js) .step:global(.in) .num::after { background-size: 100% 100%, auto; }
+}
 .text p { margin-top: 8px; font-size: 15.5px; color: var(--muted); }
 
 @media (max-width: 900px) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+  .steps { --gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px var(--gap); }
+  .step:nth-child(2n) .num::after { display: none; }
 }
 /* Phones swap the grid for one line a step. */
 .fold { display: none; }

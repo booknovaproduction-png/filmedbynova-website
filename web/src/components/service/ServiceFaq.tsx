@@ -4,6 +4,8 @@ import { ChevronIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Question } from "@/data/faq";
 import styles from "./ServiceFaq.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 /** The questions people ask about this service. Native details, so they open with JavaScript off. */
 export function ServiceFaq({ questions }: { questions: Question[] }) {
@@ -12,10 +14,10 @@ export function ServiceFaq({ questions }: { questions: Question[] }) {
       <div className={`wrap ${styles.cols}`}>
         <div className={`${styles.head} ${kitHost}`}>
           <Reveal>
-            <span className="kicker">FAQ</span>
-            <h2 className="h2">
+            <Kicker>FAQ</Kicker>
+            <Words as="h2" className="h2">
               Fair questions, <em>plain answers.</em>
-            </h2>
+            </Words>
             <p className={styles.ask}>
               Wondering about something else?{" "}
               <BookLink

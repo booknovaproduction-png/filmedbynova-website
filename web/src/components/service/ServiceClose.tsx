@@ -6,6 +6,7 @@ import { servicePages, type ServicePage } from "@/data/services";
 import { site } from "@/data/site";
 import { RichText } from "./RichText";
 import styles from "./ServiceClose.module.css";
+import { Words } from "@/components/ui/Words";
 
 /** The last word on a service page: the way to book, and the other things we shoot. */
 export function ServiceClose({ page }: { page: ServicePage }) {
@@ -15,9 +16,9 @@ export function ServiceClose({ page }: { page: ServicePage }) {
     <section className="section">
       <div className={`wrap ${kitHost}`}>
         <Kit name="light" label="Lighting & grip" place="margin" side="left" />
-        <h2 className="h1">
-          <RichText value={page.closing} />
-        </h2>
+        <Words as="h2" className="h1">
+          {RichText({ value: page.closing })}
+        </Words>
         <div className={styles.actions}>
           <BookLink className="btn btn-primary" intent={{ need: page.need }} data-track="cta_book" data-label={`end ${page.slug}`}>
             Book a shoot <Arrow />

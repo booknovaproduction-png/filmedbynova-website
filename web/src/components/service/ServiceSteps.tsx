@@ -3,18 +3,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StepFold } from "@/components/ui/StepFold";
 import { serviceSteps } from "@/data/services";
 import styles from "./ServiceSteps.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 /** How a booking goes, from the first message to the finished files. */
 export function ServiceSteps() {
   return (
     <section className="section" id="process">
       <div className={`wrap ${kitHost}`}>
-        <Kit name="support" label="Support & movement" side="left" />
+        <Kit name="support" label="Support & movement" place="steps" side="left" />
         <Reveal className="section-head">
-          <span className="kicker">How it works</span>
-          <h2 className="h2">
+          <Kicker>How it works</Kicker>
+          <Words as="h2" className="h2">
             From hello <em>to the final cut.</em>
-          </h2>
+          </Words>
         </Reveal>
         <ol className={styles.steps}>
           {serviceSteps.map((step, i) => (

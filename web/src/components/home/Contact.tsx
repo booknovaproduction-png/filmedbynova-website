@@ -6,6 +6,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 import { QuickEnquiry } from "./QuickEnquiry";
 import styles from "./Contact.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 /**
  * The last section: how to reach us and where the rest of the work lives.
@@ -18,10 +20,10 @@ export function Contact() {
         <Kit name="slate" label="Slate & shot list" place="contact" side="left" />
         <div>
           <Reveal>
-            <span className="kicker">Get in touch</span>
-            <h2 className="h2">
+            <Kicker>Get in touch</Kicker>
+            <Words as="h2" className="h2">
               Let’s make <em>something good.</em>
-            </h2>
+            </Words>
             <p className="lede">Tell us what you’re making. One shoot, one event or something new every month.</p>
             <p className={styles.open}>
               <BookLink className="btn btn-primary" intent={{ mode: "ask" }} data-track="contact_ask">

@@ -11,6 +11,8 @@ import { homeStills } from "@/data/stills";
 import { track } from "@/lib/track";
 import styles from "./Work.module.css";
 import { Kit, kitHost } from "@/components/art/Kit";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 /** How many films show before "Show all films" is pressed. */
 const FIRST = 4;
@@ -27,10 +29,10 @@ export function Work() {
       <div className={`wrap ${kitHost}`}>
         <Kit name="monitor" label="Monitoring & focus" side="left" />
         <Reveal className="section-head">
-          <span className="kicker">Recent work</span>
-          <h2 className="h2">
+          <Kicker>Recent work</Kicker>
+          <Words as="h2" className="h2">
             Look first. <em>Then decide.</em>
-          </h2>
+          </Words>
         </Reveal>
 
         <div className={styles.reel}>

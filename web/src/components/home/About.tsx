@@ -2,6 +2,8 @@ import { Kit, kitHost } from "@/components/art/Kit";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 import styles from "./About.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 export function About() {
   const more = (
@@ -16,11 +18,11 @@ export function About() {
       <div className={`wrap ${kitHost}`}>
         <Kit name="light" label="Lighting & grip" place="light" side="left" />
         <Reveal className={styles.copy}>
-          <span className="kicker">About</span>
+          <Kicker>About</Kicker>
           <h2 className="sr">About Filmed by Nova</h2>
-          <p className={styles.statement}>
+          <Words as="p" className={styles.statement}>
             We’re a small studio in Mississauga. We look for the light first. Then we plan, shoot, cut and colour it by hand, until it looks the way it felt.
-          </p>
+          </Words>
           <p className={styles.more}>{more}</p>
           <details className={styles.fold}>
             <summary>

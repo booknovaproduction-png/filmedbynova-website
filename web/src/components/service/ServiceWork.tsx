@@ -6,6 +6,8 @@ import type { ServiceWork as Work } from "@/data/services";
 import { FilmSwitcher } from "./FilmSwitcher";
 import { RichText } from "./RichText";
 import styles from "./ServiceWork.module.css";
+import { Kicker } from "@/components/ui/Kicker";
+import { Words } from "@/components/ui/Words";
 
 /** Films and photographs of this kind of work. One film plays at a time. */
 export function ServiceWork({ work }: { work: Work }) {
@@ -20,10 +22,10 @@ export function ServiceWork({ work }: { work: Work }) {
       <div className={`wrap ${kitHost}`}>
         <Kit name="monitor" label="Monitoring & focus" side="left" />
         <Reveal className={`section-head ${styles.head}`}>
-          <span className="kicker">{work.kicker}</span>
-          <h2 className="h2">
-            <RichText value={work.heading} />
-          </h2>
+          <Kicker>{work.kicker}</Kicker>
+          <Words as="h2" className="h2">
+            {RichText({ value: work.heading })}
+          </Words>
           {work.note ? <p className="lede">{work.note}</p> : null}
         </Reveal>
         {films.length > 0 ? <FilmSwitcher films={films} /> : null}

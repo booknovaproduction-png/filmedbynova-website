@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { BookingProvider } from "@/components/booking/BookingProvider";
 import { TrackClicks } from "@/components/site/TrackClicks";
+import { WordFade } from "@/components/site/WordFade";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <BookingProvider>{children}</BookingProvider>
         <TrackClicks />
+        <WordFade />
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ interface KitProps {
    * Where it sits. "corner" is the gap above a section on phones and the empty corner beside its heading
    * on wider screens. The others are the same idea tuned for one section.
    */
-  place?: "corner" | "cam" | "light" | "faq" | "contact" | "top" | "margin";
+  place?: "corner" | "cam" | "light" | "faq" | "contact" | "top" | "margin" | "steps";
   /** On wide screens the sketch moves out of the section into this side margin. Leave it out to keep it in the section. */
   side?: "left" | "right";
 }

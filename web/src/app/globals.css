@@ -113,8 +113,18 @@ a:hover > .arr, button:hover > .arr { transform: translateX(3px); }
 .reveal.in { opacity: 1; transform: none; }
 html:not(.js) .reveal { opacity: 1; transform: none; }
 
+/* Words that light up one after another as their line scrolls up the screen. WordFade sets --p from 0 to 1.
+   Until it does, and whenever it is not running, every word is fully lit. */
+.js [data-words] .w { opacity: calc(.26 + .74 * clamp(0, var(--p, 1) * (var(--n) + 2) - var(--i), 1)); transition: opacity .3s linear; }
+
+/* A label that types itself out when its block comes into view. */
+.type i { font-style: normal; }
+.js .reveal .type i { opacity: 0; }
+.js .reveal.in .type i { opacity: 1; transition: opacity 0s linear calc(var(--i) * 34ms + 260ms); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .js [data-words] .w, .js .reveal .type i { opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -122,4 +132,5 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 @media print {
   body { background: #fff; color: #000; }
   .reveal { opacity: 1; transform: none; }
+  .js [data-words] .w, .js .reveal .type i { opacity: 1; }
 }
