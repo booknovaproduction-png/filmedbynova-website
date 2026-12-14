@@ -11,6 +11,7 @@ import { site } from "@/data/site";
 import { homeStills } from "@/data/stills";
 import { track } from "@/lib/track";
 import styles from "./Work.module.css";
+import { Kit, kitHost } from "@/components/art/Kit";
 
 /** How many films show before "Show all films" is pressed. */
 const FIRST = 4;
@@ -24,7 +25,8 @@ export function Work() {
 
   return (
     <section id="work" className="section">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="monitor" label="Monitoring & focus" />
         <Reveal className="section-head">
           <span className="kicker">Recent work</span>
           <h2 className="h2">

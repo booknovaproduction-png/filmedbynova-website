@@ -29,6 +29,9 @@ export default function NotFound() {
           <Link className="btn btn-ghost" href="/pricing">
             See pricing
           </Link>
+          <Link className="tlink quiet" href="/book">
+            Book a shoot
+          </Link>
         </div>
       </main>
       <footer className={`wrap ${styles.foot}`}>

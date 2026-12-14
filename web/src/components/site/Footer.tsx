@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { InstagramIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
+import { FootCue } from "./SocialCue";
 import { serviceLinks, site } from "@/data/site";
 import styles from "./Footer.module.css";
 
@@ -12,6 +13,7 @@ export function Footer() {
         <div className={styles.brand}>
           <Logo label="Filmed by Nova, back to home" />
           <p>{site.tagline}</p>
+          <FootCue />
         </div>
         <nav className={styles.col} aria-label="Site">
           <h2>Studio</h2>

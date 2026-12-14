@@ -26,6 +26,11 @@ export interface Fields {
   location: string;
   notes: string;
   question: string;
+  /** Optional extras from the old full form. */
+  phone: string;
+  business: string;
+  budget: string;
+  heard: string;
 }
 export type FieldName = keyof Fields;
 
@@ -74,7 +79,7 @@ const STEPS: readonly Step[] = ["need", "medium", "package", "details", "ask"];
 const MEDIA: readonly Medium[] = ["video", "photo", "both", "monthly"];
 
 const emptyChoice: Choice = { need: null, medium: null, pkg: null };
-const emptyFields: Fields = { name: "", email: "", date: "", location: "", notes: "", question: "" };
+const emptyFields: Fields = { name: "", email: "", date: "", location: "", notes: "", question: "", phone: "", business: "", budget: "", heard: "" };
 
 export const initialFlow: FlowState = {
   choice: emptyChoice,

@@ -14,8 +14,14 @@ const MSG = {
   email: "That email doesn’t look right.",
   notes: "A line or two helps us quote it right.",
   question: "What would you like to know?",
+  service: "Pick one so we know where to start.",
+  about: "A line or two is plenty.",
 } as const;
 type Checked = keyof typeof MSG;
+
+const BUDGETS = ["Under $500", "$500 – $1,000", "$1,000 – $2,000", "$2,000+", "Not sure yet"] as const;
+const HEARD = ["Instagram", "Referral / word of mouth", "Google", "Saw our work at an event", "Other"] as const;
+const SERVICES = ["Video", "Photo", "Video + Photo", "Monthly content", "Not sure yet"] as const;
 
 const SLOW_NOTE = "Almost there. Keep this page open.";
 const OFFLINE_NOTE = "You’re offline, so this hasn’t been sent. Try again when you’re back online.";
@@ -200,11 +206,16 @@ export function BookForm({ formId, fields, onField, summary, notesRequired, addO
       email: mail,
       Date: fields.date,
       Location: fields.location.trim(),
+      Budget: notesRequired ? fields.budget : "",
+      Phone: fields.phone.trim(),
+      Business: fields.business.trim(),
       "Project details": fields.notes.trim(),
+      "Heard about us": fields.heard,
     });
   };
 
   const isBad = (k: Checked) => bad.includes(k);
+  const more = [fields.phone, fields.business, fields.heard, notesRequired ? fields.budget : ""].filter((v) => v.trim()).length;
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
@@ -321,6 +332,77 @@ export function BookForm({ formId, fields, onField, summary, notesRequired, addO
         </details>
       ) : null}
 
+      <details className={`${styles.addons} ${styles.more}`}>
+        <summary>
+          <span>
+            More about you <small>{more ? `${more} added` : "(optional)"}</small>
+          </span>
+          <ChevronIcon />
+        </summary>
+        <div className={styles.moreBody}>
+          <div className={styles.row}>
+            <Field label="Phone">
+              <input
+                type="tel"
+                name="Phone"
+                autoComplete="tel"
+                inputMode="tel"
+                value={fields.phone}
+                onChange={(e) => {
+                  onField("phone", e.target.value);
+                  touched();
+                }}
+              />
+            </Field>
+            <Field label="Business or brand">
+              <input
+                name="Business"
+                autoComplete="organization"
+                value={fields.business}
+                onChange={(e) => {
+                  onField("business", e.target.value);
+                  touched();
+                }}
+              />
+            </Field>
+          </div>
+          <div className={styles.row}>
+            {notesRequired ? (
+              <Field label="Budget">
+                <select
+                  name="Budget"
+                  value={fields.budget}
+                  onChange={(e) => {
+                    onField("budget", e.target.value);
+                    touched();
+                  }}
+                >
+                  <option value="">Choose a range</option>
+                  {BUDGETS.map((b) => (
+                    <option key={b}>{b}</option>
+                  ))}
+                </select>
+              </Field>
+            ) : null}
+            <Field label="How did you hear about us?">
+              <select
+                name="Heard about us"
+                value={fields.heard}
+                onChange={(e) => {
+                  onField("heard", e.target.value);
+                  touched();
+                }}
+              >
+                <option value="">Choose one</option>
+                {HEARD.map((h) => (
+                  <option key={h}>{h}</option>
+                ))}
+              </select>
+            </Field>
+          </div>
+        </div>
+      </details>
+
       <div className={styles.actions}>
         <button className="btn btn-primary" type="submit" disabled={phase !== "idle"}>
           {sendLabel(phase, "Send booking request")}
@@ -425,6 +507,133 @@ export function AskForm({ formId, fields, onField, onSent }: AskFormProps) {
           {sendLabel(phase, "Send question")}
         </button>
         <span className={styles.fine}>We reply within a day.</span>
+      </div>
+      <Notes said={said} note={note} />
+    </form>
+  );
+}
+
+/* ---------- The quick enquiry on the homepage ---------- */
+
+interface EnquiryFormProps {
+  onSent: (message: string) => void;
+  /** Shown beside the send button, such as a link to the booking flow. */
+  aside?: ReactNode;
+}
+
+export function EnquiryForm({ onSent, aside }: EnquiryFormProps) {
+  const id = useId();
+  const formId = "quick";
+  const [f, setF] = useState({ name: "", email: "", service: "", about: "" });
+  const name = useRef<HTMLInputElement | null>(null);
+  const email = useRef<HTMLInputElement | null>(null);
+  const service = useRef<HTMLInputElement | null>(null);
+  const about = useRef<HTMLTextAreaElement | null>(null);
+  const bot = useRef<HTMLInputElement | null>(null);
+  const { bad, said, touched, fail } = useChecks(formId);
+  const { phase, note, send } = useSend(formId, onSent);
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (phase !== "idle") return;
+    const who = f.name.trim();
+    const mail = f.email.trim();
+    const told = f.about.trim();
+    const wrong: Checked[] = [];
+    if (!who) wrong.push("name");
+    if (!EMAIL.test(mail)) wrong.push("email");
+    if (!f.service) wrong.push("service");
+    if (!told) wrong.push("about");
+    const first = wrong[0] === "name" ? name.current : wrong[0] === "email" ? email.current : wrong[0] === "service" ? service.current : about.current;
+    if (fail(wrong, first)) return;
+    if (bot.current?.checked) return;
+    void send({ subject: formSubject("enquiry", who, f.service), Service: f.service, Name: who, email: mail, "Project details": told });
+  };
+
+  const isBad = (k: Checked) => bad.includes(k);
+
+  return (
+    <form className={styles.form} onSubmit={submit} noValidate>
+      <Honeypot box={bot} />
+      <div className={styles.row}>
+        <Field label="Name" required error={MSG.name} bad={isBad("name")} errorId={`${id}name`}>
+          <input
+            ref={name}
+            name="Name"
+            autoComplete="name"
+            required
+            value={f.name}
+            aria-invalid={isBad("name")}
+            aria-describedby={isBad("name") ? `${id}name` : undefined}
+            onChange={(e) => {
+              setF({ ...f, name: e.target.value });
+              touched("name");
+            }}
+          />
+        </Field>
+        <Field label="Email" required error={MSG.email} bad={isBad("email")} errorId={`${id}email`}>
+          <input
+            ref={email}
+            type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            required
+            value={f.email}
+            aria-invalid={isBad("email")}
+            aria-describedby={isBad("email") ? `${id}email` : undefined}
+            onChange={(e) => {
+              setF({ ...f, email: e.target.value });
+              touched("email");
+            }}
+          />
+        </Field>
+      </div>
+      <fieldset className={cx(styles.pickOne, isBad("service") && styles.pickErr)} aria-describedby={isBad("service") ? `${id}service` : undefined}>
+        <legend>
+          What do you need?<i aria-hidden="true"> *</i>
+        </legend>
+        <div className={styles.chips}>
+          {SERVICES.map((s, i) => (
+            <label key={s}>
+              <input
+                ref={i === 0 ? service : undefined}
+                type="radio"
+                name="Service"
+                value={s}
+                required
+                checked={f.service === s}
+                onChange={() => {
+                  setF({ ...f, service: s });
+                  touched("service");
+                }}
+              />
+              <span>{s}</span>
+            </label>
+          ))}
+        </div>
+        <em id={`${id}service`}>{MSG.service}</em>
+      </fieldset>
+      <Field label="Tell us about it" required error={MSG.about} bad={isBad("about")} errorId={`${id}about`}>
+        <textarea
+          ref={about}
+          name="Project details"
+          placeholder="What are you planning, and when?"
+          required
+          value={f.about}
+          aria-invalid={isBad("about")}
+          aria-describedby={isBad("about") ? `${id}about` : undefined}
+          onChange={(e) => {
+            setF({ ...f, about: e.target.value });
+            touched("about");
+          }}
+        />
+      </Field>
+      <div className={styles.actions}>
+        <button className="btn btn-primary" type="submit" disabled={phase !== "idle"}>
+          {sendLabel(phase, "Send enquiry")}
+        </button>
+        {aside}
       </div>
       <Notes said={said} note={note} />
     </form>

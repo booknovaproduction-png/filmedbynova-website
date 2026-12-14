@@ -3,6 +3,7 @@ import { Arrow } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { catalog, fromPrice, servicePageFor, type Need } from "@/data/pricing";
 import styles from "./Services.module.css";
+import { Kit, kitHost } from "@/components/art/Kit";
 
 /** "Video · Photo · Bundle · Monthly", read from the price list so it cannot drift. */
 function offered(need: Need): string {
@@ -14,7 +15,8 @@ function offered(need: Need): string {
 export function Services() {
   return (
     <section id="pricing" className="section">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="slate" label="Slate & shot list" />
         <Reveal className="section-head">
           <span className="kicker">Pricing</span>
           <h2 className="h2">

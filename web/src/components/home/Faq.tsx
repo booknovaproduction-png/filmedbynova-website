@@ -1,3 +1,4 @@
+import { Kit, kitHost } from "@/components/art/Kit";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { faq } from "@/data/faq";
@@ -8,7 +9,8 @@ export function Faq() {
   return (
     <section id="faq" className="section">
       <div className={`wrap ${styles.grid}`}>
-        <Reveal className={styles.head}>
+        <div className={`${styles.head} ${kitHost}`}>
+          <Reveal>
           <span className="kicker">FAQ</span>
           <h2 className="h2">
             Fair questions, <em>plain answers.</em>
@@ -20,7 +22,9 @@ export function Faq() {
             </BookLink>{" "}
             and we’ll write back within a day.
           </p>
-        </Reveal>
+          </Reveal>
+          <Kit name="audio" label="Audio" place="faq" />
+        </div>
         <FaqList items={faq} first={4} />
       </div>
     </section>

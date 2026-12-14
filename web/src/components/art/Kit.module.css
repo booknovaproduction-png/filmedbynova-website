@@ -1,0 +1,41 @@
+/* Gear sketches in the empty spaces.
+   Phones: a small sketch in the gap above each section.
+   Tablets and laptops: in the empty corner beside each heading.
+   Wide screens: larger, with a caption. */
+.host { position: relative; }
+
+.kit {
+  position: absolute; top: -58px; right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  width: var(--kw); margin: 0; pointer-events: none; -webkit-user-select: none; user-select: none;
+  --kw: 84px;
+}
+.kit svg { --ks: 3.1; }
+.kit figcaption { display: none; margin-top: 10px; font-size: 11px; font-weight: 550; letter-spacing: .18em; text-transform: uppercase; text-align: center; color: var(--faint); white-space: nowrap; }
+
+/* The FAQ sketch is placed against the heading block, which has no side padding of its own. */
+.faq { right: 0; }
+
+@media (min-width: 761px) {
+  .kit { --kw: 132px; top: -12px; }
+  .kit svg { --ks: 2; }
+  .light { top: auto; bottom: 0; }
+}
+
+@media (min-width: 861px) {
+  /* Two columns: the sketch sits under the FAQ intro, where the left column runs out. */
+  .faq { position: relative; top: auto; right: auto; margin-top: 30px; --kw: 190px; }
+  .faq svg { --ks: 1.6; }
+  .faq figcaption { display: block; }
+}
+
+@media (min-width: 1100px) {
+  .kit { --kw: 184px; top: -52px; }
+  .kit svg { --ks: 1.6; }
+  .kit figcaption { display: block; }
+  .cam { --kw: clamp(230px, 23vw, 320px); top: 50%; translate: 0 -50%; }
+  .cam svg { --ks: 1.2; }
+  .light { --kw: 180px; top: auto; bottom: -8px; }
+  .faq { --kw: 190px; top: auto; }
+}
+
+@media print { .kit { display: none; } }

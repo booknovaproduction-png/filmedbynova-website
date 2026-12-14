@@ -1,0 +1,30 @@
+.brief { padding-block: clamp(44px, 6vw, 80px) clamp(56px, 7vw, 96px); border-top: 1px solid var(--line); }
+
+/* What the studio makes, in one quiet line. */
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: clamp(28px, 4vw, 44px); font-size: 12px; font-weight: 560; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.strip i { font-style: normal; font-size: 10px; color: var(--gold); }
+
+.line { max-width: 26ch; text-wrap: balance; font-size: clamp(28px, 3.9vw, 46px); font-weight: 600; letter-spacing: var(--track); line-height: 1.22; }
+.dot { color: var(--gold); }
+
+/* A changeable word: gold italic with a rule under it, and a real select laid over the top. */
+.pick { position: relative; display: inline-block; white-space: nowrap; }
+.pick > span { display: inline-flex; align-items: baseline; gap: .18em; border-bottom: 1px solid rgb(var(--accent-rgb) / .6); font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1em; line-height: 1.05; letter-spacing: -.01em; color: var(--gold); }
+.pick > span svg { align-self: center; flex: none; width: .5em; height: .5em; color: var(--gold); }
+.pick select { position: absolute; inset: -6px 0; width: 100%; height: calc(100% + 12px); min-height: 44px; opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.pick:focus-within > span { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: clamp(24px, 3vw, 34px); }
+.from { font-size: 15px; color: var(--muted); }
+.from b { margin-left: 6px; font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Phones: room above the sentence for the camera sketch. */
+@media (max-width: 760px) {
+  .brief { padding-top: 84px; }
+  .strip { max-width: calc(100% - 100px); }
+}
+
+@media (max-width: 560px) {
+  .go :global(.btn) { flex: 1 1 100%; order: 2; }
+  .go :global(.tlink) { order: 3; }
+}

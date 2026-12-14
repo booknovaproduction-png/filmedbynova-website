@@ -1,7 +1,7 @@
 .reel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 
 /* The stage keeps one height whatever the film's shape, so switching films never moves the page. */
-.stage { display: flex; justify-content: center; align-items: center; height: clamp(420px, 68vh, 600px); padding: 14px; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); }
+.stage { display: flex; justify-content: center; align-items: center; min-width: 0; max-width: 100%; height: clamp(420px, 68vh, 600px); padding: 14px; border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line); }
 .stage .frame { width: 100%; height: auto; max-height: 100%; }
 .stage[data-shape="tall"] .frame { width: auto; height: 100%; max-width: 100%; }
 

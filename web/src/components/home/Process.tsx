@@ -2,6 +2,7 @@ import { Sketch } from "@/components/art/Sketch";
 import type { SketchName } from "@/components/art/sketches";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./Process.module.css";
+import { Kit, kitHost } from "@/components/art/Kit";
 
 const steps: { art: SketchName; title: string; text: string }[] = [
   { art: "plan", title: "Tell us the plan", text: "Pick a package or ask for a quote. It takes about two minutes." },
@@ -14,7 +15,8 @@ const steps: { art: SketchName; title: string; text: string }[] = [
 export function Process() {
   return (
     <section id="process" className="section">
-      <div className="wrap">
+      <div className={`wrap ${kitHost}`}>
+        <Kit name="support" label="Support & movement" />
         <Reveal className="section-head">
           <span className="kicker">How it works</span>
           <h2 className="h2">

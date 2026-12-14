@@ -72,7 +72,7 @@
 .row { display: grid; gap: 22px; }
 .form :global(.field) { min-width: 0; }
 .form :global(.field) > span i { font-style: normal; color: var(--gold); }
-.form :global(.field) input, .form :global(.field) textarea { background: var(--bg); }
+.form :global(.field) input, .form :global(.field) textarea, .form :global(.field) select { background-color: var(--bg); }
 /* The focused field gets a second line of border, in the error colour when it needs fixing. */
 .form :global(.field) input:focus, .form :global(.field) textarea:focus { box-shadow: 0 0 0 1px var(--gold); }
 .form :global(.field.err) input:focus, .form :global(.field.err) textarea:focus { box-shadow: 0 0 0 1px var(--bad); }
@@ -131,3 +131,13 @@
 @media (prefers-reduced-motion: reduce) {
   .fwd, .rev { animation: none; }
 }
+
+/* The optional extras, and the "pick one" chips on the quick enquiry. */
+.addons + .more { margin-top: -22px; border-top: 0; }
+.moreBody { display: grid; gap: 22px; padding: 4px 0 22px; }
+.pickOne { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pickOne legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 550; color: var(--soft); }
+.pickOne legend i { font-style: normal; color: var(--gold); }
+.pickOne .chips { padding-bottom: 0; }
+.pickOne em { display: none; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--bad); }
+.pickErr em { display: block; }
