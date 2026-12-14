@@ -116,7 +116,8 @@
     d.addEventListener("pointerup", function () { if (cur) cur.classList.remove("down"); });
     d.documentElement.addEventListener("pointerleave", function () { if (cur) cur.classList.remove("on"); });
     (function follow() {
-      gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12; cx += (mx - cx) * 0.28; cy += (my - cy) * 0.28;
+      var ck = cur && cur.classList.contains("down") ? 0.7 : 0.34;
+      gx += (mx - gx) * 0.12; gy += (my - gy) * 0.12; cx += (mx - cx) * ck; cy += (my - cy) * ck;
       if (glow) glow.style.transform = "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0)";
       if (cur) cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
       requestAnimationFrame(follow);
@@ -204,47 +205,111 @@
     $$("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { select(+a.getAttribute("data-pick"), true); }); });
   }
 
-  /* ---- Photo strip: drifts on its own, speeds up with the scroll, drags like film ---- */
-  var strip = $("#strip"), stripRows = [];
-  if (strip) {
-    if (reduce) strip.classList.add("static");
-    else {
-      var stripIn = false, dragging = null, justDragged = false;
-      $$(".strip-row", strip).forEach(function (row) {
-        var set = $(".set", row), o = { row: row, set: set, dir: +row.getAttribute("data-dir") || -1, x: 0, w: 0 };
-        var build = function () {
-          $$(".set[data-clone]", row).forEach(function (c) { c.remove(); });
-          o.w = set.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0);
-          var n = Math.ceil((window.innerWidth * 1.2) / o.w) + 1;
-          for (var i = 0; i < n; i++) {
-            var c = set.cloneNode(true); c.setAttribute("data-clone", ""); c.setAttribute("aria-hidden", "true");
-            $$("button,a", c).forEach(function (b) { b.tabIndex = -1; }); row.appendChild(c);
+  /* ---- Tickers: the photo rows and the text banners share one drag engine ----
+     Each one drifts on its own, surges with the scroll, and can be grabbed.
+     Let go and it keeps the speed and direction you gave it, then eases back to a drift. */
+  var strip = $("#strip");
+  if (strip && reduce) strip.classList.add("static");
+  if (!reduce) {
+    var tickers = [], scrollDir = 1;
+    var makeTicker = function (view, track, set, base, followScroll, dragClassEl) {
+      var o = { x: 0, v: 0, w: 0, speed: Math.abs(base), sign: base < 0 ? -1 : 1, dir: base < 0 ? -1 : 1, follow: followScroll, on: !hasIO, g: null, held: false, justDragged: false, track: track };
+      var lastVw = -1;
+      var build = function (force) {
+        var vw = window.innerWidth;
+        if (!force && vw === lastVw) return; // phones fire resize when the address bar moves; ignore those
+        lastVw = vw;
+        [].slice.call(track.children).forEach(function (c) { if (c !== set) track.removeChild(c); });
+        o.w = set.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+        if (!o.w) return;
+        for (var n = Math.ceil(vw / o.w) + 1, i = 0; i < n; i++) {
+          var c = set.cloneNode(true); c.setAttribute("data-clone", ""); c.setAttribute("aria-hidden", "true");
+          $$("button,a", c).forEach(function (el) { el.tabIndex = -1; });
+          track.appendChild(c);
+        }
+      };
+      build(true);
+      window.addEventListener("resize", function () { build(false); });
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { build(true); });
+      if (hasIO) new IntersectionObserver(function (es) { o.on = es[0].isIntersecting; }, { rootMargin: "160px" }).observe(view);
+
+      view.addEventListener("pointerdown", function (e) {
+        if (e.button) return;
+        o.g = { id: e.pointerId, sx: e.clientX, sy: e.clientY, lx: e.clientX, lt: performance.now(), vx: 0, active: false };
+        o.held = true; // grabbing stops the drift straight away
+      });
+      view.addEventListener("pointermove", function (e) {
+        var g = o.g; if (!g || e.pointerId !== g.id) return;
+        var now = performance.now();
+        if (!g.active) {
+          var tx = e.clientX - g.sx, ty = e.clientY - g.sy;
+          if (Math.abs(tx) < 6 && Math.abs(ty) < 6) return;
+          if (Math.abs(ty) > Math.abs(tx)) { o.g = null; o.held = false; return; } // a vertical move is a page scroll, not a drag
+          g.active = true; g.lx = e.clientX; g.lt = now;
+          (dragClassEl || view).classList.add("dragging");
+          try { view.setPointerCapture(g.id); } catch (x) {}
+          return;
+        }
+        var dx = e.clientX - g.lx, dt = Math.max(now - g.lt, 1);
+        o.x -= dx;
+        g.vx = g.vx * 0.55 + (-dx / dt * 16.67) * 0.45; // smoothed speed in px per frame
+        g.lx = e.clientX; g.lt = now;
+      });
+      var release = function (e) {
+        var g = o.g; if (!g || (e && e.pointerId !== undefined && e.pointerId !== g.id)) return;
+        o.g = null; o.held = false;
+        if (!g.active) return;
+        (dragClassEl || view).classList.remove("dragging");
+        o.v = performance.now() - g.lt > 90 ? 0 : clamp(g.vx, -70, 70); // paused before letting go means no throw
+        if (Math.abs(o.v) > 1.2) o.dir = o.v > 0 ? 1 : -1;               // keep going the way it was pushed
+        o.justDragged = true; setTimeout(function () { o.justDragged = false; }, 80);
+      };
+      view.addEventListener("pointerup", release);
+      view.addEventListener("pointercancel", release);
+      view.addEventListener("lostpointercapture", release);
+      view.addEventListener("click", function (e) { if (o.justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      view.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      // Two-finger sideways swipe on a trackpad moves it too
+      view.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
+        e.preventDefault(); o.x += e.deltaX; o.v = clamp(e.deltaX * 0.1, -25, 25); // trackpads already send their own glide
+        if (Math.abs(e.deltaX) > 3) o.dir = e.deltaX > 0 ? 1 : -1;
+      }, { passive: false });
+      tickers.push(o);
+      return o;
+    };
+
+    if (strip) $$(".strip-row", strip).forEach(function (row) {
+      var o = makeTicker(row, row, $(".set", row), 0.5 * -(+row.getAttribute("data-dir") || -1), false, strip);
+      if (o.sign < 0) o.x = o.w * 0.5;
+    });
+    $$("[data-mq]").forEach(function (mq) {
+      var track = mq.firstElementChild;
+      makeTicker(mq, track, track.firstElementChild, 0.75 * (+mq.getAttribute("data-mq") || 1), true, null);
+      mq.classList.add("mq-js");
+    });
+
+    if (tickers.length) {
+      var lastT = performance.now();
+      (function run(now) {
+        var k = Math.min(now - lastT, 60) / 16.67; lastT = now;
+        if (Math.abs(vel) > 1) scrollDir = vel > 0 ? 1 : -1;
+        var boost = Math.min(Math.abs(vel), 90) * 0.07;
+        tickers.forEach(function (o) {
+          if (!o.on || !o.w) return;
+          if (o.g && o.g.active) { /* the pointer is moving it */ }
+          else {
+            var dir = o.follow && Math.abs(vel) > 1 ? (o.dir = scrollDir * o.sign) : o.dir;
+            var target = o.held ? 0 : dir * (o.speed + boost);
+            o.v += (target - o.v) * (1 - Math.pow(o.held ? 0.6 : 0.95, k));
+            o.x += o.v * k;
           }
-        };
-        build(); window.addEventListener("resize", build);
-        if (o.dir > 0) o.x = o.w * 0.5;
-        stripRows.push(o);
-      });
-      (function drift() {
-        if (stripIn) stripRows.forEach(function (o) {
-          if (!dragging) o.x += o.dir * -1 * (0.45 + Math.min(Math.abs(vel), 60) * 0.06);
           var m = ((o.x % o.w) + o.w) % o.w;
-          o.row.style.transform = "translate3d(" + (-m).toFixed(1) + "px,0,0)";
+          o.track.style.transform = "translate3d(" + (-m).toFixed(2) + "px,0,0)";
         });
-        vel *= 0.9;
-        requestAnimationFrame(drift);
-      })();
-      if (hasIO) new IntersectionObserver(function (es) { stripIn = es[0].isIntersecting; }, { rootMargin: "100px" }).observe(strip); else stripIn = true;
-      strip.addEventListener("pointerdown", function (e) { if (e.button) return; var row = e.target.closest(".strip-row"); dragging = { x: e.clientX, sx: e.clientX, o: stripRows.filter(function (o) { return o.row === row; })[0], moved: false, id: e.pointerId }; });
-      strip.addEventListener("pointermove", function (e) {
-        if (!dragging || e.pointerId !== dragging.id) return;
-        var dx = e.clientX - dragging.x; dragging.x = e.clientX;
-        if (!dragging.moved && Math.abs(e.clientX - dragging.sx) > 6) { dragging.moved = true; strip.classList.add("dragging"); try { strip.setPointerCapture(e.pointerId); } catch (x) {} }
-        if (dragging.moved) stripRows.forEach(function (o) { o.x -= dx * (o === dragging.o || !dragging.o ? 1 : -0.6); });
-      });
-      var endDrag = function () { if (dragging && dragging.moved) { justDragged = true; setTimeout(function () { justDragged = false; }, 60); } dragging = null; strip.classList.remove("dragging"); };
-      strip.addEventListener("pointerup", endDrag); strip.addEventListener("pointercancel", endDrag);
-      strip.addEventListener("click", function (e) { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+        vel *= Math.pow(0.9, k);
+        requestAnimationFrame(run);
+      })(lastT);
     }
   }
 

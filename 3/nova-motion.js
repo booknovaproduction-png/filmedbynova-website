@@ -5,7 +5,7 @@
    Each library has one job:
    - Lenis   → the feel of the scroll (mouse and trackpad only)
    - GSAP    → type and scroll choreography: headline lines, scrambled labels,
-               running banners that react to scroll speed, hero parallax
+               hero parallax, the footer wordmark
    - Motion  → springs for small interface moves: tab underline, FAQ, magnetic
                buttons, list rows, lightbox                                    */
 (function () {
@@ -94,34 +94,6 @@
 
     // Project titles arrive one after another
     if ($(".index")) gsap.from(".index li", { opacity: 0, y: 26, duration: 0.9, ease: "power3.out", stagger: 0.06, scrollTrigger: { trigger: ".index", start: "top 86%", once: true } });
-
-    // Running banners: drift on their own, surge and change direction with the scroll
-    var banners = $$("[data-mq]").map(function (mq) {
-      var track = mq.firstElementChild, set = track.firstElementChild;
-      var o = { el: mq, base: +mq.getAttribute("data-mq") || 1, x: 0, w: 0, on: false, set: gsap.quickSetter(track, "x", "px") };
-      var measure = function () {
-        o.w = set.getBoundingClientRect().width;
-        // keep enough copies to cover wide screens
-        while (o.w && track.children.length * o.w < window.innerWidth + o.w * 1.2) track.appendChild(set.cloneNode(true));
-      };
-      measure(); window.addEventListener("resize", measure);
-      if (d.fonts && d.fonts.ready) d.fonts.ready.then(measure);
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { o.on = es[0].isIntersecting; }, { rootMargin: "120px" }).observe(mq); else o.on = true;
-      mq.classList.add("mq-js");
-      return o;
-    });
-    if (banners.length) {
-      var surge = 0, dir = 1;
-      ST.create({ onUpdate: function (self) { var v = self.getVelocity(); if (Math.abs(v) > 20) dir = v > 0 ? 1 : -1; surge = Math.max(surge, Math.min(Math.abs(v) / 260, 9)); } });
-      gsap.ticker.add(function (t, dt) {
-        var k = Math.min(dt, 50) / 16.67; surge *= Math.pow(0.93, k);
-        banners.forEach(function (o) {
-          if (!o.on || !o.w) return;
-          o.x += o.base * dir * (0.7 + surge) * k;
-          o.set(-(((o.x % o.w) + o.w) % o.w));
-        });
-      });
-    }
   }
 
   /* ================= Motion: springs for the small moves ================= */
