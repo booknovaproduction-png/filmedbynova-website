@@ -597,7 +597,10 @@
     else scrollFns.push(function () {
       var r = tl.getBoundingClientRect(), vh = window.innerHeight, p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.22), 0, 1);
       tl.style.setProperty("--p", p.toFixed(3));
-      tlItems.forEach(function (li, i) { li.classList.toggle("on", p > i / tlItems.length + 0.04); });
+      tlItems.forEach(function (li, i) {
+        li.classList.toggle("on", p > i / tlItems.length + 0.04);
+        li.style.setProperty("--d", (1 - clamp((p - i / tlItems.length - 0.02) / 0.2, 0, 1)).toFixed(3)); // its storyboard frame is pencilled in
+      });
     });
   }
 
@@ -613,6 +616,59 @@
       k.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.05).toFixed(1));
     });
   });
+
+  /* ---- Storyboard motion: shot list ticks, the slate, rack focus, frame lines, the contact sheet ---- */
+  // Shot list: each package is ticked as it comes into view
+  var prows = $$(".prow");
+  if (prows.length) {
+    if (reduce || !hasIO) prows.forEach(function (r) { r.classList.add("tk"); });
+    else {
+      var tickIO = new IntersectionObserver(function (es) {
+        var n = 0;
+        es.forEach(function (en) { if (!en.isIntersecting) return; en.target.style.setProperty("--ti", n++); en.target.classList.add("tk"); tickIO.unobserve(en.target); });
+      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.6 });
+      prows.forEach(function (r) { tickIO.observe(r); });
+    }
+  }
+  // Slate: a clapper beside each scene number, shut when the section starts
+  var kickers = $$(".kicker").filter(function (k) { return $("b", k); });
+  if (kickers.length) {
+    var CLAP = '<svg class="clap" viewBox="0 0 22 20" aria-hidden="true" focusable="false"><path d="M2.5 8.5h17V18h-17z"/><g class="cs"><path d="M2.5 4.5h17v4h-17z"/><path d="M7.5 4.5l-2 4M12.5 4.5l-2 4M17.5 4.5l-2 4"/></g></svg>';
+    kickers.forEach(function (k) { k.insertAdjacentHTML("afterbegin", CLAP); });
+    if (reduce || !hasIO) kickers.forEach(function (k) { k.classList.add("clapped"); });
+    else {
+      var clapIO = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("clapped"); clapIO.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -14% 0px", threshold: 1 });
+      kickers.forEach(function (k) { clapIO.observe(k); });
+    }
+  }
+  // Rack focus on headings, and the frame lines that settle around the film
+  var racks = $$(".sec-head .h2"), stageEl = $(".stage"), frameEl = $("#frame");
+  if (!reduce && (racks.length || stageEl)) scrollFns.push(function () {
+    var vh = window.innerHeight;
+    racks.forEach(function (h) {
+      var r = h.getBoundingClientRect(); if (r.bottom < -60 || r.top > vh + 60) return;
+      var f = clamp((vh * 0.97 - r.top) / (vh * 0.3), 0, 1), soft = f < 1;
+      if (soft) h.style.setProperty("--rf", ((1 - f) * 6).toFixed(2));
+      if (h.novaSoft !== soft) { h.novaSoft = soft; h.classList.toggle("rf", soft); }
+    });
+    if (stageEl && frameEl) {
+      var s = stageEl.getBoundingClientRect(); if (s.bottom < -60 || s.top > vh + 60) return;
+      var fp = clamp((vh * 0.96 - s.top) / (vh * 0.5), 0, 1);
+      stageEl.style.setProperty("--fp", fp.toFixed(3)); frameEl.classList.toggle("settled", fp >= 1);
+    }
+  });
+  // Contact sheet: the photo rows come in as negatives and develop once they are well on screen
+  if (strip && !reduce && hasIO && strip.getBoundingClientRect().top > window.innerHeight * 0.9) {
+    strip.classList.add("neg");
+    var devIO = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      devIO.disconnect(); strip.classList.add("dev");
+      setTimeout(function () { strip.classList.remove("neg", "dev"); }, 1400);
+    }, { rootMargin: "0px 0px -36% 0px", threshold: 0 });
+    devIO.observe(strip);
+  }
 
   /* ---- Rail: sections as clips on an edit timeline, with a running timecode ---- */
   var rail = $("#rail"), mprog = $(".mbar-prog");

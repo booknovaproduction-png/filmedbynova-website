@@ -992,3 +992,61 @@ main > section > .wrap { position: relative; }
   .kit-r:not(.kit-cam) { --kw: clamp(170px, calc((100vw - 1296px) / 2 - 112px), 250px); --ks: 1.4; right: auto; left: calc(100% - 28px); top: 72px; }
 }
 @media print { .kit { display: none; } }
+
+/* ---- Storyboard motion: six small moves that follow the scroll ---- */
+
+/* 1. How it works: each step is a storyboard frame, pencilled in as the scroll reaches it */
+.sb { position: relative; aspect-ratio: 16 / 9; margin-bottom: 22px; border: 1px solid var(--line-2); border-radius: 6px; background: rgba(244,242,236,.018); overflow: hidden; }
+.sb svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgb(var(--accent-rgb)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--d, 0); opacity: calc((1 - var(--d, 0)) * 3); --ks: .8; }
+.sb span { position: absolute; left: 10px; top: 9px; font-size: 11px; font-weight: 550; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+@media (max-width: 860px) { .sb { grid-column: 1 / -1; aspect-ratio: 21 / 9; margin-bottom: 16px; } .sb svg { --ks: .95; } }
+
+/* 2. Pricing: every package is a line on the shot list, ticked as it comes into view.
+   A bare tick, no box, so it never reads as a checkbox you could tap. */
+.js .prow-n::after { content: ""; position: absolute; left: calc(-1 * clamp(10px, 1.4vw, 20px) - 17px); top: calc(.4em + 1px); width: 9px; height: 5px; border-left: 1.6px solid var(--gold); border-bottom: 1.6px solid var(--gold); transform: rotate(-45deg) scale(0); transform-origin: 35% 65%; transition: transform .34s cubic-bezier(.3, 1.7, .5, 1) calc(var(--ti, 0) * 70ms + 120ms); }
+.js .prow.tk .prow-n::after { transform: rotate(-45deg) scale(1); }
+@media (max-width: 760px) {
+  .js .prow-n { padding-left: 20px; }
+  .js .prow-n::after { left: 1px; }
+}
+
+/* 3. Slate: a clapper shuts beside the scene number as each section starts */
+.clap { flex: none; align-self: center; width: 17px; height: 16px; margin-right: -4px; overflow: visible; fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.clap .cs { transform-origin: 2.5px 8.5px; transform: rotate(-26deg); transition: transform .14s cubic-bezier(.6, 0, 1, .6); }
+.kicker.clapped .clap .cs { transform: none; }
+.kicker.clapped .clap { animation: clapKick .3s .13s var(--ease) both; }
+@keyframes clapKick { 0% { transform: none; } 30% { transform: translateY(1.5px); } 100% { transform: none; } }
+
+/* 4. Rack focus: headings start soft and pull sharp as they come up the screen */
+.h2.rf { filter: blur(calc(var(--rf, 0) * 1px)); will-change: filter; }
+
+/* 5. Frame lines: viewfinder corners and a safe area settle around the film */
+.guides { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .15; }
+.js .guides { opacity: calc(var(--fp, 1) * .5); transform: scale(calc(1.1 - var(--fp, 1) * .1)); }
+.guides::before { content: ""; position: absolute; inset: 6.5%; border: 1px solid rgba(244,242,236,.6); border-radius: 3px; }
+.guides::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  background: linear-gradient(rgba(244,242,236,.75), rgba(244,242,236,.75)) center / 1px 100% no-repeat, linear-gradient(rgba(244,242,236,.75), rgba(244,242,236,.75)) center / 100% 1px no-repeat; }
+.js .frame.settled .guides { opacity: .15; transition: opacity 1.2s .5s; }
+.js .stage::before { transform: scale(calc(1.06 - var(--fp, 1) * .06)); opacity: calc(.3 + var(--fp, 1) * .7); }
+
+/* 6. Contact sheet: the photo rows arrive as a strip of negatives with frame numbers, then develop.
+   The strip is inverted as a whole, so the edge print below is written in opposite colours. */
+.strip.neg .strip-row { filter: invert(1); }
+.strip.neg .set { counter-reset: fr; }
+.strip.neg .still { counter-increment: fr; }
+.strip.neg .strip-row::before, .strip.neg .strip-row::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 13px; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #5a5a5a 0 9px, transparent 9px 24px) 0 4px / 100% 5px no-repeat, #f1f1f1; }
+.strip.neg .strip-row::after { top: auto; bottom: 0; }
+.strip.neg .still::after { content: counter(fr) "A"; position: absolute; z-index: 3; left: 8px; bottom: 19px; font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; color: #3657B3; }
+.strip.neg.dev .strip-row { animation: develop 1s var(--ease) both; }
+.strip.neg.dev .strip-row + .strip-row { animation-delay: .12s; }
+.strip.neg.dev .strip-row::before, .strip.neg.dev .strip-row::after, .strip.neg.dev .still::after { animation: sheetOut .4s both; }
+@keyframes develop { 0% { filter: invert(1) brightness(1); } 42% { filter: invert(1) brightness(1.25); } 58% { filter: invert(0) brightness(1.4); } 100% { filter: invert(0) brightness(1); } }
+@keyframes sheetOut { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .prow-n::after, .clap .cs { transition: none; }
+  .js .guides { opacity: .15; transform: none; }
+  .kicker.clapped .clap { animation: none; }
+}
+@media print { .sb, .clap, .guides { display: none; } .js .prow-n::after { display: none; } }
