@@ -382,6 +382,24 @@
     lb.addEventListener("touchend", function (e) { if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) showStill(li + (dx < 0 ? 1 : -1)); }, { passive: true });
   }
 
+  /* ---- Film viewer (service pages): a poster opens the film with sound and controls ---- */
+  var vb = $("#vb"), vbv = vb && $("video", vb);
+  if (vb && vbv && vb.showModal) {
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-film]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var ar = (a.getAttribute("data-ar") || "16/9").split("/");
+      vb.style.setProperty("--arn", (ar[0] / ar[1]).toFixed(4));
+      vbv.poster = a.getAttribute("data-poster") || ""; vbv.src = a.getAttribute("href");
+      $("#vbCap").textContent = a.getAttribute("data-cap") || "";
+      vb.showModal();
+      var p = vbv.play(); if (p && p.catch) p.catch(function () {});
+      track("film_open", { label: a.getAttribute("data-label") });
+    });
+    vb.addEventListener("click", function (e) { if (e.target === vb || e.target.closest("[data-close]")) vb.close(); });
+    vb.addEventListener("close", function () { vbv.pause(); vbv.removeAttribute("src"); vbv.load(); });
+  }
+
   /* ---- Pricing: pick what you're shooting ---- */
   var seg = $(".seg"), setNeed = null;
   if (seg) {
