@@ -3,15 +3,15 @@
 // SETUP (once, in the Stripe dashboard):
 // 1. Payment Links > New > "Customers choose what to pay", currency CAD, name it "Deposit".
 // 2. After payment > "Don't show confirmation page" and send people to
-//    https://filmedbynova.ca/deposit.html?paid=1
+//    https://filmedbynova.ca/deposit/?paid=1
 // 3. Paste the link into `openLink` below.
 //
 // Until `openLink` holds a link, the deposit page shows the amounts, keeps the pay button
 // switched off and asks the client to reply to their quote email.
 //
 // Links to send with a quote:
-//   deposit.html?package=<exact package name>   shows that package and its 50% deposit
-//   deposit.html?amount=450                      any other deposit amount, in dollars
+//   /deposit/?package=<exact package name>   shows that package and its 50% deposit
+//   /deposit/?amount=450                       any other deposit amount, in dollars
 // Add &email=<client email> to prefill the receipt email and &ref=<your note> to tag the payment.
 // The exact package name is the Tier.value in data/pricing.ts.
 

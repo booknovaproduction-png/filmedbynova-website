@@ -37,7 +37,7 @@ export function bookHref(intent: BookingIntent = {}): string {
   if (intent.medium) q.set("medium", intent.medium);
   if (intent.pkg) q.set("package", intent.pkg);
   const s = q.toString();
-  return s ? `/book?${s}` : "/book";
+  return s ? `/book/?${s}` : "/book/";
 }
 
 export function BookingProvider({ children }: { children: ReactNode }) {

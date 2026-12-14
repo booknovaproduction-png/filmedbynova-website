@@ -24,7 +24,7 @@ function lowest(medium: Medium): string {
 
 const title = "Video and Photography Prices in Mississauga · Filmed by Nova";
 const description = `Every Filmed by Nova package and price on one page. Photography starts at ${lowest("photo")} and video starts at ${lowest("video")}, in Mississauga and across the GTA. We reply within a day.`;
-const url = `${site.url}/pricing.html`;
+const url = `${site.url}/pricing/`;
 
 export const metadata: Metadata = {
   title,

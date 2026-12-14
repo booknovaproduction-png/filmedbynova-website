@@ -83,13 +83,13 @@ export function serviceOffers(groups: readonly PriceGroup[]): ServiceOffer[] {
       name: `${offerKind[group.medium]} · ${tier.name}`,
       price: tier.price.replace(/[$,]/g, ""),
       description: tier.bullets.join(". ") + (tier.small.includes("month") ? ". Billed per month" : tier.small.includes("person") ? ". Priced per person" : ""),
-      url: `${SITE}/book.html?package=${encodeAll(tier.value)}`,
+      url: `${SITE}/book/?package=${encodeAll(tier.value)}`,
     })),
   );
 }
 
 export interface ServiceJsonLdInput {
-  /** The page address without ".html", such as "weddings" or "brand-content". */
+  /** The page's folder name, such as "weddings" or "brand-content". */
   slug: string;
   /** The service name, such as "Wedding videography and photography". */
   service: string;
@@ -114,7 +114,7 @@ export interface ServiceJsonLdInput {
  *   serviceJsonLd({ ... }).map((data, i) => <JsonLd key={i} data={data} />)
  */
 export function serviceJsonLd(input: ServiceJsonLdInput): [service: object, breadcrumb: object, faq: object] {
-  const url = `${SITE}/${input.slug}.html`;
+  const url = `${SITE}/${input.slug}/`;
   const prices = input.offers.map((offer) => Number(offer.price));
 
   const service = {

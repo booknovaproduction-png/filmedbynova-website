@@ -31,7 +31,7 @@ export interface ServiceWork {
 }
 
 export interface ServicePage {
-  /** The address: /weddings, published as weddings.html. */
+  /** The address: /weddings, published as /weddings/. */
   slug: ServiceSlug;
   /** The price list this page shows. */
   need: NeedId;

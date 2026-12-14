@@ -12,7 +12,7 @@ import { servicePageBySlug, servicePages } from "@/data/services";
 import { site } from "@/data/site";
 import { serviceJsonLd, serviceOffers } from "@/lib/jsonld";
 
-// One route for the five service pages. The export writes them as weddings.html, events.html and so on,
+// One route for the five service pages. The export writes them as weddings/, events/ and so on,
 // which are the addresses the old site used.
 interface Props {
   params: Promise<{ service: string }>;
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { service } = await params;
   const page = servicePageBySlug(service);
   if (!page) return {};
-  const url = `${site.url}/${page.slug}.html`;
+  const url = `${site.url}/${page.slug}/`;
   return {
     title: page.title,
     description: page.description,

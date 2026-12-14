@@ -18,7 +18,7 @@ export interface VisitorSource {
 const SOURCE_KEY = "nova_src";
 const FROM_NAME = "Filmed by Nova website";
 /** Where Web3Forms sends the browser after a plain HTML post. */
-const SENT_PAGE = `${site.url}/book.html?sent=1`;
+const SENT_PAGE = `${site.url}/book/?sent=1`;
 
 function isSource(v: unknown): v is VisitorSource {
   if (typeof v !== "object" || v === null) return false;
@@ -112,7 +112,7 @@ export async function submitForm(fields: Record<string, string>, timeoutMs = 200
 
 /**
  * Plan B for when `submitForm` fails: an ordinary HTML form post, which leaves the page.
- * Web3Forms then sends the visitor to /book.html?sent=1, which shows the confirmation.
+ * Web3Forms then sends the visitor to /book/?sent=1, which shows the confirmation.
  */
 export function submitFormClassic(fields: Record<string, string>): void {
   const form = document.createElement("form");

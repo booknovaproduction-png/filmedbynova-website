@@ -4,7 +4,7 @@ import styles from "@/components/booking/BookPage.module.css";
 import { InstagramIcon } from "@/components/ui/icons";
 import { site } from "@/data/site";
 
-const PAGE_URL = `${site.url}/book.html`;
+const PAGE_URL = `${site.url}/book/`;
 const TITLE = "Book a shoot · Filmed by Nova";
 
 export const metadata: Metadata = {

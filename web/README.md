@@ -40,7 +40,8 @@ To change a price, edit `src/data/pricing.ts`. Every page reads from it.
 
 ## House rules
 
-- Pages keep their old addresses. `src/app/(site)/weddings` is published as `weddings.html`.
+- Each page is published as a folder, so `src/app/(site)/pricing` becomes `/pricing/`. The build also writes small
+  forwarding pages for the old `.html` addresses (`book.html`, `card.html` and so on), so old links and QR codes keep working.
 - Server components by default. Add `"use client"` only where a component needs state or the browser.
 - Style with CSS Modules and the tokens in `globals.css`. No inline colours, no extra UI libraries.
 - Apple Human Interface Guidelines apply: tap targets at least 44 by 44 points, text at least 11 points,

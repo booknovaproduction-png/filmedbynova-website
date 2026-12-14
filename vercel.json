@@ -3,5 +3,5 @@
   "installCommand": "",
   "buildCommand": "bash vercel-build.sh",
   "outputDirectory": "_site",
-  "cleanUrls": true
+  "trailingSlash": true
 }

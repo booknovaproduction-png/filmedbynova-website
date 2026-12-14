@@ -4,7 +4,7 @@ import { DepositForm } from "@/components/deposit/DepositForm";
 import styles from "@/components/deposit/DepositPage.module.css";
 import { site } from "@/data/site";
 
-const PAGE_URL = `${site.url}/deposit.html`;
+const PAGE_URL = `${site.url}/deposit/`;
 const TITLE = "Pay your deposit · Filmed by Nova";
 const DESCRIPTION = "Pay the deposit that holds your date with Filmed by Nova.";
 

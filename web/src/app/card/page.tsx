@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 import styles from "./card.module.css";
 import { ShareButton } from "./ShareButton";
 
-const CARD_URL = `${site.url}/card.html`;
+const CARD_URL = `${site.url}/card/`;
 const TITLE = `${site.founder} · ${site.name}`;
 const STAR = "M56.16 39.48C53.36 57.68 53.36 57.68 35.16 60.48C53.36 63.28 53.36 63.28 56.16 81.48C58.96 63.28 58.96 63.28 77.16 60.48C58.96 57.68 58.96 57.68 56.16 39.48Z";
 
