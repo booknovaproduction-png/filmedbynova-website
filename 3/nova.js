@@ -121,7 +121,7 @@
       if (cur) cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
       requestAnimationFrame(follow);
     })();
-    $$(".magnet").forEach(function (b) {
+    if (!window.Motion) $$(".magnet").forEach(function (b) {
       b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + "px)"; });
       b.addEventListener("pointerleave", function () { b.style.transform = ""; });
     });
@@ -287,6 +287,7 @@
       panels.forEach(function (p) { p.hidden = p.getAttribute("data-need") !== id; });
       $$(".pgroup").forEach(function (g) { g.classList.toggle("hit", !!medium && g.closest(".ppanel").getAttribute("data-need") === id && g.getAttribute("data-medium") === medium); });
       if (!quiet) track("pricing_need", { label: id });
+      d.dispatchEvent(new CustomEvent("nova:need", { detail: { id: id, quiet: !!quiet } }));
       return true;
     };
     tabs.forEach(function (t, i) {
@@ -365,7 +366,7 @@
   if (rail && scenes.length) {
     var railBtns = scenes.map(function (sc) {
       var b = d.createElement("button"); b.type = "button"; b.innerHTML = "<span>" + sc.getAttribute("data-rail") + "</span><i></i>";
-      b.addEventListener("click", function () { sc.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+      b.addEventListener("click", function () { if (window.novaScrollTo) window.novaScrollTo(sc); else sc.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
       rail.appendChild(b); return b;
     });
     var tc = d.createElement("div"); tc.className = "tc"; rail.appendChild(tc);
