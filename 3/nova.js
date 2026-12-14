@@ -56,7 +56,7 @@
     function skip() {
       if (over) return; off();
       var t = ((d.timeline && d.timeline.currentTime) || performance.now()) / 1000 - .3;
-      if (t < 1.25) root.style.setProperty("--intro", Math.max(0, t).toFixed(2) + "s"); // start the hero now, not after the full splash
+      if (t < (parseFloat(getComputedStyle(root).getPropertyValue("--intro")) || 1.5)) root.style.setProperty("--intro", Math.max(0, t).toFixed(2) + "s"); // start the hero now, not after the full splash
       root.classList.add("splash-skip"); setTimeout(finish, 240);
     }
     evs.forEach(function (n) { window.addEventListener(n, skip, { capture: true, passive: true }); });

@@ -147,7 +147,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 80; pointer-event
 .brand.is-vid .mk-ring { stroke-width: 5.8; }
 .brand.is-cam .mk-cam, .brand.is-vid .mk-vid { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .8s var(--ease) .12s, opacity .1s linear .12s; }
 .brand.is-cam .mk-cam-bit { opacity: 1; transition-delay: .7s; }
-.brand.is-vid .mk-vid-bit { opacity: 1; animation: mkRec 1s steps(1, end) .8s infinite; }
+.brand.is-vid .mk-vid-bit { fill: #E5533D; opacity: 1; animation: mkRec 1s steps(1, end) .8s infinite; }
 @keyframes mkRec { 50% { opacity: .15; } }
 .brand.snap .mk { animation: mkPress .5s var(--ease); }
 .brand.snap .mk-star { animation: mkSnap .6s cubic-bezier(.3, 1.2, .5, 1); }
@@ -751,48 +751,80 @@ html:not(.js) .step + .step { margin-top: 28px; }
 }
 
 
-/* ---------- Splash: the mark is a lens ----------
-   A light out of focus. Pull focus and it becomes the star. The ring draws in.
-   The shutter fires, then the ring opens like an iris onto the page.
-   Once per visit, skipped on any tap, key or scroll, never shown with reduced motion.
-   Pure CSS timeline, so it clears itself even if the scripts never load. */
+/* ---------- Splash: one take through the viewfinder ----------
+   Lights sit out of focus. The lens racks, they become stars, and the one in the middle is the mark.
+   Standby turns to record, the shutter fires and the ring opens like an iris onto the page.
+   Every load is a new take: the lights land somewhere else, the take number counts up, and the
+   colour of the light follows the real time of day. Any tap, key or scroll skips it.
+   Never shown with reduced motion. Pure CSS timeline, so it clears itself even if scripts fail. */
 @property --sp-r { syntax: "<length>"; inherits: false; initial-value: -4px; }
 @property --sp-e { syntax: "<number>"; inherits: false; initial-value: 0; }
 .splash { display: none; }
-html.splash-on { --intro: 1.25s; }
+html.splash-on { --intro: 1.5s; }
 html.splash-on .splash {
-  --mk: 128px;
-  display: grid; place-items: center; position: fixed; inset: 0; z-index: 2000; cursor: pointer;
+  --mk: 128px; --L: 255 179 71;
+  display: block; position: fixed; inset: 0; z-index: 2000; overflow: hidden; cursor: pointer;
   background: radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb) / var(--sp-e)) calc(var(--sp-r) + 1.5px), #0A0A0A calc(var(--sp-r) + 2.5px));
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--sp-r), #000 calc(var(--sp-r) + 1px));
           mask-image: radial-gradient(circle at 50% 50%, transparent var(--sp-r), #000 calc(var(--sp-r) + 1px));
-  animation: spIris 2.05s linear both;
+  animation: spIris 2.25s linear both;
 }
 @media (max-width: 640px) { html.splash-on .splash { --mk: 92px; animation-name: spIrisSm; } .sp-mk .mk-ring { stroke-width: .7; } }
-.sp-c { position: relative; width: var(--mk); height: var(--mk); }
-.sp-mk { width: 100%; height: 100%; display: block; }
-.sp-mk .mk-ring { stroke-width: .55; animation: spRing .75s cubic-bezier(.65, 0, .2, 1) .3s both, spGone .01s linear 1.28s forwards; }
-.sp-mk .mk-star { animation: spFocus .8s cubic-bezier(.2, .7, .2, 1) both, spShut .2s cubic-bezier(.6, 0, .9, .4) 1.1s forwards; }
-.sp-mk .mk-iris { animation: spPop .4s var(--ease) .5s both, spGone .01s linear 1.2s forwards; }
-.sp-mk .mk-dot { animation: spDot .5s ease-out both, spGone .01s linear 1.28s forwards; }
-@keyframes spDot { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
-@keyframes spFocus { 0% { opacity: 0; filter: blur(9px); transform: rotate(-90deg) scale(2.3); } 35% { opacity: .75; } 100% { opacity: 1; filter: blur(0); transform: none; } }
+.sp-amb { position: absolute; left: 50%; top: 50%; width: 110vmin; height: 110vmin; margin: -55vmin 0 0 -55vmin; border-radius: 50%; background: radial-gradient(circle, rgb(var(--L) / .11), transparent 62%); animation: spAmb 1.1s ease-out both; }
+.sp-field i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgb(var(--c) / .5) 0 56%, rgb(var(--c) / .88) 61%, transparent 67%); filter: blur(2.5px);
+  animation: spBall 1.5s cubic-bezier(.5, 0, .2, 1) var(--d) both; }
+.sp-c { position: absolute; left: 50%; top: 50%; width: var(--mk); height: var(--mk); margin: calc(var(--mk) / -2) 0 0 calc(var(--mk) / -2); }
+.sp-bokeh { position: absolute; inset: -58%; border-radius: 50%; background: radial-gradient(circle, rgb(var(--L) / .5) 0 56%, rgb(var(--L) / .9) 61%, transparent 67%); filter: blur(3px); animation: spBokeh 1.1s cubic-bezier(.5, 0, .2, 1) .05s both; }
+.sp-rip { position: absolute; inset: 1.06%; border-radius: 50%; border: 1px solid rgb(var(--accent-rgb)); opacity: 0; animation: spRip .6s ease-out 1.15s; }
+.sp-mk { position: relative; width: 100%; height: 100%; display: block; animation: spLock .42s var(--ease) 1.15s; }
+.sp-mk .mk-ring { stroke-width: .55; animation: spRing .6s cubic-bezier(.65, 0, .2, 1) .55s both, spGone .01s linear 1.62s forwards; }
+.sp-mk .mk-star { animation: spFocus .5s cubic-bezier(.2, .7, .2, 1) .7s both, spShut .16s cubic-bezier(.6, 0, .9, .4) 1.46s forwards; }
+.sp-mk .mk-iris { animation: spPop .3s var(--ease) 1.02s both, spGone .01s linear 1.5s forwards; }
+.sp-mk .mk-dot { animation: spDot .3s ease-out .78s both, spGone .01s linear 1.62s forwards; }
+.sp-vf { position: absolute; inset: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); animation: spVf .6s var(--ease) both, spFade .3s linear 1.62s forwards; }
+@media (min-width: 900px) { .sp-vf { inset: 34px 40px; } }
+.sp-vf > i { position: absolute; width: 22px; height: 22px; border: 0 solid rgb(244 242 236 / .5); }
+.sp-vf > i:nth-child(1) { left: 0; top: 0; border-width: 1px 0 0 1px; }
+.sp-vf > i:nth-child(2) { right: 0; top: 0; border-width: 1px 1px 0 0; }
+.sp-vf > i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1px 1px; }
+.sp-vf > i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+.sp-t { position: absolute; display: flex; flex-direction: column; gap: 6px; font-size: 11px; line-height: 1; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-t.c-tl { left: 16px; top: 16px; flex-direction: row; align-items: center; gap: 8px; }
+.sp-t.c-tr { right: 16px; top: 16px; }
+.sp-t.c-bl { left: 16px; bottom: 16px; }
+.sp-t.c-br { right: 16px; bottom: 16px; align-items: flex-end; }
+#spLight { color: rgb(var(--L)); }
+.sp-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--muted); animation: spRecDot .01s linear 1.15s forwards; }
+.sp-st { display: grid; } .sp-st em { grid-area: 1 / 1; font-style: normal; }
+.sp-stby { animation: spGone .01s linear 1.15s forwards; }
+.sp-rec { color: var(--text); opacity: 0; animation: spShow .01s linear 1.15s forwards; }
+@keyframes spAmb { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spBall { 0% { opacity: 0; transform: scale(.5); } 24% { opacity: var(--o); transform: scale(1.12); } 46% { opacity: var(--o); transform: scale(.9); filter: blur(2.5px); } 76%, 100% { opacity: .85; transform: scale(var(--p)); filter: blur(0); } }
+@keyframes spBokeh { 0% { opacity: 0; transform: scale(.45); } 26% { opacity: .9; transform: scale(1.1); } 50% { opacity: .9; transform: scale(.86); } 62% { opacity: .9; transform: scale(.94); } 100% { opacity: 0; transform: scale(.1); } }
+@keyframes spFocus { 0% { opacity: 0; filter: blur(10px); transform: rotate(-70deg) scale(2.1); } 40% { opacity: .8; } 100% { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes spShut { to { transform: rotate(45deg) scale(0); } }
 @keyframes spRing { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes spPop { from { transform: scale(0); } to { transform: none; } }
+@keyframes spDot { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes spLock { 30% { transform: scale(1.08); } }
+@keyframes spRip { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+@keyframes spVf { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+@keyframes spRecDot { to { background: #E5533D; box-shadow: 0 0 10px rgb(229 83 61 / .7); } }
+@keyframes spShow { to { opacity: 1; } }
 @keyframes spFade { to { opacity: 0; } }
 @keyframes spGone { to { opacity: 0; } }
 @keyframes spIris {
-  0%, 62% { --sp-r: -4px; --sp-e: 0; opacity: 1; visibility: visible; animation-timing-function: steps(1, end); }
-  62.5% { --sp-r: 62.6px; --sp-e: 1; opacity: 1; animation-timing-function: cubic-bezier(.7, 0, .25, 1); }
-  92% { --sp-e: 0; }
+  0%, 71.5% { --sp-r: -4px; --sp-e: 0; opacity: 1; visibility: visible; animation-timing-function: steps(1, end); }
+  72% { --sp-r: 62.6px; --sp-e: 1; opacity: 1; animation-timing-function: cubic-bezier(.7, 0, .25, 1); }
+  94% { --sp-e: 0; }
   99% { opacity: 1; }
   100% { --sp-r: 150vmax; --sp-e: 0; opacity: 0; visibility: hidden; }
 }
 @keyframes spIrisSm {
-  0%, 62% { --sp-r: -4px; --sp-e: 0; opacity: 1; visibility: visible; animation-timing-function: steps(1, end); }
-  62.5% { --sp-r: 45px; --sp-e: 1; opacity: 1; animation-timing-function: cubic-bezier(.7, 0, .25, 1); }
-  92% { --sp-e: 0; }
+  0%, 71.5% { --sp-r: -4px; --sp-e: 0; opacity: 1; visibility: visible; animation-timing-function: steps(1, end); }
+  72% { --sp-r: 45px; --sp-e: 1; opacity: 1; animation-timing-function: cubic-bezier(.7, 0, .25, 1); }
+  94% { --sp-e: 0; }
   99% { opacity: 1; }
   100% { --sp-r: 150vmax; --sp-e: 0; opacity: 0; visibility: hidden; }
 }
