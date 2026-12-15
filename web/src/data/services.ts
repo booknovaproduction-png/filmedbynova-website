@@ -179,6 +179,7 @@ export const servicePages: ServicePage[] = [
       { q: "How much does social media video cost?", a: "Starter is $350 for 3 short clips from a 2-hour shoot. Growth is $650 for 6 clips across 2 locations, with caption and audio suggestions." },
       { q: "Do you offer monthly content?", a: "Yes. Content Creator is $1,000 a month for 8 clips and 2 shoots. Brand Partner is $1,800 a month for 16 clips, 4 shoots and a monthly strategy call." },
       { q: "Do you shoot brand and product photos?", a: "Yes. Essentials is $500 for up to 2 hours and 12 edited images. Signature is $850 for up to 4 hours and 20 images, with a shot list planned with you." },
+      { q: "Do you make longer brand films?", a: "Yes. Brand Story is $1,400 for a 60 to 90 second brand film plus 3 short cut-downs for socials, from a half-day shoot at up to 2 locations with an interview or voiceover. It arrives within 2 weeks." },
       { q: "Can we get video and photos in one booking?", a: "Yes. The Brand Bundle is $1,300. It pairs a Signature photo session with 6 short clips and saves $200." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
       { q: "How do we get started?", a: "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date." },
