@@ -37,7 +37,7 @@ export const catalog: Need[] = [
       {
         "medium": "video",
         "kind": "Video",
-        "desc": "Reels, TikToks and Shorts",
+        "desc": "Reels, TikToks, Shorts and brand films",
         "tiers": [
           {
             "value": "Video · Social Media Content – Starter",
@@ -46,7 +46,8 @@ export const catalog: Need[] = [
             "small": "",
             "bullets": [
               "3 short-form clips for Reels/TikTok (under 60 sec)",
-              "1 location · 2-hour shoot"
+              "1 location · 2-hour shoot",
+              "Delivered within 5 business days"
             ],
             "pop": false,
             "save": ""
@@ -59,9 +60,22 @@ export const catalog: Need[] = [
             "bullets": [
               "6 short-form clips for Reels/TikTok",
               "2 locations · up to 4 hours",
-              "Caption + audio suggestions"
+              "Caption + audio suggestions · within 5 business days"
             ],
             "pop": true,
+            "save": ""
+          },
+          {
+            "value": "Video · Brand Film – Brand Story",
+            "name": "Brand Story",
+            "price": "$1,400",
+            "small": "",
+            "bullets": [
+              "60–90 sec brand film + 3 short cut-downs",
+              "Half-day shoot · up to 2 locations",
+              "Interview or voiceover · delivered in 2 weeks"
+            ],
+            "pop": false,
             "save": ""
           }
         ]
@@ -78,7 +92,7 @@ export const catalog: Need[] = [
             "small": "",
             "bullets": [
               "Up to 2 hours · 1 location",
-              "12 edited images",
+              "12 edited images · delivered within 1 week",
               "Products, space or team"
             ],
             "pop": false,
@@ -91,7 +105,7 @@ export const catalog: Need[] = [
             "small": "",
             "bullets": [
               "Up to 4 hours · people, space + products",
-              "20 edited images",
+              "20 edited images · delivered within 1 week",
               "Shot list planned with you"
             ],
             "pop": true,
@@ -246,98 +260,6 @@ export const catalog: Need[] = [
     ]
   },
   {
-    "id": "weddings",
-    "label": "Weddings & couples",
-    "plan": "A wedding",
-    "groups": [
-      {
-        "medium": "video",
-        "kind": "Video",
-        "desc": "Your day, filmed as a story",
-        "tiers": [
-          {
-            "value": "Video · Weddings – Standard",
-            "name": "Standard",
-            "price": "$1,400",
-            "small": "",
-            "bullets": [
-              "Up to 8 hours of coverage",
-              "4–6 min highlight film",
-              "Ceremony edit + digital delivery"
-            ],
-            "pop": false,
-            "save": ""
-          },
-          {
-            "value": "Video · Weddings – Premium",
-            "name": "Premium",
-            "price": "$2,200",
-            "small": "",
-            "bullets": [
-              "Full day coverage",
-              "Wedding film + ceremony + speeches",
-              "2-week priority delivery"
-            ],
-            "pop": true,
-            "save": ""
-          }
-        ]
-      },
-      {
-        "medium": "photo",
-        "kind": "Photo",
-        "desc": "Engagements, elopements, weddings",
-        "tiers": [
-          {
-            "value": "Photo · Weddings & Couples – Engagement",
-            "name": "Engagement",
-            "price": "$375",
-            "small": "",
-            "bullets": [
-              "2-hour session · 2 locations",
-              "40 edited images",
-              "Online gallery within 2 weeks"
-            ],
-            "pop": false,
-            "save": ""
-          },
-          {
-            "value": "Photo · Weddings & Couples – Wedding Day",
-            "name": "Wedding Day",
-            "price": "$1,600",
-            "small": "",
-            "bullets": [
-              "Up to 6 hours of coverage",
-              "300+ edited images",
-              "Online gallery within 4 weeks"
-            ],
-            "pop": true,
-            "save": ""
-          }
-        ]
-      },
-      {
-        "medium": "both",
-        "kind": "Video + photo bundle",
-        "desc": "A wedding film and Wedding Day photos, $400 less than apart",
-        "tiers": [
-          {
-            "value": "Film + Stills Bundles – Wedding Bundle",
-            "name": "Wedding Bundle",
-            "price": "$2,600",
-            "small": "",
-            "bullets": [
-              "Standard wedding film + Wedding Day photos",
-              "Highlight film + 300+ images"
-            ],
-            "pop": false,
-            "save": "$400"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "realestate",
     "label": "Real estate",
     "plan": "A property listing",
@@ -423,6 +345,98 @@ export const catalog: Need[] = [
             ],
             "pop": false,
             "save": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "weddings",
+    "label": "Weddings & couples",
+    "plan": "A wedding",
+    "groups": [
+      {
+        "medium": "video",
+        "kind": "Video",
+        "desc": "Your day, filmed as a story",
+        "tiers": [
+          {
+            "value": "Video · Weddings – Standard",
+            "name": "Standard",
+            "price": "$1,400",
+            "small": "",
+            "bullets": [
+              "Up to 8 hours of coverage",
+              "4–6 min highlight film",
+              "Ceremony edit · delivered within 8 weeks"
+            ],
+            "pop": false,
+            "save": ""
+          },
+          {
+            "value": "Video · Weddings – Premium",
+            "name": "Premium",
+            "price": "$2,200",
+            "small": "",
+            "bullets": [
+              "Full day coverage",
+              "Wedding film + ceremony + speeches",
+              "2-week priority delivery"
+            ],
+            "pop": true,
+            "save": ""
+          }
+        ]
+      },
+      {
+        "medium": "photo",
+        "kind": "Photo",
+        "desc": "Engagements, elopements, weddings",
+        "tiers": [
+          {
+            "value": "Photo · Weddings & Couples – Engagement",
+            "name": "Engagement",
+            "price": "$375",
+            "small": "",
+            "bullets": [
+              "2-hour session · 2 locations",
+              "40 edited images",
+              "Online gallery within 2 weeks"
+            ],
+            "pop": false,
+            "save": ""
+          },
+          {
+            "value": "Photo · Weddings & Couples – Wedding Day",
+            "name": "Wedding Day",
+            "price": "$1,600",
+            "small": "",
+            "bullets": [
+              "Up to 6 hours of coverage",
+              "300+ edited images",
+              "Online gallery within 4 weeks"
+            ],
+            "pop": true,
+            "save": ""
+          }
+        ]
+      },
+      {
+        "medium": "both",
+        "kind": "Video + photo bundle",
+        "desc": "A wedding film and Wedding Day photos, $400 less than apart",
+        "tiers": [
+          {
+            "value": "Film + Stills Bundles – Wedding Bundle",
+            "name": "Wedding Bundle",
+            "price": "$2,600",
+            "small": "",
+            "bullets": [
+              "Standard wedding film + Wedding Day photos",
+              "Highlight film + 300+ images"
+            ],
+            "pop": false,
+            "save": "$400"
           }
         ]
       }
@@ -525,7 +539,7 @@ export const addOns: AddOnGroup[] = [
   ] },
 ];
 
-export const priceNote = "Prices are in Canadian dollars. These are our introductory rates for 2026 and they may change. Travel outside the GTA is quoted separately.";
+export const priceNote = "Every package includes one round of revisions, requested within 14 days of delivery. Prices are in Canadian dollars. These are our introductory rates for 2026 and they may change. Travel outside the GTA is quoted separately.";
 
 export function needById(id: NeedId): Need {
   const n = catalog.find((c) => c.id === id);
