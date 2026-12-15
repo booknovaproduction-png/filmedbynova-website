@@ -21,7 +21,7 @@ export function Process() {
         <Reveal className="section-head">
           <Kicker>How it works</Kicker>
           <Words as="h2" className="h2">
-            From hello <em>to the final cut.</em>
+            How a shoot <em>comes together.</em>
           </Words>
         </Reveal>
 
@@ -40,7 +40,7 @@ export function Process() {
           ))}
         </ol>
         <Reveal>
-          <StepFold steps={steps} className={styles.fold} />
+          <StepFold steps={steps} className={styles.fold} open />
         </Reveal>
       </div>
     </section>

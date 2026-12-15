@@ -11,10 +11,12 @@ export function Header() {
       <div className={`wrap ${styles.bar}`}>
         <Logo />
         <nav className={styles.nav} aria-label="Main">
-          <Link className={styles.wide} href="/#work">
+          <Link href="/#work">
             Work
           </Link>
-          <Link href="/pricing">Pricing</Link>
+          <Link className={styles.roomy} href="/pricing">
+            Pricing
+          </Link>
           <a className={`${styles.wide} ${styles.icon}`} href={site.instagram} aria-label="Filmed by Nova on Instagram" target="_blank" rel="noopener">
             <InstagramIcon />
           </a>

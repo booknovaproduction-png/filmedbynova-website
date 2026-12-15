@@ -24,6 +24,7 @@ import {
   isCustom,
   loadFlow,
   needOf,
+  needPrice,
   progress,
   reduce,
   requestSummary,
@@ -221,7 +222,7 @@ export function BookingFlow({ variant, intent, run = 0, fromUrl = false, onClose
               key={n.id}
               name={n.plan}
               desc={NEED_DESC[n.id]}
-              price={fromLabel(n.groups.flatMap((g) => g.tiers))}
+              {...needPrice(n)}
               on={choice.need === n.id}
               onPick={() => dispatch({ type: "need", value: n.id })}
             />

@@ -22,12 +22,15 @@ export function Contact() {
           <Reveal>
             <Kicker>Get in touch</Kicker>
             <Words as="h2" className="h2">
-              Let’s make <em>something good.</em>
+              Have a shoot <em>in mind?</em>
             </Words>
-            <p className="lede">Tell us what you’re making. One shoot, one event or something new every month.</p>
+            <p className="lede">Tell us what you’re planning. One event, a launch or content every month.</p>
             <p className={styles.open}>
-              <BookLink className="btn btn-primary" intent={{ mode: "ask" }} data-track="contact_ask">
-                Send an enquiry <Arrow />
+              <BookLink className="btn btn-primary" data-track="contact_book">
+                Book a shoot <Arrow />
+              </BookLink>
+              <BookLink className="tlink quiet" intent={{ mode: "ask" }} data-track="contact_ask">
+                Or ask a question
               </BookLink>
             </p>
             <p className={styles.reach}>
@@ -36,7 +39,9 @@ export function Contact() {
               </a>
             </p>
           </Reveal>
-          <SocialCue />
+          <div className={styles.cue}>
+            <SocialCue />
+          </div>
         </div>
         <Reveal className={styles.form} delay={120}>
           <QuickEnquiry />

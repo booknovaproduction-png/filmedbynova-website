@@ -9,13 +9,17 @@
 @media (max-width: 560px) {
   .wide { display: none !important; }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .bar { gap: 8px; }
   .nav { gap: 0; }
   .nav > a:not(:global(.btn)) { padding: 0 4px; }
   .nav > a:global(.btn) { margin-left: 2px; padding: 0 15px; }
 }
-/* The smallest phones keep the logo and the booking button. Pricing is one tap away in the hero. */
+/* Most phones are too narrow for three links and the button. Pricing goes, since the page links it and the footer has it. */
+@media (max-width: 404px) {
+  .roomy { display: none !important; }
+}
+/* The smallest phones keep the logo and the booking button. Work and Pricing are in the footer. */
 @media (max-width: 350px) {
   .nav > a:not(:global(.btn)) { display: none; }
 }

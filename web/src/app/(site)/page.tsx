@@ -13,15 +13,15 @@ export const metadata = {
   alternates: { canonical: "https://filmedbynova.ca/" },
 };
 
-// The homepage, in the order a new visitor needs it: what we do, a price, proof, how, who, questions, contact.
+// The homepage, in the order a new visitor needs it: what we do, proof, a price, how, who, questions, contact.
 export default function HomePage() {
   return (
     <>
       <JsonLd data={businessJsonLd} />
       <JsonLd data={faqJsonLd(faq)} />
       <Hero />
-      <Brief />
       <Work />
+      <Brief />
       <Process />
       <About />
       <Faq />

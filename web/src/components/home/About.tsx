@@ -8,7 +8,7 @@ import { Words } from "@/components/ui/Words";
 export function About() {
   const more = (
     <>
-      Films with a real grade. Stills that hold up in print. Short clips made for the way people scroll. Founded by <b>{site.founder}</b>. We work with brands, events and people across the GTA, one shoot at a time or month to month.
+      Films with a real grade. Stills that hold up in print. Short clips made for the way people scroll. We work with brands, events and people across the GTA, one shoot at a time or month to month.
     </>
   );
 
@@ -21,7 +21,7 @@ export function About() {
           <Kicker>About</Kicker>
           <h2 className="sr">About Filmed by Nova</h2>
           <Words as="p" className={styles.statement}>
-            We’re a small studio in Mississauga. We look for the light first. Then we plan, shoot, cut and colour it by hand, until it looks the way it felt.
+            We’re a small studio in Mississauga, led by {site.founder}. We plan the shots, film them, then cut and colour the final edit ourselves.
           </Words>
           <p className={styles.more}>{more}</p>
           <details className={styles.fold}>

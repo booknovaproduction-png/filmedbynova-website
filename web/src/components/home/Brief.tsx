@@ -10,7 +10,7 @@ import { fromPrice, needById, type Medium, type NeedId } from "@/data/pricing";
 import { track } from "@/lib/track";
 import styles from "./Brief.module.css";
 
-type Want = Extract<Medium, "video" | "photo" | "both">;
+type Want = Medium;
 
 const needs: { id: NeedId; text: string }[] = [
   { id: "brands", text: "a brand shoot" },
@@ -23,6 +23,7 @@ const wants: { id: Want; text: string }[] = [
   { id: "video", text: "video" },
   { id: "photo", text: "photos" },
   { id: "both", text: "both" },
+  { id: "monthly", text: "monthly content" },
 ];
 
 function has(need: NeedId, want: Want): boolean {
@@ -33,14 +34,26 @@ function dollars(price: string): number {
   return Number(price.replace(/[^0-9.]/g, ""));
 }
 
-/** The starting price for a kind of shoot. Where there is no bundle, "both" is the video and photo prices added up. */
-function startingAt(need: NeedId, want: Want): string {
-  if (has(need, want)) return fromPrice(need, want);
-  const sum = dollars(fromPrice(need, "video")) + dollars(fromPrice(need, "photo"));
-  return `$${sum.toLocaleString("en-CA")}`;
+/**
+ * The starting price for a kind of shoot. Where there is no bundle, "both" is the video and photo prices added up.
+ * A wedding starts at the wedding day. The engagement session is named on its own, so it never reads as the price of a wedding.
+ */
+function startingAt(need: NeedId, want: Want): { price: string; unit?: string; note?: string } {
+  if (!has(need, want)) {
+    const sum = dollars(fromPrice(need, "video")) + dollars(fromPrice(need, "photo"));
+    return { price: `$${sum.toLocaleString("en-CA")}` };
+  }
+  const tiers = needById(need).groups.find((g) => g.medium === want)?.tiers ?? [];
+  const engaged = tiers.find((t) => t.name === "Engagement");
+  const rest = tiers.filter((t) => t !== engaged);
+  if (engaged && rest.length) {
+    const day = rest.reduce((low, t) => (dollars(t.price) < dollars(low.price) ? t : low));
+    return { price: day.price, note: `Engagement sessions ${engaged.price}` };
+  }
+  return { price: fromPrice(need, want), unit: tiers[0]?.small || undefined };
 }
 
-/** Which answers make sense for a kind of shoot. Portraits are photos only. */
+/** Which answers make sense for a kind of shoot. Portraits are photos only, and only some kinds have monthly plans. */
 function offered(need: NeedId, want: Want): boolean {
   return has(need, want) || (want === "both" && has(need, "video") && has(need, "photo"));
 }
@@ -77,6 +90,7 @@ export function Brief() {
   const [need, setNeed] = useState<NeedId>("brands");
   const [want, setWant] = useState<Want>("video");
 
+  const start = startingAt(need, want);
   const pickNeed = (next: NeedId) => {
     const keep = offered(next, want) ? want : "photo";
     setNeed(next);
@@ -112,14 +126,17 @@ export function Brief() {
           </p>
           <div className={styles.go}>
             <p className={styles.from} aria-live="polite">
-              From <b>{startingAt(need, want)}</b>
+              From <b>{start.price}</b>
+              {start.unit ? <span className={styles.unit}> {start.unit}</span> : null}
+              {start.note ? <span className={styles.note}>{start.note}</span> : null}
             </p>
-            <Link className="btn btn-primary" href={`/pricing/#${need}`} data-track="brief_go" data-label={`${need} / ${want}`}>
-              Show me the packages <Arrow />
-            </Link>
-            <BookLink className="tlink quiet" intent={{ need, medium: has(need, want) ? want : undefined }} data-track="brief_book">
-              or book it now
+            {/* The sentence already answers the first two booking steps, so the button opens the packages for that answer. */}
+            <BookLink className="btn btn-primary" intent={{ need, medium: has(need, want) ? want : undefined }} data-track="brief_go" data-label={`${need} / ${want}`}>
+              See the packages <Arrow />
             </BookLink>
+            <Link className="tlink quiet" href={`/pricing/#${need}`} data-track="brief_prices">
+              Compare every price
+            </Link>
           </div>
         </Reveal>
       </div>

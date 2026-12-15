@@ -57,7 +57,7 @@ export interface FlowState {
 export const NEED_DESC: Record<NeedId, string> = {
   brands: "Reels, product and brand photos",
   events: "Launches, parties, conferences",
-  weddings: "Films, photos, engagements",
+  weddings: "Wedding films and photos",
   realestate: "Listing photos and walkthroughs",
   portraits: "Professionals, creators, teams",
 };
@@ -135,6 +135,24 @@ export function fromLabel(tiers: readonly Tier[]): string {
   const own = tiers.filter((t) => !/person/.test(t.small));
   const low = Math.min(...(own.length ? own : tiers).map((t) => amount(t.price)));
   return `from ${money(low)}`;
+}
+
+/**
+ * The price on the first step. One starting number can mislead where the kinds differ a lot,
+ * so events name the video price too, and weddings keep the engagement session apart from the day.
+ */
+export function needPrice(need: Need): { price: string; small?: string } {
+  const all = need.groups.flatMap((g) => g.tiers);
+  if (need.id === "weddings") {
+    const engaged = all.filter((t) => t.name === "Engagement");
+    const day = all.filter((t) => t.name !== "Engagement");
+    return { price: fromLabel(day), small: engaged[0] ? `engagements ${engaged[0].price}` : undefined };
+  }
+  if (need.id === "events") {
+    const video = groupOf(need, "video");
+    return { price: fromLabel(all), small: video ? `video ${fromLabel(video.tiers)}` : undefined };
+  }
+  return { price: fromLabel(all) };
 }
 
 /** "$1,000 / month" */

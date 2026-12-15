@@ -45,7 +45,7 @@ export const catalog: Need[] = [
             "price": "$350",
             "small": "",
             "bullets": [
-              "3 short-form clips (under 60 sec)",
+              "3 short-form clips for Reels/TikTok (under 60 sec)",
               "1 location · 2-hour shoot"
             ],
             "pop": false,
@@ -102,7 +102,7 @@ export const catalog: Need[] = [
       {
         "medium": "both",
         "kind": "Video + photo bundle",
-        "desc": "One booking, a better rate",
+        "desc": "Growth video and Signature photos, $200 less than apart",
         "tiers": [
           {
             "value": "Film + Stills Bundles – Brand Bundle",
@@ -121,7 +121,7 @@ export const catalog: Need[] = [
       {
         "medium": "monthly",
         "kind": "Monthly retainers",
-        "desc": "New content every month, billed monthly",
+        "desc": "8 clips from 2 shoots a month, billed monthly",
         "tiers": [
           {
             "value": "Monthly Retainers – Content Creator",
@@ -227,7 +227,7 @@ export const catalog: Need[] = [
       {
         "medium": "both",
         "kind": "Video + photo bundle",
-        "desc": "One booking, a better rate",
+        "desc": "Half a day of each, $200 less than apart",
         "tiers": [
           {
             "value": "Film + Stills Bundles – Event Bundle",
@@ -262,7 +262,7 @@ export const catalog: Need[] = [
             "small": "",
             "bullets": [
               "Up to 8 hours of coverage",
-              "4–6 min cinematic highlight film",
+              "4–6 min highlight film",
               "Ceremony edit + digital delivery"
             ],
             "pop": false,
@@ -319,7 +319,7 @@ export const catalog: Need[] = [
       {
         "medium": "both",
         "kind": "Video + photo bundle",
-        "desc": "One booking, a better rate",
+        "desc": "A wedding film and Wedding Day photos, $400 less than apart",
         "tiers": [
           {
             "value": "Film + Stills Bundles – Wedding Bundle",
@@ -543,6 +543,8 @@ export function fromPrice(id: NeedId, medium?: Medium): string {
     .filter((g) => (medium ? g.medium === medium : g.medium !== "monthly"))
     .flatMap((g) => g.tiers)
     .filter((t) => !t.small);
-  const all = tiers.length ? tiers : needById(id).groups.flatMap((g) => g.tiers);
+  // Monthly prices all carry "/ month", so a medium with none left keeps its own tiers.
+  const own = needById(id).groups.filter((g) => !medium || g.medium === medium).flatMap((g) => g.tiers);
+  const all = tiers.length ? tiers : own;
   return all.reduce((low, t) => (amount(t.price) < amount(low.price) ? t : low)).price;
 }

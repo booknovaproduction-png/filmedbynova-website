@@ -255,7 +255,7 @@ export function BookForm({ formId, fields, onField, summary, notesRequired, addO
         </Field>
       </div>
       <div className={styles.row}>
-        <Field label="Date" aside="(if you have one)">
+        <Field label="Date" aside="(leave blank if flexible)">
           <input
             type="date"
             name="Date"
@@ -297,7 +297,7 @@ export function BookForm({ formId, fields, onField, summary, notesRequired, addO
       </Field>
 
       {addOns.length ? (
-        <details className={styles.addons}>
+        <details className={styles.addons} open>
           <summary>
             <span>
               Add-ons <small>{picked.length ? `${picked.length} added` : "(optional)"}</small>
@@ -631,7 +631,7 @@ export function EnquiryForm({ onSent, aside }: EnquiryFormProps) {
       </Field>
       <div className={styles.actions}>
         <button className="btn btn-primary" type="submit" disabled={phase !== "idle"}>
-          {sendLabel(phase, "Send enquiry")}
+          {sendLabel(phase, "Send message")}
         </button>
         {aside}
       </div>

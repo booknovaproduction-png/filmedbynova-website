@@ -8,7 +8,7 @@ export interface Question {
  * Price and booking come later because the page answers both before the visitor reaches this list.
  */
 export const faq: Question[] = [
-  { q: "How fast do I get my photos or video?", a: "Every package lists its own delivery time. Real estate photos arrive in 48 hours. Event highlight reels arrive within 2 weeks and wedding galleries within 4. In a hurry? Add 48-hour rush delivery to any package." },
+  { q: "How fast do I get my photos or video?", a: "Real estate photos arrive in 48 hours. Event highlight reels arrive within 2 weeks and wedding galleries within 4. For anything else, ask and we’ll give you a date before you book. In a hurry? Add 48-hour rush delivery." },
   { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
   { q: "Can you do photo and video at the same shoot?", a: "Yes. A bundle covers both in one booking and saves you $200 to $400 over booking them apart." },
   { q: "Do you offer monthly content?", a: "Yes. Retainers start at $900 a month and are billed monthly. You get regular shoots and a set number of videos each month." },

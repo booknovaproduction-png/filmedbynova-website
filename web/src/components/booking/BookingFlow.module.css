@@ -35,6 +35,8 @@
 
 /* ---------- The question ---------- */
 .q { margin-bottom: 24px; font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: var(--track); line-height: 1.06; text-wrap: balance; outline: none; }
+/* The heading takes focus so a screen reader reads it. It is not a control, so it never shows a ring. */
+.q:focus, .q:focus-visible, .done:focus, .done:focus-visible { outline: none; }
 .q em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -.01em; font-size: 1.1em; }
 
 .fwd { animation: stepIn .28s var(--ease) both; }

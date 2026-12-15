@@ -260,7 +260,7 @@ export const serviceSteps: { title: string; text: string }[] = [
   { title: "Tell us the plan", text: "Pick a package or ask for a quote. It takes about two minutes." },
   { title: "We reply within a day", text: "You’ll hear back with our availability, a few questions and a quote." },
   { title: "Lock in your date", text: "A simple agreement and a 50% deposit hold it for you." },
-  { title: "We shoot, cut and grade", text: "Then the files are yours. Every package lists its delivery time." },
+  { title: "We shoot, cut and grade", text: "Then the files are yours. Need them fast? Add 48-hour rush delivery." },
 ];
 
 /** The line under every service page's price list. */

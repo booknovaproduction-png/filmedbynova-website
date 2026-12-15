@@ -15,7 +15,7 @@ export function Faq() {
           <Reveal>
             <Kicker>FAQ</Kicker>
             <Words as="h2" className="h2">
-              Fair questions, <em>plain answers.</em>
+              Common <em>questions.</em>
             </Words>
             <p className="lede">
               Wondering about something else?{" "}

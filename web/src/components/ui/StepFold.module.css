@@ -8,6 +8,12 @@
 .item[open] summary svg { transform: rotate(180deg); }
 
 .body { padding: 0 0 22px 44px; }
+
+/* All steps in the open: a number, a title and one line under it. */
+.row { display: flex; gap: 12px; padding: 18px 0; }
+.row .n { padding-top: 1px; }
+.row .t { display: block; font-size: 17px; font-weight: 550; letter-spacing: -.012em; line-height: 1.3; }
+.row p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
 .body p { font-size: 15.5px; line-height: 1.5; color: var(--muted); }
 .withArt { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; padding-left: 0; }
 .board { aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: var(--r-s); background: rgba(244, 242, 236, .018); overflow: hidden; }

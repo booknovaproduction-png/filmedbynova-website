@@ -29,7 +29,7 @@ export function ServiceSteps() {
             </li>
           ))}
         </ol>
-        <StepFold steps={serviceSteps} className={styles.fold} />
+        <StepFold steps={serviceSteps} className={styles.fold} open />
       </div>
     </section>
   );

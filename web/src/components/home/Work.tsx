@@ -31,7 +31,7 @@ export function Work() {
         <Reveal className="section-head">
           <Kicker>Recent work</Kicker>
           <Words as="h2" className="h2">
-            Look first. <em>Then decide.</em>
+            Watch a few <em>first.</em>
           </Words>
         </Reveal>
 

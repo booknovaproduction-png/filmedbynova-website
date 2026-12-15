@@ -11,10 +11,27 @@ export interface Step {
 }
 
 /**
- * The steps on a phone: one line each, with the detail a tap away. Only one is open at a time.
- * Native details, so it works with JavaScript off.
+ * The steps on a phone. Folded, each is one line with the detail a tap away and one open at a time,
+ * using native details so it works with JavaScript off. With `open`, every step is a short numbered line.
  */
-export function StepFold({ steps, className }: { steps: Step[]; className?: string }) {
+export function StepFold({ steps, className, open = false }: { steps: Step[]; className?: string; open?: boolean }) {
+  if (open) {
+    return (
+      <ol className={[styles.fold, styles.list, className].filter(Boolean).join(" ")}>
+        {steps.map((step, i) => (
+          <li key={step.title} className={styles.row}>
+            <span className={styles.n} aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3 className={styles.t}>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    );
+  }
   return (
     <ol className={[styles.fold, className].filter(Boolean).join(" ")}>
       {steps.map((step, i) => (

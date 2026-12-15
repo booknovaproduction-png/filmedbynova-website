@@ -10,7 +10,9 @@
 @media (max-width: 900px) {
   .grid { grid-template-columns: 1fr; }
   .form { display: none; }
-  .open { display: block; }
+  .open { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  /* One column puts this right above the footer, which has its own Instagram link. */
+  .cue { display: none; }
 }
 @media (max-width: 560px) {
   .open :global(.btn) { width: 100%; }

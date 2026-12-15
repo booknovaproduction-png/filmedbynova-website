@@ -28,8 +28,4 @@
   .stage { height: auto; padding: 10px; }
   .stage[data-shape="tall"] { height: min(64svh, 520px); }
   .about { min-height: 0; padding-bottom: 20px; }
-  /* One film at a time. The rest of the list opens with "Show all films". */
-  :global(.js) .list:not(.open) { border-top: 0; }
-  :global(.js) .list:not(.open) > li { display: none; }
-  :global(.js) .list:not(.open) + .more { margin-top: 0; }
 }
