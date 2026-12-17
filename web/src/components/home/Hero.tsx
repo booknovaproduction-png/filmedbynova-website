@@ -13,7 +13,7 @@ export function Hero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/media/hero-poster.jpg"
-            alt="A filmmaker sits on stadium bleachers at dusk, a frame from the short film The World Is Yours"
+            alt="A swing ride lit up at night, the opening shot of a reel of Filmed by Nova client work"
             width={1280}
             height={720}
             fetchPriority="high"
