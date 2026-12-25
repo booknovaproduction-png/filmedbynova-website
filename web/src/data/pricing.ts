@@ -547,6 +547,15 @@ export function needById(id: NeedId): Need {
   return n;
 }
 
+/** Share of the package price taken as the deposit. Monthly packages use the first month. */
+export const depositRate = 0.5;
+
+/** The deposit for a package in dollars, or null for a per-person price, which needs a head count first. */
+export function depositFor(tier: Tier): number | null {
+  if (tier.small.includes("person")) return null;
+  return Math.round(amount(tier.price) * depositRate * 100) / 100;
+}
+
 function amount(price: string): number {
   return Number(price.replace(/[^0-9.]/g, ""));
 }

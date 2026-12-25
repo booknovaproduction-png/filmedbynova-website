@@ -24,7 +24,7 @@ export function Contact() {
             <Words as="h2" className="h2">
               Have a shoot <em>in mind?</em>
             </Words>
-            <p className="lede">Tell us what you’re planning. One event, a launch or content every month.</p>
+            <p className="lede">Know the package you want? Book it now. For anything else, send us a message.</p>
             <p className={styles.open}>
               <BookLink className="btn btn-primary" data-track="contact_book">
                 Book a shoot <Arrow />

@@ -9,7 +9,7 @@ import { Kicker } from "@/components/ui/Kicker";
 import { Words } from "@/components/ui/Words";
 
 // The same four steps every service page shows, each with its storyboard frame.
-const art: SketchName[] = ["plan", "reply", "date", "shoot"];
+const art: SketchName[] = ["plan", "date", "reply", "shoot"];
 const steps: (Step & { art: SketchName })[] = serviceSteps.map((step, i) => ({ ...step, art: art[i] ?? "plan" }));
 
 /** Four steps, each with a storyboard frame that sketches itself in as it arrives. Phones get one line a step. */

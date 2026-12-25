@@ -9,6 +9,7 @@
     "prebuild": "node scripts/sync-media.mjs",
     "build": "next build && node scripts/legacy-redirects.mjs",
     "preview": "npx --yes serve@14 out -l 4173",
+    "stripe:links": "node scripts/stripe-links.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

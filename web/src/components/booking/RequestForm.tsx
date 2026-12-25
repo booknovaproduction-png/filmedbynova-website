@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode, type RefObject } from "react";
 import { ChevronIcon } from "@/components/ui/icons";
 import { track } from "@/lib/track";
 import { formSubject, submitForm, submitFormClassic } from "@/lib/web3forms";
-import { money, type AddOn, type FieldName, type Fields } from "./flow";
+import { money, payLink, slug } from "@/components/deposit/quote";
+import { amount, priceLabel, savePending, type FieldName, type Fields, type TierHit } from "./flow";
 import styles from "./BookingFlow.module.css";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,15 +13,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MSG = {
   name: "We’ll need your name.",
   email: "That email doesn’t look right.",
-  notes: "A line or two helps us quote it right.",
-  question: "What would you like to know?",
+  date: "Pick a date from today on.",
+  location: "Where are we shooting?",
+  question: "A line or two is plenty.",
   service: "Pick one so we know where to start.",
   about: "A line or two is plenty.",
 } as const;
 type Checked = keyof typeof MSG;
 
-const BUDGETS = ["Under $500", "$500 – $1,000", "$1,000 – $2,000", "$2,000+", "Not sure yet"] as const;
-const HEARD = ["Instagram", "Referral / word of mouth", "Google", "Saw our work at an event", "Other"] as const;
 const SERVICES = ["Video", "Photo", "Video + Photo", "Monthly content", "Not sure yet"] as const;
 
 const SLOW_NOTE = "Almost there. Keep this page open.";
@@ -153,277 +153,176 @@ function sendLabel(phase: "idle" | "sending" | "slow", idle: string): string {
   return phase === "idle" ? idle : phase === "slow" ? "Still sending…" : "Sending…";
 }
 
-/* ---------- The booking request ---------- */
+/* ---------- The booking ---------- */
 
 interface BookFormProps {
   /** The old form's id, kept as the analytics label. */
   formId: string;
+  hit: TierHit;
+  deposit: number;
   fields: Fields;
   onField: (name: FieldName, value: string) => void;
-  summary: { Planning: string; Service: string; Package: string };
-  /** A custom quote needs a line of detail. A chosen package does not. */
-  notesRequired: boolean;
-  addOns: readonly AddOn[];
-  chosen: readonly string[];
-  onExtra: (value: string) => void;
-  /** The package price, when an estimate with add-ons makes sense. */
-  base: number | null;
   onSent: (message: string) => void;
 }
 
-export function BookForm({ formId, fields, onField, summary, notesRequired, addOns, chosen, onExtra, base, onSent }: BookFormProps) {
+/**
+ * Date, place and who it is for, then straight to Stripe for the deposit. Nothing is emailed until the deposit
+ * is paid: the details wait in this browser and BookingFlow sends them when Stripe brings the client back.
+ */
+export function BookForm({ formId, hit, deposit, fields, onField, onSent }: BookFormProps) {
   const id = useId();
   const [min] = useState(today);
+  const [leaving, setLeaving] = useState(false);
   const name = useRef<HTMLInputElement | null>(null);
   const email = useRef<HTMLInputElement | null>(null);
-  const notes = useRef<HTMLTextAreaElement | null>(null);
+  const date = useRef<HTMLInputElement | null>(null);
+  const place = useRef<HTMLInputElement | null>(null);
   const bot = useRef<HTMLInputElement | null>(null);
   const { bad, said, touched, fail } = useChecks(formId);
-  const { phase, note, send } = useSend(formId, onSent);
+  const { phase, note, send } = useSend(formId, (message) => onSent(`${message} Our reply will include a secure link to pay your ${money(deposit)} deposit.`));
 
-  const picked = addOns.filter((a) => chosen.includes(a.value));
-  const extra = picked.reduce((sum, a) => sum + a.amount, 0);
-  const estimate = base && extra > 0 ? money(base + extra) : "";
+  const { tier, group } = hit;
+  const monthly = group.medium === "monthly";
+  const canPay = payLink({ pkg: tier.value, deposit, ref: "x", email: "" }) !== "";
+  const busy = leaving || phase !== "idle";
+
+  // The back button can bring this page back exactly as it was left. Let the client try again.
+  useEffect(() => {
+    const back = (e: PageTransitionEvent) => {
+      if (e.persisted) setLeaving(false);
+    };
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (phase !== "idle") return;
+    if (busy) return;
     const who = fields.name.trim();
     const mail = fields.email.trim();
-    const wrong: Checked[] = [];
-    if (!who) wrong.push("name");
-    if (!EMAIL.test(mail)) wrong.push("email");
-    if (notesRequired && !fields.notes.trim()) wrong.push("notes");
-    const first = wrong[0] === "name" ? name.current : wrong[0] === "email" ? email.current : notes.current;
-    if (fail(wrong, first)) return;
+    const where = fields.location.trim();
+    const checks: [Checked, boolean, HTMLElement | null][] = [
+      ["date", fields.date >= min, date.current],
+      ["location", where !== "", place.current],
+      ["name", who !== "", name.current],
+      ["email", EMAIL.test(mail), email.current],
+    ];
+    const wrong = checks.filter(([, ok]) => !ok);
+    if (fail(wrong.map(([k]) => k), wrong[0]?.[2] ?? null)) return;
     if (bot.current?.checked) return; // a bot ticked the hidden box
-    void send({
-      subject: formSubject("booking request", who, summary.Service),
-      ...summary,
-      "Add-ons": picked.map((a) => a.value).join(", "),
-      "Estimated total": estimate ? `${estimate} (package + add-ons, to be confirmed)` : "",
+
+    const details: Record<string, string> = {
+      Package: `${tier.value} (${priceLabel(tier)})`,
+      Deposit: money(deposit),
+      Date: fields.date,
+      Location: where,
       Name: who,
       email: mail,
-      Date: fields.date,
-      Location: fields.location.trim(),
-      Budget: notesRequired ? fields.budget : "",
-      Phone: fields.phone.trim(),
-      Business: fields.business.trim(),
-      "Project details": fields.notes.trim(),
-      "Heard about us": fields.heard,
-    });
+      Notes: fields.notes.trim(),
+    };
+    // The date and place also travel on the payment, so Stripe alone is enough to know what was booked.
+    const ref = slug(`${fields.date} ${tier.value} ${where}`);
+    const link = payLink({ pkg: tier.value, deposit, ref, email: mail });
+    if (!link) {
+      void send({ subject: formSubject("booking, deposit not paid yet", who, tier.name), ...details });
+      return;
+    }
+    savePending({ ...details, "Payment reference": ref });
+    track("begin_checkout", { label: formId, package: tier.value, value: deposit, currency: "CAD" });
+    setLeaving(true);
+    window.location.assign(link);
   };
 
   const isBad = (k: Checked) => bad.includes(k);
-  const more = [fields.phone, fields.business, fields.heard, notesRequired ? fields.budget : ""].filter((v) => v.trim()).length;
+  const input = (k: "date" | "location" | "name" | "email", ref: RefObject<HTMLInputElement | null>) => ({
+    ref,
+    required: true,
+    value: fields[k],
+    "aria-invalid": isBad(k),
+    "aria-describedby": isBad(k) ? `${id}${k}` : undefined,
+    onChange: (e: ChangeEvent<HTMLInputElement>) => {
+      onField(k, e.target.value);
+      touched(k);
+    },
+  });
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
       <Honeypot box={bot} />
       <div className={styles.row}>
-        <Field label="Name" required error={MSG.name} bad={isBad("name")} errorId={`${id}name`}>
-          <input
-            ref={name}
-            name="Name"
-            autoComplete="name"
-            required
-            value={fields.name}
-            aria-invalid={isBad("name")}
-            aria-describedby={isBad("name") ? `${id}name` : undefined}
-            onChange={(e) => {
-              onField("name", e.target.value);
-              touched("name");
-            }}
-          />
+        <Field label={monthly ? "Start date" : "Shoot date"} required error={MSG.date} bad={isBad("date")} errorId={`${id}date`}>
+          <input type="date" name="Date" min={min} {...input("date", date)} />
         </Field>
-        <Field label="Email" required error={MSG.email} bad={isBad("email")} errorId={`${id}email`}>
-          <input
-            ref={email}
-            type="email"
-            name="email"
-            autoComplete="email"
-            inputMode="email"
-            required
-            value={fields.email}
-            aria-invalid={isBad("email")}
-            aria-describedby={isBad("email") ? `${id}email` : undefined}
-            onChange={(e) => {
-              onField("email", e.target.value);
-              touched("email");
-            }}
-          />
+        <Field label="Location" required error={MSG.location} bad={isBad("location")} errorId={`${id}location`}>
+          <input name="Location" placeholder="City or address" autoComplete="off" {...input("location", place)} />
         </Field>
       </div>
       <div className={styles.row}>
-        <Field label="Date" aside="(leave blank if flexible)">
-          <input
-            type="date"
-            name="Date"
-            min={min}
-            value={fields.date}
-            onChange={(e) => {
-              onField("date", e.target.value);
-              touched();
-            }}
-          />
+        <Field label="Name" required error={MSG.name} bad={isBad("name")} errorId={`${id}name`}>
+          <input name="Name" autoComplete="name" {...input("name", name)} />
         </Field>
-        <Field label="Location" aside="(optional)">
-          <input
-            name="Location"
-            placeholder="e.g. Mississauga"
-            autoComplete="address-level2"
-            value={fields.location}
-            onChange={(e) => {
-              onField("location", e.target.value);
-              touched();
-            }}
-          />
+        <Field label="Email" required error={MSG.email} bad={isBad("email")} errorId={`${id}email`}>
+          <input type="email" name="email" autoComplete="email" inputMode="email" {...input("email", email)} />
         </Field>
       </div>
-      <Field label="Anything we should know?" required={notesRequired} aside={notesRequired ? undefined : "(optional)"} error={MSG.notes} bad={isBad("notes")} errorId={`${id}notes`}>
-        <textarea
-          ref={notes}
-          name="Project details"
-          placeholder="Style, references, must-have shots."
-          required={notesRequired}
-          value={fields.notes}
-          aria-invalid={isBad("notes")}
-          aria-describedby={isBad("notes") ? `${id}notes` : undefined}
-          onChange={(e) => {
-            onField("notes", e.target.value);
-            touched("notes");
-          }}
-        />
-      </Field>
-
-      {addOns.length ? (
-        <details className={styles.addons} open>
-          <summary>
-            <span>
-              Add-ons <small>{picked.length ? `${picked.length} added` : "(optional)"}</small>
-            </span>
-            <ChevronIcon />
-          </summary>
-          <div className={styles.chips} role="group" aria-label="Add-ons">
-            {addOns.map((a) => (
-              <label key={a.value}>
-                <input
-                  type="checkbox"
-                  name="Add-ons"
-                  value={a.value}
-                  checked={chosen.includes(a.value)}
-                  onChange={() => {
-                    onExtra(a.value);
-                    touched();
-                  }}
-                />
-                <span>{a.label}</span>
-              </label>
-            ))}
-          </div>
-          <p className={styles.est} aria-live="polite">
-            {estimate ? (
-              <>
-                With add-ons <b>{estimate}</b>
-                <span>An estimate. We confirm the final quote by email.</span>
-              </>
-            ) : null}
-          </p>
-        </details>
-      ) : null}
-
-      <details className={`${styles.addons} ${styles.more}`}>
+      <details className={styles.addons}>
         <summary>
           <span>
-            More about you <small>{more ? `${more} added` : "(optional)"}</small>
+            Add a note <small>(optional)</small>
           </span>
           <ChevronIcon />
         </summary>
         <div className={styles.moreBody}>
-          <div className={styles.row}>
-            <Field label="Phone">
-              <input
-                type="tel"
-                name="Phone"
-                autoComplete="tel"
-                inputMode="tel"
-                value={fields.phone}
-                onChange={(e) => {
-                  onField("phone", e.target.value);
-                  touched();
-                }}
-              />
-            </Field>
-            <Field label="Business or brand">
-              <input
-                name="Business"
-                autoComplete="organization"
-                value={fields.business}
-                onChange={(e) => {
-                  onField("business", e.target.value);
-                  touched();
-                }}
-              />
-            </Field>
-          </div>
-          <div className={styles.row}>
-            {notesRequired ? (
-              <Field label="Budget">
-                <select
-                  name="Budget"
-                  value={fields.budget}
-                  onChange={(e) => {
-                    onField("budget", e.target.value);
-                    touched();
-                  }}
-                >
-                  <option value="">Choose a range</option>
-                  {BUDGETS.map((b) => (
-                    <option key={b}>{b}</option>
-                  ))}
-                </select>
-              </Field>
-            ) : null}
-            <Field label="How did you hear about us?">
-              <select
-                name="Heard about us"
-                value={fields.heard}
-                onChange={(e) => {
-                  onField("heard", e.target.value);
-                  touched();
-                }}
-              >
-                <option value="">Choose one</option>
-                {HEARD.map((h) => (
-                  <option key={h}>{h}</option>
-                ))}
-              </select>
-            </Field>
-          </div>
+          <textarea
+            className={styles.notes}
+            name="Notes"
+            aria-label="Note"
+            placeholder="Start time, add-ons, must-have shots."
+            value={fields.notes}
+            onChange={(e) => {
+              onField("notes", e.target.value);
+              touched();
+            }}
+          />
         </div>
       </details>
 
+      <dl className={styles.sum}>
+        <div className={styles.due}>
+          <dt>{canPay ? "Deposit today" : "Deposit"}</dt>
+          <dd>{money(deposit)}</dd>
+        </div>
+        <div>
+          <dt>{monthly ? "Rest of the first month" : "Balance on delivery"}</dt>
+          <dd>{money(amount(tier.price) - deposit)}</dd>
+        </div>
+      </dl>
+
       <div className={styles.actions}>
-        <button className="btn btn-primary" type="submit" disabled={phase !== "idle"}>
-          {sendLabel(phase, "Send booking request")}
+        <button className="btn btn-primary" type="submit" disabled={busy}>
+          {leaving ? "Opening secure payment…" : sendLabel(phase, canPay ? `Pay ${money(deposit)} and book` : "Book this package")}
         </button>
-        <span className={styles.fine}>Nothing to pay yet. We reply within a day.</span>
+        <span className={styles.fine}>
+          {canPay ? "Your deposit goes toward the full price. If we can’t make your date, you get all of it back." : "We’ll email you a secure link to pay the deposit, which goes toward the full price."}
+        </span>
       </div>
       <Notes said={said} note={note} />
     </form>
   );
 }
 
-/* ---------- The quick question ---------- */
+/* ---------- Enquiries: questions and custom quotes ---------- */
 
 interface AskFormProps {
   formId: string;
+  /** What they were looking at when they asked, such as "A wedding". */
+  about: string;
   fields: Fields;
   onField: (name: FieldName, value: string) => void;
   onSent: (message: string) => void;
 }
 
-export function AskForm({ formId, fields, onField, onSent }: AskFormProps) {
+export function AskForm({ formId, about, fields, onField, onSent }: AskFormProps) {
   const id = useId();
   const name = useRef<HTMLInputElement | null>(null);
   const email = useRef<HTMLInputElement | null>(null);
@@ -445,7 +344,7 @@ export function AskForm({ formId, fields, onField, onSent }: AskFormProps) {
     const first = wrong[0] === "name" ? name.current : wrong[0] === "email" ? email.current : question.current;
     if (fail(wrong, first)) return;
     if (bot.current?.checked) return;
-    void send({ subject: formSubject("question", who), Name: who, email: mail, "Project details": asked });
+    void send({ subject: formSubject("enquiry", who, about), About: about, Name: who, email: mail, "Project details": asked });
   };
 
   const isBad = (k: Checked) => bad.includes(k);
@@ -487,11 +386,11 @@ export function AskForm({ formId, fields, onField, onSent }: AskFormProps) {
           />
         </Field>
       </div>
-      <Field label="Your question" required error={MSG.question} bad={isBad("question")} errorId={`${id}q`}>
+      <Field label="What’s on your mind?" required error={MSG.question} bad={isBad("question")} errorId={`${id}q`}>
         <textarea
           ref={question}
           name="Project details"
-          placeholder="Ask about dates, prices, anything."
+          placeholder="A question, or what you’re planning and when."
           required
           value={fields.question}
           aria-invalid={isBad("question")}
@@ -504,7 +403,7 @@ export function AskForm({ formId, fields, onField, onSent }: AskFormProps) {
       </Field>
       <div className={styles.actions}>
         <button className="btn btn-primary" type="submit" disabled={phase !== "idle"}>
-          {sendLabel(phase, "Send question")}
+          {sendLabel(phase, "Send enquiry")}
         </button>
         <span className={styles.fine}>We reply within a day.</span>
       </div>

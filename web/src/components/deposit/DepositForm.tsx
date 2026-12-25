@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Arrow, InstagramIcon } from "@/components/ui/icons";
 import { site } from "@/data/site";
+import { clearPending } from "@/components/booking/flow";
 import { CUSTOM, depositState, money, optionGroups, readQuery } from "./quote";
 import styles from "./DepositForm.module.css";
 
@@ -69,7 +70,9 @@ export function DepositForm() {
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        if (live) window.location.href = state.link;
+        if (!live) return;
+        clearPending();
+        window.location.href = state.link;
       }}
     >
       <label className="field">
@@ -160,6 +163,7 @@ export function DepositForm() {
           data-label={state.deposit !== null ? state.ref : ""}
           onClick={(e) => {
             if (!live) e.preventDefault();
+            else clearPending(); // paying a quote, not an unfinished booking
           }}
         >
           {state.deposit !== null ? `Pay ${money(state.deposit)} deposit` : "Pay deposit"}

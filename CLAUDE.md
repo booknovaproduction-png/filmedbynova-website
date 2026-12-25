@@ -37,6 +37,7 @@ Business and infrastructure context for anyone working on this site. For the cod
   - Removing them breaks hello@filmedbynova.ca.
 - **Booking and enquiry forms:**
   - They post to **Web3Forms**. The access key in the code is public by design.
+  - Subjects separate them: "New booking, deposit paid", "New booking, deposit not paid yet" and "New enquiry".
   - Submissions go to booknovaproduction@gmail.com. A Gmail filter keeps them out of spam.
 
 ## Payments and terms
@@ -52,6 +53,7 @@ These must match the service agreement and the pricing pages.
 - **Rescheduling:** with at least 14 days' notice, the deposit moves to the new date if it's available.
 - **Travel:** included within the GTA. Outside the GTA it's quoted separately.
 - **Ownership:** clients can use what's delivered on their website, socials and ads, with no expiry. Filmed by Nova keeps the copyright and may use the work in its portfolio unless the client opts out before the shoot.
+- **Booking:** clients pay the 50% deposit when they book, before we confirm the date. If we can’t make the date, they pick another or get the full deposit back. Monthly packages take 50% of the first month.
 - **Payment methods:**
   - Card through Stripe (account "filmedbynova.ca", using payment links).
   - E-Transfer to joneilchisholm12@gmail.com.

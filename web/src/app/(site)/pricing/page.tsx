@@ -85,7 +85,7 @@ export default function PricingPage() {
                 Every price, <em>in plain sight.</em>
               </h1>
               <p className="lede">
-                Pick a package to start a booking request. Nothing to pay yet.
+                Pick a package to book it with a 50% deposit, which goes toward the full price.
               </p>
             </div>
           </div>

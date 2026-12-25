@@ -38,7 +38,7 @@ function rowLabel(tier: Tier): string {
   return `Book ${tier.value}, ${tier.price}${tier.small ? ` ${tier.small}` : ""}`;
 }
 
-/** Every package of one need, group by group. Each row opens a booking request for that package. */
+/** Every package of one need, group by group. Each row opens the booking form for that package. */
 export function PriceList({ need, level = 3 }: PriceListProps) {
   const Heading = level === 3 ? "h3" : "h4";
 

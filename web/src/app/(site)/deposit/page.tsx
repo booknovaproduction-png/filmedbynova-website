@@ -61,7 +61,7 @@ export default function DepositPage() {
         <p className={styles.alt}>
           No quote yet?{" "}
           <BookLink className="tlink" data-track="book_deposit">
-            Send a booking request
+            Book a package
           </BookLink>
         </p>
         <p className={styles.alt}>

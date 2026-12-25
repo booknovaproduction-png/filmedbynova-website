@@ -9,7 +9,7 @@ const TITLE = "Book a shoot · Filmed by Nova";
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: "Tell us about your shoot. Films and photographs in Mississauga and the GTA. We reply within a day.",
+  description: "Pick a package, choose your date and book with a 50% deposit. Films and photographs in Mississauga and the GTA.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: PAGE_URL,
     title: TITLE,
-    description: "Tell us about your project and we’ll get back to you within a day.",
+    description: "Pick a package, choose your date and book with a 50% deposit.",
     images: [{ url: "/thumb.jpg", width: 1200, height: 630 }],
   },
 };
 
 const next = [
-  { title: "Tell us the plan", text: "It takes about two minutes." },
-  { title: "We reply within a day", text: "Our availability, a few questions and a quote." },
-  { title: "Lock in your date", text: "A simple agreement and a 50% deposit hold it." },
+  { title: "Pay the deposit", text: "Half now by card. It goes toward the full price." },
+  { title: "We confirm within a day", text: "Your date confirmed, and a simple agreement." },
+  { title: "Date not free?", text: "Pick another, or get the full deposit back." },
 ];
 
 // A link that starts part-way through the steps (or a visitor coming back) is marked before first paint,
@@ -33,29 +33,29 @@ const next = [
 const markResume = "try{if(location.search||sessionStorage.getItem('nova_book'))document.documentElement.setAttribute('data-book-resume','')}catch(e){}";
 
 // The full-page booking flow. It is the same flow the booking sheet shows, and where every Book link
-// leads when the sheet cannot open. Old links (?package=, ?service=, ?sent=1) still work.
+// leads when the sheet cannot open. Old links (?package=, ?sent=1) still work.
 export default function BookPage() {
   return (
     <div className={`wrap ${styles.page}`}>
       <header className={styles.head}>
         <span className="kicker">Book a shoot</span>
         <h1 className="h1">
-          Let’s plan <em>your shoot.</em>
+          Book <em>your shoot.</em>
         </h1>
-        <p className="lede">We reply within a day with our availability and a quote.</p>
+        <p className="lede">Pick a package, choose your date and pay a 50% deposit.</p>
       </header>
 
-      <section className={styles.flow} aria-label="Booking request">
+      <section className={styles.flow} aria-label="Booking">
         <script dangerouslySetInnerHTML={{ __html: markResume }} />
         <noscript>
           {/* Without JavaScript the steps cannot run, so a short plain form and the email address stand in. */}
           <style>{"[data-booking-flow]{display:none}"}</style>
           <form className={styles.plain} action={site.formEndpoint} method="POST">
             <input type="hidden" name="access_key" value={site.formKey} />
-            <input type="hidden" name="subject" value="New booking request · Filmed by Nova" />
+            <input type="hidden" name="subject" value="New enquiry · Filmed by Nova" />
             <input type="hidden" name="from_name" value="Filmed by Nova website" />
             <p className="note">
-              The step by step booking needs JavaScript. You can send your request with this short form, or email{" "}
+              Booking online needs JavaScript. You can send us a message with this short form, or email{" "}
               <a className="tlink" href={`mailto:${site.email}`}>
                 {site.email}
               </a>
@@ -73,9 +73,9 @@ export default function BookPage() {
               <textarea name="Project details" placeholder="What are you planning and what is it for? Style, references, must-have shots." required />
             </label>
             <button className="btn btn-primary" type="submit">
-              Send booking request
+              Send message
             </button>
-            <p className="note">Nothing to pay yet. We only use your details to reply to this request.</p>
+            <p className="note">We only use your details to reply to this request.</p>
           </form>
         </noscript>
         <BookingFlow variant="page" fromUrl />

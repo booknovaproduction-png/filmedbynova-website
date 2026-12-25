@@ -105,7 +105,7 @@ export interface DepositState {
   notSetUp: boolean;
 }
 
-function slug(raw: string): string {
+export function slug(raw: string): string {
   return (
     raw
       .normalize("NFD")
@@ -115,12 +115,28 @@ function slug(raw: string): string {
   );
 }
 
+/** The Stripe address for a deposit: the package's own link when its amount is current, else the open one. "" when neither is set up. */
+export function payLink(input: { pkg: string; deposit: number; ref: string; email: string }, config: PaymentsConfig = STRIPE_DEPOSIT): string {
+  const fixed = config.fixedLinks[input.pkg];
+  let base = "";
+  const q = new URLSearchParams();
+  if (fixed && fixed.deposit === input.deposit && isPaymentLink(fixed.url)) base = fixed.url;
+  else if (isPaymentLink(config.openLink)) {
+    base = config.openLink;
+    q.set("prefilled_amount", String(Math.round(input.deposit * 100)));
+  }
+  if (!base) return "";
+  q.set("client_reference_id", input.ref);
+  const email = input.email.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) q.set("prefilled_email", email);
+  return `${base}${base.includes("?") ? "&" : "?"}${q}`;
+}
+
 export function depositState(input: { pkg: string; amount: string; email: string; ref: string }, config: PaymentsConfig = STRIPE_DEPOSIT): DepositState {
   const option = findOption(input.pkg);
   const rows: DepositState["rows"] = { price: null, hst: null, deposit: null, balance: null };
   let deposit = NaN;
   let badAmount = false;
-  let link = "";
 
   if (input.pkg === CUSTOM) {
     deposit = parseFloat(input.amount.replace(/[$,\s]/g, ""));
@@ -135,22 +151,11 @@ export function depositState(input: { pkg: string; amount: string; email: string
     rows.hst = config.hstRate ? `${money(cents(tax))} on the deposit` : null;
     rows.deposit = money(deposit);
     rows.balance = money(cents(option.price - base)) + (config.hstRate ? " + HST" : "");
-    const fixed = config.fixedLinks[option.value];
-    if (isPaymentLink(fixed)) link = fixed;
   }
 
   const ready = !Number.isNaN(deposit);
   const ref = slug(input.ref || option?.refName || "deposit");
-  const join = (url: string) => (url.includes("?") ? "&" : "?");
-
-  if (ready && !link && isPaymentLink(config.openLink)) {
-    link = `${config.openLink}${join(config.openLink)}prefilled_amount=${Math.round(deposit * 100)}`;
-  }
-  if (ready && link) {
-    link += `${join(link)}client_reference_id=${encodeURIComponent(ref)}`;
-    const email = input.email.trim();
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) link += `&prefilled_email=${encodeURIComponent(email)}`;
-  }
+  const link = ready ? payLink({ pkg: input.pkg, deposit, ref, email: input.email }, config) : "";
 
   return { deposit: ready ? deposit : null, badAmount, rows, link, ref, notSetUp: !isPaymentLink(config.openLink) && !link };
 }

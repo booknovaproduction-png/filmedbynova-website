@@ -109,7 +109,7 @@ export const servicePages: ServicePage[] = [
       { q: "How much is wedding photography?", a: "Wedding Day photography is $1,600. You get up to 6 hours of coverage and 300 or more edited images, in an online gallery within 4 weeks." },
       { q: "Do you shoot engagements?", a: "Yes. An engagement session is $375. It runs 2 hours across 2 locations. You get 40 edited images in an online gallery within 2 weeks." },
       { q: "Do you travel outside Mississauga?", a: "We shoot across the GTA. Further out is fine too. We quote travel separately." },
-      { q: "How do we hold our date?", a: "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date." },
+      { q: "How do we hold our date?", a: "Pick a package, choose your date and pay a 50% deposit. It goes toward the full price. We confirm within a day, and if we can’t make your date you get the deposit back." },
     ],
   },
   {
@@ -145,7 +145,7 @@ export const servicePages: ServicePage[] = [
       { q: "How fast do we get the video and photos?", a: "Highlight reels arrive within 2 weeks. The 2-hour photo gallery arrives within 1 week. Half day photo coverage includes 10 sneak peeks within 48 hours." },
       { q: "Can one booking cover video and photos?", a: "Yes. The Event Bundle is $1,200 for a half day of both. It saves $200 over booking them apart." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
-      { q: "How do we book a date?", a: "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date." },
+      { q: "How do we book a date?", a: "Pick a package, choose your date and pay a 50% deposit. It goes toward the full price. We confirm within a day, and if we can’t make your date you get the deposit back." },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const servicePages: ServicePage[] = [
       { q: "Do you make longer brand films?", a: "Yes. Brand Story is $1,400 for a 60 to 90 second brand film plus 3 short cut-downs for socials, from a half-day shoot at up to 2 locations with an interview or voiceover. It arrives within 2 weeks." },
       { q: "Can we get video and photos in one booking?", a: "Yes. The Brand Bundle is $1,300. It pairs a Signature photo session with 6 short clips and saves $200." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
-      { q: "How do we get started?", a: "Send a booking request. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date." },
+      { q: "How do we get started?", a: "Pick a package, choose your date and pay a 50% deposit. It goes toward the full price. We confirm within a day, and if we can’t make your date you get the deposit back." },
     ],
   },
   {
@@ -211,7 +211,7 @@ export const servicePages: ServicePage[] = [
       { q: "Do you shoot walkthrough video?", a: "Yes. Standard is $300 for an interior walkthrough up to 3,000 square feet, delivered the same week. Premium is $500. It adds exterior footage, covers up to 5,000 square feet and arrives in 48 hours." },
       { q: "Is there a plan for agents?", a: "Yes. $900 a month covers 4 property videos, interior and exterior, with priority 48-hour turnaround." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
-      { q: "How do I book a listing?", a: "Send a booking request with the address and the date. We reply within a day with our availability and a quote." },
+      { q: "How do I book a listing?", a: "Pick a package, add the address and date, and pay a 50% deposit. We confirm within a day, and if we can’t make your date you get the deposit back." },
     ],
   },
   {
@@ -246,7 +246,7 @@ export const servicePages: ServicePage[] = [
       { q: "What’s in a portrait session?", a: "An hour, up to 3 looks and up to 2 locations. You get 15 edited high-res images. It’s $325." },
       { q: "Do you shoot team headshots?", a: "Yes. Team headshots are $95 a person, with a minimum of 5 people." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
-      { q: "How do I book a session?", a: "Send a booking request. We reply within a day with our availability and a quote." },
+      { q: "How do I book a session?", a: "Pick a package, choose your date and pay a 50% deposit. It goes toward the full price. We confirm within a day, and if we can’t make your date you get the deposit back." },
     ],
   },
 
@@ -258,14 +258,14 @@ export function servicePageBySlug(slug: string): ServicePage | undefined {
 
 /** The four steps from first message to delivery. Every service page shows them. */
 export const serviceSteps: { title: string; text: string }[] = [
-  { title: "Tell us the plan", text: "Pick a package or ask for a quote. It takes about two minutes." },
-  { title: "We reply within a day", text: "You’ll hear back with our availability, a few questions and a quote." },
-  { title: "Lock in your date", text: "A simple agreement and a 50% deposit hold it for you." },
+  { title: "Pick a package", text: "Every price is listed. Nothing fits? Ask us for a quote." },
+  { title: "Book your date", text: "Choose the day and pay a 50% deposit. It goes toward the full price." },
+  { title: "We confirm within a day", text: "You get a simple agreement and we plan the shoot together." },
   { title: "We shoot, cut and grade", text: "Then the files are yours, with one round of revisions included. Need them fast? Add 48-hour rush delivery." },
 ];
 
 /** The line under every service page's price list. */
-export const servicePriceNote = "Prices are in Canadian dollars. Pick a package to start a booking request. Nothing to pay yet.";
+export const servicePriceNote = "Prices are in Canadian dollars. Pick a package to book it with a 50% deposit, which goes toward the full price.";
 
 // The sentences above quote prices in words, and those cannot be read from the catalog.
 // This stops the build if one of them names a dollar figure the page's price list no longer has.

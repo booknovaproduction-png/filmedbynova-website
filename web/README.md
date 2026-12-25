@@ -1,7 +1,17 @@
 # Filmed by Nova website
 
 React and TypeScript, built with Next.js (App Router) and exported as plain static files.
-There is no server and no database. Forms post from the browser to Web3Forms.
+There is no server and no database. Enquiry forms post from the browser to Web3Forms.
+
+## Bookings and enquiries
+
+- **Booking:** pick a package, fill one short form, pay the 50% deposit on a Stripe Payment Link. The email
+  "New booking, deposit paid" is only sent once Stripe returns the client to `/book/?paid=…`. If they close the tab
+  before that, the Stripe payment still carries the package, date and place as its reference, so check Stripe too.
+- **Enquiry:** questions, custom quotes and per-person prices use a separate form and arrive as "New enquiry".
+- **Stripe setup:** `STRIPE_SECRET_KEY=... npm run stripe:links` creates every link and writes `src/data/deposit-links.json`.
+  Run it again after changing a price. A package without a current link still takes bookings: they arrive as
+  "New booking, deposit not paid yet" and you send the payment link by hand.
 
 ## Commands
 

@@ -55,7 +55,7 @@ export function visitorSource(): VisitorSource | null {
   }
 }
 
-/** The subject line the studio sees, such as "New booking request · Sam Lee · Video". */
+/** The subject line the studio sees, such as "New booking, deposit paid · Sam Lee · Growth". */
 export function formSubject(kind: string, name: string, service = ""): string {
   return `New ${kind} · ${name}${service ? ` · ${service}` : ""}`;
 }

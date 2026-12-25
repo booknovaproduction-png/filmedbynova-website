@@ -1,4 +1,4 @@
-/* The booking steps. One question per screen, so everything here is sized to be read and tapped easily. */
+/* Booking: pick a package, then book it. Everything here is sized to be read and tapped easily. */
 
 .flow { --pad-l: clamp(20px, 4vw, 36px); --pad-r: clamp(20px, 4vw, 36px); position: relative; min-width: 0; background: var(--surface); color: var(--text); }
 
@@ -12,7 +12,7 @@
 @keyframes flowShow { to { visibility: visible; } }
 
 /* ---------- Top bar: back, where you are, close ---------- */
-.top { position: relative; display: flex; align-items: center; gap: 4px; min-height: 60px; padding-left: var(--pad-l); padding-right: var(--pad-r); background: var(--surface); }
+.top { position: relative; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 4px; min-height: 60px; padding-left: var(--pad-l); padding-right: var(--pad-r); background: var(--surface); }
 .sheet .top { position: sticky; top: 0; z-index: 2; }
 .count { margin-right: auto; font-size: 13px; font-weight: 560; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); cursor: pointer; transition: color .2s, background .2s; }
@@ -20,18 +20,10 @@
 .back { margin-left: -12px; }
 .back svg { transform: rotate(90deg); }
 .close { margin-right: -12px; }
-.prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
-.prog b { display: block; height: 100%; background: var(--gold); transform-origin: left; transition: transform .4s var(--ease); }
 .grab { display: none; }
 
 .body { container-type: inline-size; padding: clamp(22px, 3.4vw, 32px) var(--pad-r) clamp(32px, 5vw, 44px) var(--pad-l); }
 .sheet .body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
-
-/* ---------- The choices made so far ---------- */
-.crumbs { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-bottom: 24px; }
-.crumbs button { position: relative; min-height: 34px; padding: 6px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: none; color: var(--soft); font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; transition: border-color .2s, color .2s; }
-.crumbs button::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
-.crumbs b { margin-left: 6px; color: var(--gold-2); font-weight: 600; white-space: nowrap; }
 
 /* ---------- The question ---------- */
 .q { margin-bottom: 24px; font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: var(--track); line-height: 1.06; text-wrap: balance; outline: none; }
@@ -62,10 +54,9 @@
 
 @media (hover: hover) {
   .ic:hover { color: var(--text); background: var(--raise); }
-  .crumbs button:hover { border-color: var(--gold); color: var(--text); }
   .opt:hover::before { opacity: 1; }
   .opt:hover .optArr { transform: translateX(4px); }
-  .chips span:hover { border-color: var(--muted); color: var(--text); }
+  .needs button:not([aria-pressed="true"]):hover, .chips span:hover { border-color: var(--muted); color: var(--text); }
   .soc:hover { border-color: var(--text); color: var(--text); }
 }
 
@@ -94,10 +85,6 @@
 .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--soft); cursor: pointer; user-select: none; transition: border-color .15s, color .15s, background .15s; }
 .chips input:checked + span { border-color: var(--gold); background: var(--gold); color: var(--ink); font-weight: 600; }
 .chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
-.est { padding-bottom: 18px; font-size: 15px; color: var(--soft); }
-.est:empty { display: none; }
-.est b { margin-left: 4px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
-.est span { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .fine { font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -135,7 +122,6 @@
 }
 
 /* The optional extras, and the "pick one" chips on the quick enquiry. */
-.addons + .more { margin-top: -22px; border-top: 0; }
 .moreBody { display: grid; gap: 22px; padding: 4px 0 22px; }
 .pickOne { min-width: 0; margin: 0; padding: 0; border: 0; }
 .pickOne legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 550; color: var(--soft); }
@@ -143,3 +129,23 @@
 .pickOne .chips { padding-bottom: 0; }
 .pickOne em { display: none; margin-top: 10px; font-style: normal; font-size: 14px; color: var(--bad); }
 .pickErr em { display: block; }
+
+/* ---------- Choosing a package: what it is for, then every package under it ---------- */
+.needs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.needs button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-2); border-radius: 999px; background: none; font-size: 15px; font-weight: 500; color: var(--soft); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.needs button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); font-weight: 600; }
+.kind { margin: 28px 0 10px; font-size: 14px; font-weight: 550; color: var(--muted); }
+.needs + .kind { margin-top: 0; }
+
+/* ---------- The package being booked ---------- */
+.pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; margin-bottom: 26px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: var(--r-m); }
+.pick b { font-weight: 560; }
+.pick p { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pick > span { text-align: right; font-weight: 560; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pick button { justify-self: end; align-self: end; padding: 0 0 3px; border: 0; cursor: pointer; }
+.notes { width: 100%; min-height: 96px; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--r-s); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; resize: vertical; }
+
+.sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; font-size: 15px; color: var(--muted); }
+.sum dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum .due { color: var(--text); font-weight: 560; }
+.sum .due dd { font-size: 24px; font-weight: 600; letter-spacing: var(--track); color: var(--gold-2); }
