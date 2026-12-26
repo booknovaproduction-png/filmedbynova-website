@@ -1,0 +1,5 @@
+.page { padding-block: clamp(56px, 8vw, 104px) var(--space); }
+.page :global(.lede) { margin-top: 18px; }
+.page section { display: grid; gap: 14px; max-width: 64ch; margin-top: clamp(32px, 4vw, 44px); }
+.page section p { color: var(--soft); }
+.page > :global(.note) { margin-top: clamp(32px, 4vw, 44px); }
