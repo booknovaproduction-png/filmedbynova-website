@@ -38,6 +38,16 @@ npm run typecheck
 
 To change a price, edit `src/data/pricing.ts`. Every page reads from it.
 
+## Analytics
+
+- **Google Analytics 4** loads only after a visitor taps Allow, and only on filmedbynova.ca. The Measurement ID is in
+  `src/data/site.ts`, the loading and consent code is in `src/lib/analytics.ts`, and events go through `src/lib/track.ts`.
+- In GA4, keep **Enhanced measurement off** for this data stream. The site sends its own `page_view` and `form_start`, which
+  would be counted twice, and outbound click tracking would send Google the Stripe link with the client's email in it.
+- Addresses are stripped of everything but campaign tags before they are sent, because quote links carry a client's email.
+- **Cloudflare Web Analytics** is switched on in Cloudflare, not in this repo.
+- If either changes, or a new service starts receiving visitor data, update `src/app/(site)/privacy/page.tsx`.
+
 ## House rules
 
 - Each page is published as a folder, so `src/app/(site)/pricing` becomes `/pricing/`. The build also writes small

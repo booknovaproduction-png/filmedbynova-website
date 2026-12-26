@@ -4,7 +4,7 @@ type Props = Record<string, string | number | boolean>;
 declare global {
   interface Window {
     plausible?: (name: string, options?: { props?: Props }) => void;
-    gtag?: (command: "event", name: string, props?: Props) => void;
+    gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
   }
 }

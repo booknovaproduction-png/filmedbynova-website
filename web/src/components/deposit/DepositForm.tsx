@@ -157,7 +157,7 @@ export function DepositForm() {
           href={live ? state.link : "#"}
           aria-disabled={!live}
           data-track="deposit_pay"
-          data-label={state.deposit !== null ? state.ref : ""}
+          data-label={state.deposit !== null ? pkg : ""}
           onClick={(e) => {
             if (!live) e.preventDefault();
           }}

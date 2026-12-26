@@ -99,7 +99,7 @@ export interface DepositState {
   rows: { price: string | null; hst: string | null; deposit: string | null; balance: string | null };
   /** The Stripe address to send the client to, or "" when payment cannot start. */
   link: string;
-  /** Tags the payment in Stripe and in analytics. */
+  /** Tags the payment in Stripe. It can name the client, so it is never sent to analytics. */
   ref: string;
   /** True when no payment link is set up for this choice. */
   notSetUp: boolean;

@@ -1,0 +1,17 @@
+/* The cookie question sits in a corner, below any open dialog, and never blocks the page. */
+.banner {
+  position: fixed; z-index: 60;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(400px, calc(100vw - 32px)); padding: 18px;
+  border: 1px solid var(--line-2); border-radius: var(--r-l); background: var(--surface);
+}
+.banner p { font-size: 15px; line-height: 1.5; color: var(--soft); }
+.banner a { position: relative; color: var(--gold); }
+.banner a::before { content: ""; position: absolute; inset: -11px -8px; }
+.banner a:hover { color: var(--gold-2); }
+.actions { display: flex; gap: 10px; margin-top: 14px; }
+.actions button { flex: 1; }
+
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+@media print { .banner { display: none; } }
