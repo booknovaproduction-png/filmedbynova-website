@@ -1,7 +1,7 @@
 # Filmed by Nova website
 
 React and TypeScript, built with Next.js (App Router) and exported as plain static files.
-There is no server and no database. Forms post from the browser to Web3Forms.
+There is no server. Forms post from the browser to Web3Forms, and a copy goes to Supabase (`src/lib/leads.ts`).
 
 ## Commands
 
@@ -35,6 +35,8 @@ npm run typecheck
 | `src/lib` | Small helpers with no markup. |
 | `src/app/globals.css` | Colour, type and spacing tokens, plus shared classes such as `btn`, `wrap`, `h2`, `tlink`, `field`. |
 | `scripts/sync-media.mjs` | Copies films and photos from the repo's upload folders into `public/media` before each build. |
+
+To add a blog post, add it to the top of `src/data/posts.ts`. The list, the sitemap and the link from its service page follow.
 
 To change a price, edit `src/data/pricing.ts`. Every page reads from it.
 
