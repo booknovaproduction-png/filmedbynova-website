@@ -1,5 +1,6 @@
 // Structured data (schema.org JSON-LD) for search engines. Render each object with <JsonLd data={...} />.
 // The shapes match what the old static pages carried, key for key.
+import type { Post } from "@/data/posts";
 import type { PriceGroup } from "@/data/pricing";
 
 const SITE = "https://filmedbynova.ca";
@@ -169,4 +170,33 @@ export function serviceJsonLd(input: ServiceJsonLdInput): [service: object, brea
   };
 
   return [service, breadcrumb, faqJsonLd(input.faq)];
+}
+
+/** A blog post and its breadcrumb trail. */
+export function postJsonLd(post: Post): [article: object, breadcrumb: object] {
+  const url = `${SITE}/blog/${post.slug}/`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${url}#post`,
+      headline: post.name,
+      description: post.description,
+      image: "sketch" in post.cover ? `${SITE}/thumb.jpg` : `${SITE}${post.cover.large}`,
+      datePublished: post.date,
+      inLanguage: "en-CA",
+      mainEntityOfPage: url,
+      author: { "@type": "Person", name: "Joniel Chisholm", url: `${SITE}/` },
+      publisher: { "@type": "ProfessionalService", "@id": BUSINESS_ID, name: "Filmed by Nova", url: `${SITE}/` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Filmed by Nova", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+        { "@type": "ListItem", position: 3, name: post.name, item: url },
+      ],
+    },
+  ];
 }
