@@ -29,6 +29,7 @@
 .short li, .card li { position: relative; padding-left: 20px; line-height: 1.5; }
 .short li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .cover { margin-top: 28px; }
+.credit { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .cover img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 22%; border-radius: var(--r-l); }
 
 .body { margin-top: 32px; font-size: 18px; line-height: 1.65; color: var(--soft); }
