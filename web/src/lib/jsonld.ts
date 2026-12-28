@@ -182,7 +182,7 @@ export function postJsonLd(post: Post): [article: object, breadcrumb: object] {
       "@id": `${url}#post`,
       headline: post.name,
       description: post.description,
-      image: "sketch" in post.cover ? `${SITE}/thumb.jpg` : `${SITE}${post.cover.large}`,
+      image: "sketch" in post.cover ? `${SITE}/thumb.jpg` : new URL(post.cover.large, SITE).href,
       datePublished: post.date,
       inLanguage: "en-CA",
       mainEntityOfPage: url,
