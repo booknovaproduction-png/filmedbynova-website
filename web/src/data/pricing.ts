@@ -455,11 +455,11 @@ export const catalog: Need[] = [
           {
             "value": "Photo · Portraits & Headshots – Headshot",
             "name": "Headshot",
-            "price": "$175",
+            "price": "$225",
             "small": "",
             "bullets": [
-              "30-minute session · 1 look",
-              "5 edited high-res images",
+              "1-hour session · up to 2 looks",
+              "8 edited high-res images",
               "Delivered within 5 days"
             ],
             "pop": false,
@@ -471,7 +471,7 @@ export const catalog: Need[] = [
             "price": "$325",
             "small": "",
             "bullets": [
-              "1-hour session · up to 3 looks",
+              "90-minute session · up to 3 looks",
               "15 edited high-res images",
               "Up to 2 locations"
             ],
