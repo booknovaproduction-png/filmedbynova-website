@@ -12,7 +12,7 @@ export const faq: Question[] = [
   { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
   { q: "Can you do photo and video at the same shoot?", a: "Yes. A bundle covers both in one booking and saves you $200 to $400 over booking them apart." },
   { q: "Do you offer monthly content?", a: "Yes. Retainers start at $900 a month and are billed monthly. You get regular shoots and a set number of videos each month." },
-  { q: "How much does a shoot cost?", a: "Every price is listed. Stills start at $175 and video starts at $300, all in Canadian dollars. If nothing fits, ask and we’ll quote it." },
+  { q: "How much does a shoot cost?", a: "Every price is listed. Stills start at $199 and video starts at $300, all in Canadian dollars. If nothing fits, ask and we’ll quote it." },
   { q: "How do I book a date?", a: "Send a booking request. It takes about two minutes. We reply within a day with our availability and a quote. A simple agreement and a 50% deposit hold your date." },
   { q: "Who owns the photos and video?", a: "You can use everything we deliver on your website, socials and ads, with no expiry. We keep the copyright and may share the work in our portfolio, unless you ask us not to before the shoot." },
   { q: "When is the rest due, and can I move my date?", a: "A 50% deposit holds your date. The rest is due on delivery, and your files are released once it’s paid. Need to move? Tell us at least 14 days ahead. If we’re free on the new date, your deposit moves with you." },
