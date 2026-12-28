@@ -209,7 +209,7 @@ export const servicePages: ServicePage[] = [
       { q: "How much does real estate photography cost in Mississauga?", a: "Standard is $199 for homes up to 2,000 square feet, with 25 edited photos. Premium is $279 for up to 3,500 square feet, with 40 edited photos." },
       { q: "How fast are listing photos delivered?", a: "Within 48 hours, on both photo packages." },
       { q: "Do you shoot walkthrough video?", a: "Yes. Standard is $300 for an interior walkthrough up to 3,000 square feet, delivered the same week. Premium is $500. It adds exterior footage, covers up to 5,000 square feet and arrives in 48 hours." },
-      { q: "Is there a plan for agents?", a: "Yes. $900 a month covers 4 property videos, interior and exterior, with priority 48-hour turnaround." },
+      { q: "Is there a plan for agents?", a: "Yes. $900 a month covers 4 property videos, interior and exterior, with priority 48-hour turnaround. It’s for homes up to 3,000 square feet, and we quote bigger ones separately." },
       { q: "Where do you shoot?", a: "We’re based in Mississauga and we shoot across the GTA. Further out is fine too. We quote travel separately." },
       { q: "How do I book a listing?", a: "Send a booking request with the address and the date. We reply within a day with our availability and a quote." },
     ],
