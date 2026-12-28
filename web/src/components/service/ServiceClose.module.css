@@ -3,6 +3,7 @@
 
 /* The other services, as one quiet line. The footer carries the full menu. */
 .more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin-top: clamp(48px, 7vw, 80px); padding-top: 22px; border-top: 1px solid var(--line); }
+.more + .more { margin-top: 18px; }
 .more :global(.kicker) { margin: 0; }
 .more ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .more li { display: flex; align-items: center; min-height: 44px; }
