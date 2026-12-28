@@ -2,7 +2,7 @@
 import type { SketchName } from "@/components/art/sketches";
 import { catalog, type NeedId } from "./pricing";
 
-/** A photo from public/media: a small WebP and a large JPEG. Width and height are the large one's. */
+/** A photo: a small WebP and a large JPEG, from public/media or a full web address. Width and height are the large one's. */
 export interface PostPhoto {
   small: string;
   large: string;
@@ -10,6 +10,8 @@ export interface PostPhoto {
   caption: string;
   width: number;
   height: number;
+  /** Not our own work. The cover then shows its caption, so nobody takes it for ours. */
+  stock?: boolean;
 }
 
 export type Block =
@@ -62,6 +64,15 @@ const croissants: PostPhoto = { small: "/media/catering-poster.webp", large: "/m
 const pour: PostPhoto = { small: "/media/photo-03630-640.webp", large: "/media/photo-03630.jpg", alt: "Bartender pouring blue drinks into gold cups", caption: "Drinks on the bar at a corporate summit.", width: 1280, height: 1600 };
 const grinder: PostPhoto = { small: "/media/photo-03694-640.webp", large: "/media/photo-03694.jpg", alt: "Coffee grinder on a bar in warm light", caption: "A detail shot from a corporate summit.", width: 1280, height: 1600 };
 const huddle: PostPhoto = { small: "/media/softball-poster.webp", large: "/media/softball-poster.jpg", alt: "A company softball team in a huddle with hands raised", caption: "A team huddle at a company softball day.", width: 1280, height: 720 };
+
+/** A free photo from unsplash.com. Swap these for our own once we have listings to show. */
+const unsplash = (id: string, by: string, alt: string): PostPhoto => {
+  const url = `https://images.unsplash.com/photo-${id}?q=75`;
+  return { small: `${url}&w=640&fm=webp`, large: `${url}&w=1400&fm=jpg`, alt, caption: `Stock photo by ${by} on Unsplash.`, width: 1400, height: 933, stock: true };
+};
+const listing = unsplash("1668911493514-2aeed8439227", "@3dottawa", "Modern living room with a grey sofa and large windows facing fall trees");
+const simpleRoom = unsplash("1613082442324-62ef5249275e", "@lotusdnp", "Living room with two grey sofas and a fireplace");
+const openRoom = unsplash("1638885930125-85350348d266", "@lotusdnp", "Bright open living room and kitchen with high ceilings");
 
 export const posts: Post[] = [
   {
@@ -197,7 +208,7 @@ export const posts: Post[] = [
     minutes: 2,
     need: "realestate",
     service: { slug: "real-estate", label: "Real estate" },
-    cover: { sketch: "shoot" },
+    cover: listing,
     short: [
       "Photos are enough for a smaller place with a simple layout.",
       "Add video if it’s a bigger home, or if the layout is hard to show in photos.",
@@ -217,6 +228,8 @@ export const posts: Post[] = [
           { lead: "You’re posting it on social media.", text: "You can use the video on your own page, not just on the listing." },
         ],
       },
+      { kind: "photos", photos: [simpleRoom, openRoom] },
+      { kind: "p", text: "Photos are enough for a room like the first one. In the second, the living room, kitchen and high ceiling all connect, and a video shows that better." },
       { kind: "h2", text: "What does each one cost?" },
       {
         kind: "table",
