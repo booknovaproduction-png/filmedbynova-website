@@ -65,14 +65,17 @@ const pour: PostPhoto = { small: "/media/photo-03630-640.webp", large: "/media/p
 const grinder: PostPhoto = { small: "/media/photo-03694-640.webp", large: "/media/photo-03694.jpg", alt: "Coffee grinder on a bar in warm light", caption: "A detail shot from a corporate summit.", width: 1280, height: 1600 };
 const huddle: PostPhoto = { small: "/media/softball-poster.webp", large: "/media/softball-poster.jpg", alt: "A company softball team in a huddle with hands raised", caption: "A team huddle at a company softball day.", width: 1280, height: 720 };
 
-/** A free photo from unsplash.com. Swap these for our own once we have listings to show. */
-const unsplash = (id: string, by: string, alt: string): PostPhoto => {
+/** A free photo from unsplash.com. Swap these for our own once we have listings and weddings to show. */
+const unsplash = (id: string, by: string, alt: string, height = 933): PostPhoto => {
   const url = `https://images.unsplash.com/photo-${id}?q=75`;
-  return { small: `${url}&w=640&fm=webp`, large: `${url}&w=1400&fm=jpg`, alt, caption: `Stock photo by ${by} on Unsplash.`, width: 1400, height: 933, stock: true };
+  return { small: `${url}&w=640&fm=webp`, large: `${url}&w=1400&fm=jpg`, alt, caption: `Stock photo by ${by} on Unsplash.`, width: 1400, height, stock: true };
 };
 const listing = unsplash("1668911493514-2aeed8439227", "@3dottawa", "Modern living room with a grey sofa and large windows facing fall trees");
 const simpleRoom = unsplash("1613082442324-62ef5249275e", "@lotusdnp", "Living room with two grey sofas and a fireplace");
 const openRoom = unsplash("1638885930125-85350348d266", "@lotusdnp", "Bright open living room and kitchen with high ceilings");
+const hands = unsplash("1672228141472-f0a6a62f8305", "@aniestla", "Bride and groom holding hands outdoors");
+const path = unsplash("1721635513009-4bd5d277c437", "@jaakkoperala", "Bride and groom walking down a country path at sunset", 1812);
+const reception = unsplash("1723832348140-a2d9eb1753b1", "@jkalen71", "Wedding reception table with candles under string lights", 1405);
 
 export const posts: Post[] = [
   {
@@ -270,7 +273,7 @@ export const posts: Post[] = [
     minutes: 2,
     need: "weddings",
     service: { slug: "weddings", label: "Weddings" },
-    cover: { sketch: "date" },
+    cover: hands,
     short: [
       "Look at their work and make sure you like their style.",
       "Ask who will be filming on the day.",
@@ -294,6 +297,7 @@ export const posts: Post[] = [
           ["What if we have to move the date?", "Let us know at least 14 days ahead. If we’re free on the new date, your deposit moves over."],
         ],
       },
+      { kind: "photos", photos: [path, reception] },
       { kind: "h2", text: "Should you book photo and video together?" },
       { kind: "p", text: `It makes planning easier, since you’re only dealing with one team. It also costs less with us. A wedding film and photos together are ${price("Film + Stills Bundles – Wedding Bundle")}, which saves you $400.` },
       {
