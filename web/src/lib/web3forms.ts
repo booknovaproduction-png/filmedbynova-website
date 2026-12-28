@@ -1,6 +1,7 @@
 // Sends a form to Web3Forms from the browser, the way the old site did, and remembers
 // where each visitor came from so every enquiry says how it found the studio.
 import { site } from "@/data/site";
+import { saveLead } from "@/lib/leads";
 
 export interface FormResult {
   ok: boolean;
@@ -81,17 +82,19 @@ export function formPayload(fields: Record<string, string>): Record<string, stri
 }
 
 /**
- * Posts the fields to Web3Forms as JSON. Never throws. `ok` is false when the network fails,
- * the request takes longer than `timeoutMs`, or Web3Forms turns it down.
+ * Posts the fields to Web3Forms as JSON, and keeps a copy in the database. Never throws.
+ * `ok` is false when the network fails, the request takes longer than `timeoutMs`, or Web3Forms turns it down.
  */
 export async function submitForm(fields: Record<string, string>, timeoutMs = 20000): Promise<FormResult> {
+  const payload = formPayload(fields);
+  saveLead(payload);
   const ctrl = new AbortController();
   const limit = window.setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(site.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(formPayload(fields)),
+      body: JSON.stringify(payload),
       signal: ctrl.signal,
     });
     let reply: { success?: unknown; message?: unknown } = {};
