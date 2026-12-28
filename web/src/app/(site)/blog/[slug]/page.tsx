@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.name,
       description: post.description,
       publishedTime: post.date,
-      images: ["sketch" in post.cover ? { url: `${site.url}/thumb.jpg`, width: 1200, height: 630 } : { url: `${site.url}${post.cover.large}`, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }],
+      images: ["sketch" in post.cover ? { url: `${site.url}/thumb.jpg`, width: 1200, height: 630 } : { url: new URL(post.cover.large, site.url).href, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }],
     },
   };
 }
@@ -73,6 +73,7 @@ export default async function PostPage({ params }: Props) {
         </section>
         <div className={styles.cover}>
           <Cover cover={post.cover} sizes="(max-width: 760px) 92vw, 680px" eager />
+          {"stock" in post.cover && post.cover.stock ? <p className={styles.credit}>{post.cover.caption}</p> : null}
         </div>
         <PostBody blocks={post.body} />
         <section className={styles.end}>
