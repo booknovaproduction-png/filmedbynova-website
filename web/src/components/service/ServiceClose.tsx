@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Kit, kitHost } from "@/components/art/Kit";
 import { BookLink } from "@/components/booking/BookingProvider";
 import { Arrow } from "@/components/ui/icons";
+import { postsForService } from "@/data/posts";
 import { servicePages, type ServicePage } from "@/data/services";
 import { site } from "@/data/site";
 import { RichText } from "./RichText";
@@ -11,6 +12,7 @@ import { Words } from "@/components/ui/Words";
 /** The last word on a service page: the way to book, and the other things we shoot. */
 export function ServiceClose({ page }: { page: ServicePage }) {
   const others = servicePages.filter((p) => p.slug !== page.slug);
+  const reads = postsForService(page.slug);
 
   return (
     <section className="section">
@@ -28,6 +30,22 @@ export function ServiceClose({ page }: { page: ServicePage }) {
           </a>
         </div>
 
+        {reads.length > 0 ? (
+          <nav className={styles.more} aria-labelledby="read-first">
+            <h3 id="read-first" className="kicker">
+              Before you book
+            </h3>
+            <ul>
+              {reads.map((post) => (
+                <li key={post.slug}>
+                  <Link className="tlink quiet" href={`/blog/${post.slug}`}>
+                    {post.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         <nav className={styles.more} aria-labelledby="also-shoot">
           <h3 id="also-shoot" className="kicker">
             We also shoot
