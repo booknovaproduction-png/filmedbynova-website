@@ -13,7 +13,7 @@ const serif = localFont({ src: "../fonts/instrument-serif-italic-latin.woff2", w
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Filmed by Nova | Video and Photo Production in Mississauga and the GTA",
-  description: "Films and photographs for brands, events and weddings in Mississauga and the GTA. Every price is listed, from $175. We reply within a day.",
+  description: "Films and photographs for brands, events and weddings in Mississauga and the GTA. Every price is listed, from $199. We reply within a day.",
   openGraph: {
     type: "website",
     siteName: site.name,
