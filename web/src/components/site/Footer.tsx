@@ -16,6 +16,7 @@ export function Footer() {
         <nav className={styles.col} aria-label="Site">
           <h2>Studio</h2>
           <Link href="/#work">Work</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/#faq">FAQ</Link>
         </nav>
