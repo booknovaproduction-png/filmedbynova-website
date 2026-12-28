@@ -22,7 +22,7 @@ export const businessJsonLd = {
   slogan: "Find the light. Tell the story.",
   description: "Filmed by Nova is a small video and photo studio in Mississauga. We make films and photographs for brands, events and weddings across the GTA.",
   email: "hello@filmedbynova.ca",
-  priceRange: "$175 - $2,600",
+  priceRange: "$199 - $2,600",
   currenciesAccepted: "CAD",
   address: { "@type": "PostalAddress", addressLocality: "Mississauga", addressRegion: "ON", addressCountry: "CA" },
   areaServed: [
