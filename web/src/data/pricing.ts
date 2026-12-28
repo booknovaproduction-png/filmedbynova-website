@@ -340,7 +340,7 @@ export const catalog: Need[] = [
             "small": "/ month",
             "bullets": [
               "4 property videos per month",
-              "Interior + exterior per listing",
+              "Interior + exterior · homes up to 3,000 sq ft",
               "Priority 48-hour turnaround"
             ],
             "pop": false,
